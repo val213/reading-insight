@@ -1,0 +1,527 @@
+{
+  "version": 3,
+  "description": "古今中外名人阅读方法论。每条均标注准确出处。每个方法论包含 characteristics 用于自动匹配用户阅读风格。",
+  "methodologies": [
+    {
+      "id": "tao-yuanming",
+      "name": "会意读书法",
+      "author": "陶渊明",
+      "description": "不逐字抠细节、不纠结训诂，重在抓住核心要旨、获得精神共鸣与思想启发。追求阅读的愉悦与思想的碰撞，适合非学术性阅读。",
+      "tags": [
+        "会意",
+        "愉悦",
+        "不求甚解"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "flexible"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "flexible"
+        },
+        "rhythm": {
+          "tendency": "concentrated"
+        }
+      },
+      "quotes": [
+        "好读书，不求甚解；每有会意，便欣然忘食。——陶渊明《五柳先生传》"
+      ],
+      "sigil": "意",
+      "sigilColor": "#8b5e3c",
+      "sigilDesc": "会意"
+    },
+    {
+      "id": "zhuge-liang",
+      "name": "观其大略法",
+      "author": "诸葛亮",
+      "description": "读书不沉迷于细碎考据，重在领会大义、把握全局、理解核心逻辑与趋势。适合快速获取知识、建立框架，尤其适合非专业领域的阅读。",
+      "tags": [
+        "大略",
+        "框架",
+        "高效"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "medium"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "low"
+        },
+        "investment": {
+          "tendency": "consistent"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "三人务于精熟，而亮独观其大略。——《三国志·诸葛亮传》裴松之注引《魏略》"
+      ],
+      "sigil": "略",
+      "sigilColor": "#5c7a9e",
+      "sigilDesc": "大略"
+    },
+    {
+      "id": "han-yu",
+      "name": "提要钩玄法",
+      "author": "韩愈",
+      "description": "叙事类书籍提炼关键事件与要点，议论类书籍抓住核心观点与本质。直奔主题、去粗取精的高效阅读方式。",
+      "tags": [
+        "提要",
+        "钩玄",
+        "高效"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "high"
+        },
+        "consistency": {
+          "tendency": "high"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "consistent"
+        },
+        "rhythm": {
+          "tendency": "concentrated"
+        }
+      },
+      "quotes": [
+        "纪事者必提其要，纂言者必钩其玄。——韩愈《进学解》"
+      ],
+      "sigil": "要",
+      "sigilColor": "#b5534a",
+      "sigilDesc": "钩玄"
+    },
+    {
+      "id": "su-shi",
+      "name": "八面受敌法",
+      "author": "苏轼",
+      "description": "一本内容丰富的书要读多遍，每遍只专注于一个主题。通过分主题深入研读，最终全面掌握书籍内容。不求一次读完所有内容，但求每次有明确目标。",
+      "tags": [
+        "精读",
+        "多维",
+        "系统"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "high"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "high"
+        },
+        "rhythm": {
+          "tendency": "concentrated"
+        }
+      },
+      "quotes": [
+        "每次作一意求之。——苏轼《又答王庠书》"
+      ],
+      "sigil": "深",
+      "sigilColor": "#4a7b53",
+      "sigilDesc": "深入"
+    },
+    {
+      "id": "zhu-xi",
+      "name": "朱子读书法",
+      "author": "朱熹",
+      "description": "系统化的读书方法论：循序渐进由浅入深、熟读精思反复咀嚼、虚心涵泳不先入为主、切己体察联系实际、着紧用力刻苦钻研、居敬持志端正态度。",
+      "tags": [
+        "系统",
+        "严谨",
+        "笃学"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "high"
+        },
+        "consistency": {
+          "tendency": "very_high"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "high"
+        },
+        "rhythm": {
+          "tendency": "concentrated"
+        }
+      },
+      "quotes": [
+        "循序渐进、熟读精思、虚心涵泳、切己体察、着紧用力、居敬持志。——朱熹《朱子读书法》"
+      ],
+      "sigil": "诚",
+      "sigilColor": "#c4956a",
+      "sigilDesc": "居敬"
+    },
+    {
+      "id": "chen-shan",
+      "name": "出入读书法",
+      "author": "陈善",
+      "description": "读书既要能入——读懂吃透、掌握内容实质；又要能出——跳出书本、灵活运用知识解决问题。避免死读书、读死书，追求知行合一。",
+      "tags": [
+        "入乎其内",
+        "出乎其外",
+        "知行"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "high"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "consistent"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "读书须知出入法。始当所以入，终当所以出。——陈善《扪虱新话》"
+      ],
+      "sigil": "入",
+      "sigilColor": "#7a5c8b",
+      "sigilDesc": "出入"
+    },
+    {
+      "id": "mao-zedong",
+      "name": "三步三先法",
+      "author": "毛泽东",
+      "description": "批判性阅读与独立思考的结合：一要读，二要怀疑，三要提出不同意见。同时主张先博后约、先中后西、先普通后专门，建立广泛基础后再深入专业。",
+      "tags": [
+        "批判",
+        "博约",
+        "独立"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "medium"
+        },
+        "consistency": {
+          "tendency": "high"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "high"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "读书，一要读，二要怀疑，三是提出不同的意见。——毛泽东",
+        "为学之道，先博而后约，先中而后西，先普通而后专门。——毛泽东"
+      ],
+      "sigil": "搏",
+      "sigilColor": "#3a6b8c",
+      "sigilDesc": "先博"
+    },
+    {
+      "id": "lu-xun",
+      "name": "跳读泛览法",
+      "author": "鲁迅",
+      "description": "遇到疑难不钻牛角尖，先跳过去通过上下文整体理解后再回头攻克难点。同时提倡广泛阅读课内外书籍，开阔视野。灵活、实用、高效。",
+      "tags": [
+        "跳读",
+        "泛览",
+        "灵活"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "medium"
+        },
+        "investment": {
+          "tendency": "consistent"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "若是碰到疑问而只看那个地方，那么无论到多久都不会懂的。所以跳过去，再向前进，于是连以前的地方也明白了。——鲁迅",
+        "爱看书的青年，大可以看看本分以外的书，即课外的书，不要只将课内的书抱住。——鲁迅《读书杂谈》"
+      ],
+      "sigil": "览",
+      "sigilColor": "#8b6b4a",
+      "sigilDesc": "泛览"
+    },
+    {
+      "id": "qian-zhongshu",
+      "name": "笔记读书法",
+      "author": "钱钟书",
+      "description": "读书必做笔记：原文摘抄、谬误指出、心得感悟与联想。做一遍笔记的时间约为读这本书的一倍。通过笔记将知识内化，形成自己的知识体系。",
+      "tags": [
+        "笔记",
+        "内化",
+        "体系"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "high"
+        },
+        "consistency": {
+          "tendency": "very_high"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "high"
+        },
+        "rhythm": {
+          "tendency": "concentrated"
+        }
+      },
+      "quotes": [
+        "心如椰子纳群书，金匮青箱总不如，提要勾玄留指爪，忘筌他日并无鱼。——钱钟书（杨绛《钱钟书手稿集》序）"
+      ],
+      "sigil": "笔",
+      "sigilColor": "#2a5a5a",
+      "sigilDesc": "笔记"
+    },
+    {
+      "id": "hua-luogeng",
+      "name": "猜读法",
+      "author": "华罗庚",
+      "description": "拿到书先不急着读，思考猜内容结构与谋篇布局，再打开书验证。与猜想一致则快速浏览，不一致则重点阅读差异部分。培养思维能力同时节约时间。",
+      "tags": [
+        "猜想",
+        "高效",
+        "主动"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "medium"
+        },
+        "investment": {
+          "tendency": "flexible"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "拿到一本书，不是翻开从头至尾地读，而是对着书思考一会，然后闭目静思。——华罗庚"
+      ],
+      "sigil": "猜",
+      "sigilColor": "#6b5a8c",
+      "sigilDesc": "猜读"
+    },
+    {
+      "id": "feng-youlan",
+      "name": "三分读书法",
+      "author": "冯友兰",
+      "description": "将阅读分为三个层次：精读经典、泛读了解大意、翻阅无用书籍。根据书籍价值与自身需求分配精力，把有限精力用在最有价值的书籍上。",
+      "tags": [
+        "精读",
+        "泛读",
+        "翻阅"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "focused"
+        },
+        "completion": {
+          "tendency": "high"
+        },
+        "consistency": {
+          "tendency": "high"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "consistent"
+        },
+        "rhythm": {
+          "tendency": "concentrated"
+        }
+      },
+      "quotes": [
+        "书分精读、泛读、翻阅三类；少而精，读透经典。——冯友兰《我的读书经验》"
+      ],
+      "sigil": "分",
+      "sigilColor": "#8c6b4a",
+      "sigilDesc": "三分"
+    },
+    {
+      "id": "bacon",
+      "name": "三类蜜蜂法",
+      "author": "弗朗西斯·培根",
+      "description": "根据书籍价值采用不同策略：部分浅尝、部分吞食、少数咀嚼消化。同时像蜜蜂一样采集花蜜后用自己的力量改变材料，在吸收知识的基础上加工创新。",
+      "tags": [
+        "分类",
+        "消化",
+        "创新"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "consistent"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "书有可浅尝者，有可吞食者，少数则需咀嚼消化。——培根《论读书》（王佐良译）",
+        "蜜蜂采取中间道路，从花园和田野的花中去采集材料，然后用自己的力量去改变这种材料。——培根《新工具》"
+      ],
+      "sigil": "用",
+      "sigilColor": "#4a6b7a",
+      "sigilDesc": "致用"
+    },
+    {
+      "id": "montaigne",
+      "name": "对话式阅读法",
+      "author": "蒙田",
+      "description": "读书是与智者的对话。不必全信也不必全懂，批判性地吸收，将书中观点与自己的思考结合形成独立见解。阅读的目的是为了更好地生活，而非成为书本的奴隶。",
+      "tags": [
+        "对话",
+        "批判",
+        "独立"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "flexible"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "如果它是由他自己的推理而采纳的色诺芬和柏拉图的意见，它们就不再是他们的了：它们是他的。——蒙田《论书籍》"
+      ],
+      "sigil": "游",
+      "sigilColor": "#6b8c5a",
+      "sigilDesc": "对话"
+    },
+    {
+      "id": "emerson",
+      "name": "创造性阅读法",
+      "author": "爱默生",
+      "description": "阅读不是被动接受信息，而是主动激活自己的思想。与作者进行思想碰撞，产生新的观点与灵感。读书是为了激活自己的灵魂，而不是复制别人的思想。",
+      "tags": [
+        "创造",
+        "主动",
+        "激活"
+      ],
+      "characteristics": {
+        "breadth": {
+          "tendency": "broad"
+        },
+        "completion": {
+          "tendency": "flexible"
+        },
+        "consistency": {
+          "tendency": "medium"
+        },
+        "depth": {
+          "tendency": "high"
+        },
+        "investment": {
+          "tendency": "flexible"
+        },
+        "rhythm": {
+          "tendency": "distributed"
+        }
+      },
+      "quotes": [
+        "有创造性的阅读，也有创造性的写作。——爱默生《日记与杂记》"
+      ],
+      "sigil": "创",
+      "sigilColor": "#8c5a6b",
+      "sigilDesc": "创造"
+    }
+  ]
+}

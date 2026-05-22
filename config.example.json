@@ -1,0 +1,21 @@
+{
+  "llm": {
+    "provider": "openai",
+    "apiKey": "",
+    "model": "deepseek-chat",
+    "baseUrl": "https://api.deepseek.com/v1/chat/completions"
+  }
+}
+
+/* provider 可选值:
+     "openai"    — DeepSeek / OpenAI / SiliconFlow 等兼容接口
+     "anthropic" — Anthropic Claude
+   model 根据 provider 填写:
+     openai    → deepseek-chat, deepseek-reasoner, gpt-4o 等
+     anthropic → claude-sonnet-4-6, claude-opus-4-7 等
+   baseUrl 根据 provider 填写:
+     openai    → https://api.deepseek.com/v1/chat/completions
+                 https://api.siliconflow.cn/v1/chat/completions
+                 https://api.openai.com/v1/chat/completions
+     anthropic → https://api.anthropic.com
+*/

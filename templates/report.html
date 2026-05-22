@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阅读报告 · reading-insight</title>
+<script>/* html2canvas will be loaded dynamically on demand with CDN fallback */</script>
+<style>
+/* ===== reading-insight · 文艺风格报告 ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --paper:#f7f3eb;
+  --paper-deep:#ede4d3;
+  --ink:#2c2416;
+  --ink-soft:#4a3f2f;
+  --ink-light:#8a7e6b;
+  --accent:#b8860b;
+  --accent-soft:#c4956a;
+  --accent-warm:#d4a574;
+  --red-muted:#c0504d;
+  --red-soft:#d4a0a0;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
+}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  line-height:1.7;
+}
+
+/* 纸张纹理 */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(180,160,130,.06),transparent 60%),
+    radial-gradient(ellipse at 80% 90%,rgba(160,140,110,.04),transparent 50%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ===== Nav ===== */
+.nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;gap:2vw;
+  padding:1.2vh 6vw;
+  background:rgba(247,243,235,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(44,36,22,.06);
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.12em;
+  overflow-x:auto;
+}
+.nav a{
+  color:var(--ink);
+  text-decoration:none;
+  opacity:.35;
+  transition:opacity .25s;
+  white-space:nowrap;
+  padding:3px 0;
+  cursor:pointer;
+}
+.nav a:hover,.nav a.active{opacity:.85;color:var(--accent)}
+
+/* ===== Hero · 卷首 ===== */
+.hero{
+  min-height:50vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:10vh 8vw;
+  background:var(--paper-deep);
+  position:relative;
+}
+.hero::before{
+  content:'﹏﹏﹏';
+  position:absolute;top:6vh;
+  font-family:var(--serif);
+  font-size:1.2rem;
+  color:var(--ink-light);
+  opacity:.25;
+  letter-spacing:.3em;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:8vw;right:8vw;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(44,36,22,.15),transparent);
+}
+.hero .kicker{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.4em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  opacity:.5;
+  margin-bottom:4vh;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(1.8rem,4.5vw,3.2rem);
+  line-height:1.3;
+  letter-spacing:.04em;
+  color:var(--ink);
+  max-width:24em;
+}
+.hero .sub{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.9rem,1.2vw,1.1rem);
+  color:var(--ink-soft);
+  opacity:.7;
+  margin-top:2vh;
+  max-width:36em;
+  line-height:1.7;
+}
+.hero .hero-stat{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(1rem,1.6vw,1.4rem);
+  line-height:1.65;
+  color:var(--ink-soft);
+  margin-top:4vh;
+  max-width:28em;
+}
+.hero .hero-meta{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--ink-light);
+  opacity:.4;
+  margin-top:3vh;
+}
+.scroll-hint{
+  position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);
+  font-size:13px;
+  color:var(--ink-light);
+  opacity:.3;
+  animation:fadeScroll 2.5s ease-in-out infinite;
+}
+@keyframes fadeScroll{
+  0%,100%{opacity:.15;transform:translateX(-50%) translateY(0)}
+  50%{opacity:.4;transform:translateX(-50%) translateY(5px)}
+}
+
+/* ===== Section common ===== */
+section{
+  padding:7vh 8vw;
+  position:relative;
+}
+section:nth-child(even){
+  background:rgba(237,228,211,.4);
+}
+.sec-title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.1rem,1.5vw,1.4rem);
+  color:var(--ink);
+  opacity:.8;
+  margin-bottom:1vh;
+  letter-spacing:.05em;
+}
+.sec-title::before{
+  content:'§ ';
+  font-family:var(--serif);
+  font-weight:300;
+  color:var(--accent);
+  opacity:.5;
+  font-size:.85em;
+}
+.sec-desc{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.9rem,1.1vw,1.05rem);
+  color:var(--ink-soft);
+  opacity:.65;
+  margin-bottom:3vh;
+  max-width:40em;
+  line-height:1.7;
+}
+
+/* ===== Stat Splash (interstitial) ===== */
+.stat-splash{
+  min-height:45vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:var(--paper-deep);
+  padding:6vh 8vw;
+  position:relative;
+}
+.stat-splash::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:8vw;right:8vw;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(44,36,22,.12),transparent);
+}
+.stat-splash .splash-num{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  line-height:1;
+  letter-spacing:-.01em;
+  color:var(--accent);
+  opacity:0;
+  transform:translateY(8px);
+  transition:all .8s ease;
+}
+.stat-splash .splash-num.visible{opacity:1;transform:translateY(0)}
+.stat-splash .splash-label{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.9rem,1.3vw,1.2rem);
+  color:var(--ink-soft);
+  opacity:.65;
+  margin-top:2vh;
+  max-width:30em;
+  line-height:1.7;
+}
+.stat-splash .splash-sub{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  opacity:.35;
+  margin-top:2vh;
+}
+
+/* ===== Dimension Sections ===== */
+.dim-section{
+  min-height:45vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:6vh 8vw;
+  background:var(--paper-deep);
+  color:var(--ink);
+  position:relative;
+}
+.dim-section::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:8vw;right:8vw;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(44,36,22,.1),transparent);
+}
+.dim-section .dim-kicker{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  opacity:.4;
+  margin-bottom:2vh;
+}
+.dim-section .dim-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:2vh;
+}
+.dim-section .dim-header h2{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(1.3rem,2.8vw,2rem);
+  line-height:1.2;
+  letter-spacing:.03em;
+  color:var(--ink);
+}
+.dim-section .dim-header .dim-score{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.1rem,1.6vw,1.5rem);
+  color:var(--accent);
+  opacity:.8;
+}
+.dim-section .dim-data{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.9rem,1.2vw,1.1rem);
+  color:var(--ink-soft);
+  opacity:.75;
+  line-height:1.8;
+  margin-bottom:3vh;
+  max-width:36em;
+}
+.dim-section .dim-ref{
+  border-top:1px solid rgba(44,36,22,.08);
+  padding-top:2.5vh;
+}
+.dim-section .dim-ref .dim-ref-line{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  opacity:.5;
+  margin-bottom:1vh;
+}
+.dim-section .dim-ref .dim-ref-author{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(.9rem,1.1vw,1.05rem);
+  color:var(--ink-soft);
+  opacity:.8;
+}
+.dim-section .dim-ref .dim-ref-quote{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(.85rem,1.1vw,1rem);
+  color:var(--ink-soft);
+  opacity:.65;
+  margin-top:1vh;
+  line-height:1.7;
+}
+.dim-section .dim-ref .dim-ref-quote .src{
+  display:block;
+  margin-top:.5vh;
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  opacity:.4;
+}
+
+@media (max-width:768px){
+  .dim-section .dim-data{max-width:100%}
+}
+
+/* ===== Insight Cards ===== */
+.insight-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2vw;
+}
+.insight-card{
+  position:relative;
+  padding:3vh 2vw;
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.6);
+  transition:transform .2s,border-color .2s;
+}
+.insight-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(184,134,11,.15);
+}
+.insight-card .icon{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:2rem;
+  color:var(--accent);
+  opacity:.1;
+  position:absolute;
+  top:1.5vh;
+  right:2vw;
+}
+.insight-card .nb{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(1.4rem,2.4vw,2.2rem);
+  line-height:1;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.insight-card .nb .unit{
+  font-weight:300;
+  font-size:.35em;
+  color:var(--ink-light);
+  opacity:.6;
+}
+.insight-card .lbl{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(.8rem,.95vw,.9rem);
+  color:var(--ink-soft);
+  margin-top:1.2vh;
+}
+.insight-card .note{
+  font-family:var(--sans);
+  font-weight:300;
+  font-size:clamp(.65rem,.75vw,.75rem);
+  color:var(--ink-light);
+  opacity:.6;
+  margin-top:.6vh;
+  line-height:1.6;
+}
+
+/* ===== Bar Charts ===== */
+.bar-compare{margin-top:3vh}
+.bar-row{
+  display:grid;
+  grid-template-columns:8rem 1fr 5rem;
+  align-items:center;
+  gap:1.5vw;
+  padding:1.2vh 0;
+  border-bottom:1px solid rgba(44,36,22,.04);
+}
+.bar-row:first-child{border-top:1px solid rgba(44,36,22,.04)}
+.bar-row .label{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(.75rem,.9vw,.85rem);
+  color:var(--ink-soft);
+}
+.bar-row .track{
+  height:2.5vh;
+  background:rgba(44,36,22,.04);
+  border-radius:2px;
+  overflow:hidden;
+}
+.bar-row .track .fill{height:100%;border-radius:2px}
+.bar-row .track .fill.c1{background:var(--accent)}
+.bar-row .track .fill.c2{background:#5c7a9e}
+.bar-row .track .fill.c3{background:var(--red-muted)}
+.bar-row .track .fill.c4{background:#6a8c5a}
+.bar-row .track .fill.c5{background:var(--accent-soft)}
+.bar-row .track .fill.c6{background:#7a5c8b}
+.bar-row .val{
+  font-family:var(--mono);
+  font-size:clamp(.65rem,.75vw,.75rem);
+  color:var(--ink-light);
+  opacity:.55;
+  text-align:right;
+}
+
+/* ===== Period Grid ===== */
+.period-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5vw;
+  margin-top:2vh;
+}
+.period-card{
+  padding:2vh 1.5vw;
+  border:1px solid rgba(44,36,22,.06);
+  text-align:center;
+  background:rgba(247,243,235,.4);
+}
+.period-card .pct{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:clamp(1.1rem,1.8vw,1.6rem);
+  color:var(--accent);
+}
+.period-card .name{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(.7rem,.8vw,.8rem);
+  color:var(--ink-soft);
+  opacity:.6;
+  margin-top:.5vh;
+}
+.period-card .mins{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--ink-light);
+  opacity:.35;
+  margin-top:.3vh;
+}
+
+/* ===== Chart Columns ===== */
+.chart-wrap{margin-top:2vh}
+.chart-h{
+  display:flex;
+  align-items:flex-end;
+  gap:2px;
+  height:14vh;
+  border-bottom:1px solid rgba(44,36,22,.1);
+  padding-bottom:4px;
+}
+.chart-h .bar-wrap{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:100%;
+  justify-content:flex-end;
+}
+.chart-h .bar{
+  width:100%;
+  min-width:4px;
+  max-width:28px;
+  background:var(--accent);
+  opacity:.6;
+  border-radius:2px 2px 0 0;
+  transition:height .6s ease;
+}
+.chart-h .bar-label{
+  font-family:var(--mono);
+  font-size:7px;
+  color:var(--ink-light);
+  opacity:.3;
+  margin-top:2px;
+}
+
+/* ===== Calendar ===== */
+.calendar{
+  display:flex;
+  gap:3px;
+  overflow-x:auto;
+  padding:1vh 0;
+}
+.cal-week{display:flex;flex-direction:column;gap:3px}
+.cal-day{
+  width:14px;
+  height:14px;
+  border-radius:2px;
+  background:rgba(44,36,22,.03);
+}
+.cal-day.l1{background:rgba(184,134,11,.15)}
+.cal-day.l2{background:rgba(184,134,11,.3)}
+.cal-day.l3{background:rgba(184,134,11,.5)}
+.cal-day.l4{background:rgba(184,134,11,.75)}
+.cal-day.today{
+  outline:2px solid var(--ink);
+  outline-offset:-1px;
+  border-radius:2px;
+}
+.cal-legend{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  margin-top:1.5vh;
+  font-family:var(--serif);
+  font-size:10px;
+  color:var(--ink-light);
+  opacity:.35;
+}
+.cal-legend .swatch{
+  width:10px;height:10px;
+  border-radius:2px;
+  background:rgba(44,36,22,.03);
+}
+.cal-legend .swatch.l2{background:rgba(184,134,11,.3)}
+.cal-legend .swatch.l4{background:rgba(184,134,11,.75)}
+
+/* ===== Finished Books ===== */
+.finished-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.5vw;
+  margin-top:2vh;
+}
+.finished-item{
+  padding:2.5vh 2vw;
+  border:1px solid rgba(44,36,22,.06);
+  background:rgba(247,243,235,.4);
+  transition:border-color .2s;
+}
+.finished-item:hover{border-color:rgba(184,134,11,.15)}
+.finished-item .title{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(.8rem,.95vw,.9rem);
+  color:var(--ink);
+}
+.finished-item .meta{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--ink-light);
+  opacity:.4;
+  margin-top:.5vh;
+  display:flex;
+  gap:1.5vw;
+}
+
+/* ===== Callout ===== */
+.callout{
+  padding:2.5vh 2.5vw;
+  border-left:3px solid var(--accent);
+  background:rgba(184,134,11,.04);
+  margin-top:3vh;
+}
+.callout .q{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(.85rem,1.1vw,1.05rem);
+  color:var(--ink-soft);
+  line-height:1.7;
+  opacity:.82;
+}
+.callout .src{
+  display:block;
+  margin-top:1.2vh;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  opacity:.35;
+}
+
+/* ===== Share Bar ===== */
+.share-bar{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  padding:2.5vh 2vw 3vh;
+  background:var(--paper);
+  border-top:1px solid rgba(44,36,22,.06);
+}
+.share-bar button{
+  padding:10px 24px;
+  background:var(--ink);
+  color:var(--paper);
+  border:none;
+  border-radius:3px;
+  font-family:var(--serif);
+  font-size:13px;
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:all .2s;
+}
+.share-bar button:hover{opacity:.82}
+.share-bar button.outline{
+  background:transparent;
+  border:1px solid rgba(44,36,22,.15);
+  color:var(--ink);
+}
+.share-bar button.outline:hover{background:rgba(44,36,22,.04)}
+.share-bar .feedback{
+  font-family:var(--serif);
+  font-size:13px;
+  color:var(--accent);
+  opacity:0;
+  transition:opacity .3s;
+}
+.share-bar .feedback.show{opacity:1}
+
+/* ===== Footer ===== */
+footer{
+  text-align:center;
+  padding:5vh 6vw;
+  font-family:var(--serif);
+  font-size:12px;
+  color:var(--ink-light);
+  opacity:.25;
+  letter-spacing:.15em;
+}
+
+/* ===== Radar ===== */
+.radar-wrap{
+  width:100%;
+  max-width:220px;
+  height:220px;
+  margin:3vh auto 0;
+}
+@media(max-width:768px){
+  .radar-wrap{max-width:160px;height:160px}
+}
+
+/* ===== Responsive ===== */
+@media (max-width:768px){
+  .insight-grid{grid-template-columns:1fr}
+  .period-grid{grid-template-columns:repeat(2,1fr)}
+  .finished-grid{grid-template-columns:1fr}
+  .hero{padding:6vh 6vw}
+  .hero h1{font-size:clamp(1.3rem,6vw,1.8rem)}
+  section{padding:5vh 5vw}
+  .nav{font-size:9px;gap:2vw}
+  .bar-row{grid-template-columns:5rem 1fr 3rem}
+  .share-bar{gap:6px}
+  .share-bar button{padding:8px 14px;font-size:11px}
+}
+
+/* ===== Print ===== */
+@media print{
+  @page{margin:1.5cm}
+  body{background:#fff!important;color:#000!important;overflow:visible!important}
+  .nav{display:none!important}
+  .share-bar{display:none!important}
+  footer{opacity:.25!important}
+  .hero{background:#f5f0e8!important;min-height:auto!important;padding:2cm 1.5cm!important}
+  section{padding:1cm 1.5cm!important;break-inside:avoid}
+  section:nth-child(even){background:#faf8f4!important}
+  .insight-card,.period-card,.finished-item{break-inside:avoid;border-color:#ddd!important}
+  .bar-row .track{background:#eee!important}
+  .chart-h .bar{background:#999!important}
+  .callout{border-left-color:#999!important}
+  .cal-day{background:#eee!important}
+  .cal-day.l1{background:#ddd!important}
+  .cal-day.l2{background:#bbb!important}
+  .cal-day.l3{background:#999!important}
+  .cal-day.l4{background:#666!important}
+  .hero::before,.hero::after,.stat-splash::after,.dim-section::after{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a data-target="overview" class="active">概览</a>
+  <a data-target="dimensions">六维</a>
+  <a data-target="rhythm">阅读时段</a>
+  <a data-target="calendar">阅读日历</a>
+  <a data-target="ranking">阅读排行</a>
+  <a data-target="finished">读完的书</a>
+  <a data-target="trend">阅读趋势</a>
+  <a data-target="categories">品类版图</a>
+  <a data-target="notes">阅读足迹</a>
+</nav>
+
+<div class="hero">
+  <div class="kicker">reading-insight</div>
+  <h1>你的阅读，<br>自有其形状</h1>
+  <div class="hero-stat" id="heroStat"></div>
+  <div class="hero-meta" id="heroMeta"></div>
+  <div class="scroll-hint" style="font-family:var(--serif)">翻阅</div>
+</div>
+
+<!-- 六维走马灯 -->
+<div id="dimensions">
+<div class="dim-section" id="dim-breadth" style="display:none">
+  <div class="dim-kicker">其一 · 六维</div>
+  <div class="dim-header"><h2>阅读广度</h2><span class="dim-score" id="dimScore-breadth"></span></div>
+  <div class="dim-data" id="dimData-breadth"></div>
+  <div class="dim-ref" id="dimRef-breadth"></div>
+</div>
+<div class="dim-section" id="dim-completion" style="display:none">
+  <div class="dim-kicker">其二 · 六维</div>
+  <div class="dim-header"><h2>阅读历程</h2><span class="dim-score" id="dimScore-completion"></span></div>
+  <div class="dim-data" id="dimData-completion"></div>
+  <div class="dim-ref" id="dimRef-completion"></div>
+</div>
+<div class="stat-splash" id="splashDim1" style="display:none">
+  <div class="splash-num" id="splashDim1Num">0</div>
+  <div class="splash-label" id="splashDim1Label"></div>
+  <div class="splash-sub">阅读节奏</div>
+</div>
+<div class="dim-section" id="dim-consistency" style="display:none">
+  <div class="dim-kicker">其三 · 六维</div>
+  <div class="dim-header"><h2>持续性</h2><span class="dim-score" id="dimScore-consistency"></span></div>
+  <div class="dim-data" id="dimData-consistency"></div>
+  <div class="dim-ref" id="dimRef-consistency"></div>
+</div>
+<div class="dim-section" id="dim-depth" style="display:none">
+  <div class="dim-kicker">其四 · 六维</div>
+  <div class="dim-header"><h2>深度</h2><span class="dim-score" id="dimScore-depth"></span></div>
+  <div class="dim-data" id="dimData-depth"></div>
+  <div class="dim-ref" id="dimRef-depth"></div>
+</div>
+<div class="stat-splash" id="splashDim2" style="display:none">
+  <div class="splash-num" id="splashDim2Num">0</div>
+  <div class="splash-label" id="splashDim2Label"></div>
+  <div class="splash-sub">阅读投入</div>
+</div>
+<div class="dim-section" id="dim-investment" style="display:none">
+  <div class="dim-kicker">其五 · 六维</div>
+  <div class="dim-header"><h2>投入</h2><span class="dim-score" id="dimScore-investment"></span></div>
+  <div class="dim-data" id="dimData-investment"></div>
+  <div class="dim-ref" id="dimRef-investment"></div>
+</div>
+<div class="dim-section" id="dim-rhythm" style="display:none">
+  <div class="dim-kicker">其六 · 六维</div>
+  <div class="dim-header"><h2>节奏</h2><span class="dim-score" id="dimScore-rhythm"></span></div>
+  <div class="dim-data" id="dimData-rhythm"></div>
+  <div class="dim-ref" id="dimRef-rhythm"></div>
+</div>
+</div>
+
+<!-- Overview -->
+<section id="overview">
+  <div class="sec-title">概览</div>
+  <div class="sec-desc">阅读的全景，尽在这些数字里。数字是沉默的，但排列在一起，便有了轮廓。</div>
+  <div class="insight-grid" id="overviewGrid"></div>
+</section>
+
+<!-- Reading Rhythm -->
+<section id="rhythm">
+  <div class="sec-title">阅读时段</div>
+  <div class="sec-desc" id="rhythmDesc"></div>
+  <div class="chart-wrap"><div class="chart-h" id="hourlyChart"></div></div>
+  <div class="period-grid" id="periodGrid"></div>
+  <div class="callout" id="rhythmCallout"></div>
+</section>
+<div class="stat-splash" id="splashRhythm" style="display:none">
+  <div class="splash-num" id="splashRhythmNum">0</div>
+  <div class="splash-label" id="splashRhythmLabel"></div>
+  <div class="splash-sub">阅读时段</div>
+</div>
+
+<!-- Calendar -->
+<section id="calendar">
+  <div class="sec-title">阅读日历</div>
+  <div class="sec-desc" id="calendarDesc"></div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="cal-legend"><span style="font-family:var(--serif);font-size:11px">少</span><span class="swatch"></span><span class="swatch l2"></span><span class="swatch l4"></span><span style="font-family:var(--serif);font-size:11px">多</span></div>
+  <div class="callout" id="calendarCallout"></div>
+</section>
+
+<!-- Ranking -->
+<section id="ranking">
+  <div class="sec-title">阅读精力</div>
+  <div class="sec-desc" id="rankingDesc"></div>
+  <div class="bar-compare" id="rankingBars"></div>
+  <div class="callout" id="rankingCallout"></div>
+</section>
+<div class="stat-splash" id="splashRanking" style="display:none">
+  <div class="splash-num" id="splashRankingNum">0</div>
+  <div class="splash-label" id="splashRankingLabel"></div>
+  <div class="splash-sub">阅读集中度</div>
+</div>
+
+<!-- Finished Books -->
+<section id="finished">
+  <div class="sec-title">读毕的书</div>
+  <div class="sec-desc" id="finishedDesc"></div>
+  <div class="finished-grid" id="finishedGrid"></div>
+  <div class="callout" id="finishedCallout"></div>
+</section>
+
+<!-- Reading Trend -->
+<section id="trend">
+  <div class="sec-title">阅读趋势</div>
+  <div class="sec-desc" id="trendDesc"></div>
+  <div class="chart-wrap"><div class="chart-h" id="trendChart"></div></div>
+  <div class="callout" id="trendCallout"></div>
+</section>
+<div class="stat-splash" id="splashTrend" style="display:none">
+  <div class="splash-num" id="splashTrendNum">0</div>
+  <div class="splash-label" id="splashTrendLabel"></div>
+  <div class="splash-sub">阅读趋势</div>
+</div>
+
+<!-- Categories -->
+<section id="categories">
+  <div class="sec-title">品类版图</div>
+  <div class="sec-desc" id="categoryDesc"></div>
+  <div class="bar-compare" id="categoryBars"></div>
+  <div class="callout" id="categoryCallout"></div>
+</section>
+
+<!-- Notes -->
+<section id="notes">
+  <div class="sec-title">阅读足迹</div>
+  <div class="sec-desc" id="notesDesc"></div>
+  <div class="insight-grid" id="notesGrid"></div>
+  <div class="callout" id="notesCallout"></div>
+</section>
+
+<div class="share-bar" id="shareBar">
+  <button onclick="saveAsImage()">保存为图片</button>
+  <button class="outline" onclick="copyAsImage()">复制图片</button>
+  <span class="feedback" id="shareFeedback"></span>
+</div>
+
+<footer>reading-insight · 你的阅读自有其形状</footer>
+
+<script>
+window.onerror = function(msg, url, line, col, err) {
+  console.error('REPORT ERROR:', msg, 'at', line + ':' + col);
+  document.getElementById('heroStat').textContent = '渲染出错了，请检查控制台 (F12)';
+};
+</script>
+<script>
+const D = __REPORT_DATA__;
+const N = __NARRATIONS__;
+const DG = __DIAGNOSIS__;
+const DIM_KEYS = ['breadth','completion','consistency','depth','investment','rhythm'];
+
+function narrate(key, fallback) {
+  const t = (N && N[key]) ? N[key] : fallback;
+  return t.replace(/[*#`>_~]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+}
+
+// Hero
+(function() {
+  const heroStat = document.getElementById('heroStat');
+  const heroMeta = document.getElementById('heroMeta');
+  const O = D.overview;
+  const quote = narrate('hero', '每一本书都是一段沉默的对话。数据记下了翻开的时间，却记不下那些被一句话击中的瞬间。');
+  heroStat.innerHTML = '&ldquo;' + quote + '&rdquo;';
+  heroMeta.innerHTML = '<span>累计 ' + O.totalMinutes + ' 分钟 &middot; ' + O.totalDays + ' 天 &middot; ' + O.totalBooks + ' 本书</span>';
+})();
+
+function card(icon, nb, lbl, note, cls) {
+  return `<div class="insight-card${cls ? ' ' + cls : ''}">
+    <div class="icon">${icon}</div>
+    <div class="nb">${nb}</div>
+    <div class="lbl">${lbl}</div>
+    <div class="note">${note}</div>
+  </div>`;
+}
+
+// Overview
+const O = D.overview;
+const S = D.concentration;
+document.getElementById('overviewGrid').innerHTML =
+  card('壹', `${O.currentMonthMinutes}<span class="unit"> 分钟</span>`, '本月阅读',
+    `${O.currentMonthDays} 天 · 平均每天 ${O.currentMonthDays > 0 ? Math.round(O.currentMonthMinutes / O.currentMonthDays) : 0} 分钟`) +
+  card('贰', `${O.finishedBooks}`, '读完的书',
+    `共读完 ${O.finishedBooks} 本，占书架的 ${O.totalBooks > 0 ? Math.round(O.finishedBooks / O.totalBooks * 100) : 0}%`) +
+  card('叁', `${O.currentStreak}<span class="unit"> 天</span>`, '当前连续阅读',
+    `最长连续阅读 ${O.longestStreak} 天`);
+
+const colors = ['c1','c2','c3','c4','c5','c6'];
+
+// Reading Rhythm
+const R = D.readingRhythm;
+document.getElementById('rhythmDesc').textContent =
+  `一天中，阅读的高峰在 ${R.peakHour} 左右。累计 ${R.totalMinutes} 分钟的阅读时段分布如下。`;
+document.getElementById('hourlyChart').innerHTML =
+  R.hourlyMinutes.map((m, i) =>
+    `<div class="bar-wrap"><div class="bar" style="height:${R.totalMinutes > 0 ? m / Math.max(...R.hourlyMinutes) * 100 : 0}%"></div><div class="bar-label">${String(i).padStart(2,'0')}</div></div>`
+  ).join('');
+document.getElementById('periodGrid').innerHTML =
+  R.periods.map(p =>
+    `<div class="period-card"><div class="pct">${p.pct}%</div><div class="name">${p.period.split(' ')[0]}</div><div class="mins">${p.minutes} min</div></div>`
+  ).join('');
+document.getElementById('rhythmCallout').innerHTML =
+  `<div class="q">${narrate('rhythm', ('你在 ' + R.periods.sort((a,b) => b.pct - a.pct)[0].period + ' 读得最多。' + R.peakHour + ' 前后，是你和书最亲密的时刻。'))}</div>
+  <div class="src">${N && N.rhythm ? 'AI · 叙事' : 'insight'} · 阅读时段</div>`;
+
+// Calendar
+const CAL = D.calendar;
+const calDays = CAL.weeks.flat();
+const readDays = calDays.filter(d => d.minutes > 0).length;
+document.getElementById('calendarDesc').textContent =
+  `最近 ${calDays.length} 天中有 ${readDays} 天在读书。每个格子代表一天的阅读量。`;
+document.getElementById('calendarGrid').innerHTML =
+  CAL.weeks.map(w =>
+    `<div class="cal-week">${w.map(d => {
+      let cls = 'cal-day';
+      if (d.minutes > 0) {
+        const ratio = d.minutes / CAL.maxMinute;
+        cls += ratio > 0.66 ? ' l4' : ratio > 0.33 ? ' l3' : ' l2';
+      }
+      if (d.isToday) cls += ' today';
+      return `<div class="${cls}" title="${d.date}: ${d.minutes}min"></div>`;
+    }).join('')}</div>`
+  ).join('');
+const streakText = O.currentStreak > 1 ? `连续阅读 ${O.currentStreak} 天` : '';
+document.getElementById('calendarCallout').innerHTML =
+  `<div class="q">${narrate('calendar', (readDays + ' 天有书相伴。' + (streakText ? streakText + '。' : '') + '有时读得多，有时读得少，好在一直在读。'))}</div>
+  <div class="src">${N && N.calendar ? 'AI · 叙事' : 'insight'} · 阅读日历</div>`;
+
+// Ranking
+document.getElementById('rankingDesc').textContent =
+  `你在阅读上投入了 ${S.yearTotalMinutes} 分钟。以下是投入时间最多的书。`;
+const barsHtml = S.topBooks.filter(b => b.minutes > 0).map((b, i) =>
+  `<div class="bar-row">
+    <div class="label">${b.title}</div>
+    <div class="track"><div class="fill ${colors[i]}" style="width:${b.percentOfYear}%"></div></div>
+    <div class="val">${b.minutes} min</div>
+  </div>`
+).join('');
+document.getElementById('rankingBars').innerHTML = barsHtml || '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无阅读数据</div>';
+document.getElementById('rankingCallout').innerHTML =
+  `<div class="q">${narrate('ranking', '精力流向哪里，人就长成什么样子。排名靠前的这些书，勾勒出了这段时间的你。')}</div>
+  <div class="src">${N && N.ranking ? 'AI · 叙事' : 'insight'} · 阅读精力</div>`;
+
+// Finished Books
+const FB = D.finishedBooks;
+document.getElementById('finishedDesc').textContent =
+  `你共读完了 ${O.finishedBooks} 本书。`;
+document.getElementById('finishedGrid').innerHTML = FB.length > 0
+  ? FB.map(b =>
+      `<div class="finished-item">
+        <div class="title">${b.title}</div>
+        <div class="meta">
+          ${b.author ? `<span>${b.author}</span>` : ''}
+          ${b.minutes > 0 ? `<span>${b.minutes} min</span>` : ''}
+          ${b.notes > 0 ? `<span>${b.notes} 条笔记</span>` : ''}
+        </div>
+      </div>`
+    ).join('')
+  : '<div style="opacity:.35;padding:2vh 0;grid-column:1/-1;font-family:var(--serif)">暂无读完的书</div>';
+document.getElementById('finishedCallout').innerHTML =
+  `<div class="q">${narrate('finished', (FB.length > 0 ? '每本读完的书，都是一段完整的旅程。读完了，但书里的东西会留下来。' : '读得不多，但每本翻开的书都留下了痕迹——这也许是下一段旅程的起点。'))}</div>
+  <div class="src">${N && N.finished ? 'AI · 叙事' : 'insight'} · 读毕的书</div>`;
+
+// Reading Trend
+const TR = D.readingTrend;
+document.getElementById('trendDesc').textContent =
+  `过去 ${TR.months.length} 个月的阅读量变化。`;
+const trendMax = Math.max(...TR.months.map(m => m.minutes), 1);
+document.getElementById('trendChart').innerHTML =
+  TR.months.map(m =>
+    `<div class="bar-wrap" title="${m.label}: ${m.minutes}min">
+      <div class="bar" style="height:${m.minutes / trendMax * 100}%;${m.isComplete ? '' : 'opacity:0.35'}"></div>
+      <div class="bar-label">${m.label.slice(2)}</div>
+    </div>`
+  ).join('');
+document.getElementById('trendCallout').innerHTML =
+  `<div class="q">${narrate('trend', '阅读量有高有低，像呼吸一样自然。不必在意单月的涨落，时间拉长看，总在往前走。')}</div>
+  <div class="src">${N && N.trend ? 'AI · 叙事' : 'insight'} · 阅读趋势</div>`;
+
+// Categories
+const CM = D.categoryMix;
+document.getElementById('categoryDesc').textContent =
+  `你涉猎了 ${CM.categories.length} 个阅读品类。`;
+const catMax = Math.max(...CM.categories.map(c => c.minutes), 1);
+document.getElementById('categoryBars').innerHTML = CM.categories.length > 0
+  ? CM.categories.map((c, i) =>
+      `<div class="bar-row">
+        <div class="label">${c.name}</div>
+        <div class="track"><div class="fill ${colors[i % 6]}" style="width:${c.minutes / catMax * 100}%"></div></div>
+        <div class="val">${c.minutes} min</div>
+      </div>`
+    ).join('')
+  : '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无品类数据</div>';
+document.getElementById('categoryCallout').innerHTML =
+  `<div class="q">${narrate('category', (CM.categories.length > 0 ? '品类是一张兴趣的地图。方向，藏在读过的书里。' : '品类虽不多，专注本身也是一种深度。'))}</div>
+  <div class="src">${N && N.category ? 'AI · 叙事' : 'insight'} · 品类版图</div>`;
+
+// Notes
+const KF = D.notes;
+document.getElementById('notesDesc').textContent =
+  `${KF.totalNotes} 条笔记，分布在 ${KF.booksWithNotes} 本书中。`;
+document.getElementById('notesGrid').innerHTML =
+  card('甲', `${KF.totalNotes}`, '总笔记数',
+    `共 ${KF.booksWithNotes} 本书有笔记${KF.booksWithNotes > 0 ? '，平均每本 ' + Math.round(KF.totalNotes / KF.booksWithNotes * 10) / 10 + ' 条' : ''}`) +
+  card('乙', `${KF.mostNotedBook}`, '笔记最多的书',
+    `${KF.mostNotedCount} 条笔记`) +
+  card('丙', `${KF.notedBooks.length > 1 ? KF.notedBooks[1]?.title || '—' : '—'}`, '第二多',
+    `${KF.notedBooks[1]?.totalNotes || 0} 条笔记`);
+document.getElementById('notesCallout').innerHTML =
+  `<div class="q">${narrate('notes', '每一行划线和批注，都是你和书之间的私密对话。划过的是句子，留下的是思想的折痕。')}</div>
+  <div class="src">${N && N.notes ? 'AI · 叙事' : 'insight'} · 阅读足迹</div>`;
+
+// Dimension rendering
+(function renderDimensions() {
+  if (!DG || !DG.hasStandardScores) return;
+
+  const DIM_LABELS = {
+    breadth:'阅读广度', completion:'阅读历程', consistency:'持续性',
+    depth:'深度', investment:'投入', rhythm:'节奏'
+  };
+  const DIM_EV_TEXTS = {
+    breadth: e => `涉猎了 <strong>${e.categoryCount}</strong> 个品类，最集中的品类占 <strong>${e.categoryConcentration}%</strong>${e.categoryConcentration < 40 ? '，分布相当均匀' : e.categoryConcentration > 70 ? '，注意力比较集中' : ''}。`,
+    completion: e => `书架上 <strong>${e.totalBooks}</strong> 本书，读完了 <strong>${e.finishedCount}</strong> 本（<strong>${e.completionRate}%</strong>）。`,
+    consistency: e => `连续阅读 <strong>${e.currentStreak}</strong> 天，最长 <strong>${e.longestStreak}</strong> 天。过去 <strong>${e.totalMonths}</strong> 个月中，有 <strong>${e.activeMonths}</strong> 个月在读书。`,
+    depth: e => `平均每本笔记 <strong>${e.avgNotesPerBook}</strong> 条，<strong>${e.noteRate}%</strong> 的书留下了你的笔迹${e.avgNotesPerBook > 5 ? '，看得出读得很细致' : '，或许还可以多写几句'}。`,
+    investment: e => `累计 <strong>${e.totalMinutes}</strong> 分钟，<strong>${e.totalDays}</strong> 天中有书相伴，日均 <strong>${e.avgDailyMinutes}</strong> 分钟${e.avgDailyMinutes > 30 ? '，每天半小时已成习惯' : '，阅读是生活缝隙里的光'}。`,
+    rhythm: e => `阅读高峰在 <strong>${e.peakHour}</strong>，这个时段占了 <strong>${e.periodConcentration}%</strong> 的阅读时间${e.periodConcentration > 50 ? '，偏爱在固定的时间读书' : '，阅读时间分布得很自由'}。`
+  };
+
+  const xref = {};
+  if (DG.hasCrossReferences && DG.crossReferences) {
+    DG.crossReferences.forEach(x => { xref[x.dimension] = x; });
+  }
+
+  DIM_KEYS.forEach(key => {
+    const section = document.getElementById('dim-' + key);
+    if (!section) return;
+    const d = DG.dimensions && DG.dimensions[key];
+    if (!d || d.score === null) { section.style.display = 'none'; return; }
+    section.style.display = '';
+
+    const scoreEl = document.getElementById('dimScore-' + key);
+    if (scoreEl) scoreEl.textContent = d.score + ' 分';
+
+    const dataEl = document.getElementById('dimData-' + key);
+    if (dataEl && DIM_EV_TEXTS[key]) {
+      dataEl.innerHTML = DIM_EV_TEXTS[key](d.evidence);
+    }
+
+    const refEl = document.getElementById('dimRef-' + key);
+    if (refEl && xref[key]) {
+      const x = xref[key];
+      refEl.innerHTML =
+        '<div class="dim-ref-line">与你相通的读书法 · ' + x.methodologyName + '</div>' +
+        (x.note ? '<div style="font-family:var(--serif);font-size:clamp(.8rem,1vw,.9rem);color:var(--ink-soft);opacity:.65;margin-bottom:1vh;line-height:1.6">' + x.note + '</div>' : '') +
+        (x.quote ? '<div class="dim-ref-quote">&ldquo;' + x.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + x.methodologyName + '</span></div>' : '');
+    } else if (refEl) {
+      if (DG.hasProfileMatches && DG.topMatch) {
+        refEl.innerHTML =
+          '<div class="dim-ref-line">与你相通的读书法</div>' +
+          '<div class="dim-ref-author">' + DG.topMatch.methodology.name + ' · ' + DG.topMatch.methodology.author + '</div>' +
+          (DG.topMatch.quote ? '<div class="dim-ref-quote">&ldquo;' + DG.topMatch.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + DG.topMatch.methodology.name + '</span></div>' : '');
+      } else {
+        refEl.style.display = 'none';
+      }
+    }
+  });
+
+  // Radar chart
+  (function drawRadar() {
+    if (!DG.standardScores.radarData) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'radarChart';
+    canvas.style.cssText = 'width:100%;height:100%';
+    const lastDim = document.querySelector('.dim-section:last-of-type');
+    if (!lastDim) return;
+    const heading = document.createElement('div');
+    heading.style.cssText = 'text-align:center;margin:4vh auto 0;font-family:var(--serif);font-size:13px;letter-spacing:.15em;color:var(--ink-light);opacity:.45';
+    heading.textContent = '六维全景';
+    lastDim.after(heading);
+    const wrap = document.createElement('div');
+    wrap.className = 'radar-wrap';
+    wrap.appendChild(canvas);
+    heading.after(wrap);
+
+    const data = DG.standardScores.radarData;
+    const maxScore = 10;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0) return;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const W = rect.width, H = rect.height;
+    const cx = W / 2, cy = H / 2;
+    const R = Math.min(cx, cy) * 0.55;
+    const n = data.length;
+    const angleStep = (Math.PI * 2) / n;
+
+    for (let lv = 1; lv <= 5; lv++) {
+      const r = (R / 5) * lv;
+      ctx.beginPath();
+      for (let i = 0; i <= n; i++) {
+        const angle = -Math.PI / 2 + i * angleStep;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(44,36,22,.1)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    for (let i = 0; i < n; i++) {
+      const angle = -Math.PI / 2 + i * angleStep;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + R * Math.cos(angle), cy + R * Math.sin(angle));
+      ctx.strokeStyle = 'rgba(44,36,22,.08)';
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const idx = i % n;
+      const angle = -Math.PI / 2 + idx * angleStep;
+      const val = Math.min(data[idx].value || 0, maxScore);
+      const r = (val / maxScore) * R;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(184,134,11,.18)';
+    ctx.fill();
+    ctx.strokeStyle = '#b8860b';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    for (let i = 0; i < n; i++) {
+      const angle = -Math.PI / 2 + i * angleStep;
+      const val = Math.min(data[i].value || 0, maxScore);
+      const r = (val / maxScore) * R;
+      const x = cx + r * Math.cos(angle);
+      const y = cy + r * Math.sin(angle);
+      ctx.beginPath();
+      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#b8860b';
+      ctx.fill();
+    }
+    ctx.font = '10px var(--serif)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(44,36,22,.45)';
+    for (let i = 0; i < n; i++) {
+      const angle = -Math.PI / 2 + i * angleStep;
+      const lr = R + 22;
+      const x = cx + lr * Math.cos(angle);
+      const y = cy + lr * Math.sin(angle);
+      ctx.fillText(data[i].axis, x, y);
+    }
+  })();
+})();
+
+// Splash interstitials
+(function() {
+  const R = D.readingRhythm;
+  const S = D.concentration;
+
+  const topPeriod = R.periods ? R.periods.sort((a,b) => b.pct - a.pct)[0] : null;
+  if (topPeriod && topPeriod.minutes > 0) {
+    document.getElementById('splashDim1').style.display = '';
+    document.getElementById('splashDim1Num').textContent = topPeriod.pct + '%';
+    document.getElementById('splashDim1Label').textContent =
+      '你在 ' + topPeriod.period + ' 的阅读占比最高 · ' + topPeriod.minutes + ' 分钟';
+    document.getElementById('splashDim1').querySelector('.splash-sub').textContent = '阅读节奏';
+  }
+
+  if (S.top2Percent > 0 && S.yearTotalMinutes > 0) {
+    document.getElementById('splashDim2').style.display = '';
+    document.getElementById('splashDim2Num').textContent = S.top2Percent + '%';
+    document.getElementById('splashDim2Label').textContent =
+      '阅读集中度 · 投入最多的两本书';
+  }
+})();
+
+function animateCountUp(el, target, start, duration, onDone) {
+  const isPct = String(target).includes('%');
+  const numTarget = parseFloat(target) || 0;
+  if (numTarget === 0) { if (onDone) onDone(); return; }
+  const startTime = performance.now();
+  function tick(now) {
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    const current = Math.round(start + (numTarget - start) * eased);
+    el.textContent = isPct ? current + '%' : current;
+    if (t < 1) requestAnimationFrame(tick);
+    else if (onDone) onDone();
+  }
+  requestAnimationFrame(tick);
+}
+
+// Nav scroll spy
+(function() {
+  const navLinks = document.querySelectorAll('.nav a');
+  const sections = [];
+  navLinks.forEach(a => {
+    const el = document.getElementById(a.dataset.target);
+    if (el) sections.push({ el, link: a });
+  });
+  const dimContainer = document.getElementById('dimensions');
+  if (dimContainer) {
+    const dimLink = document.querySelector('.nav a[data-target="dimensions"]');
+    if (dimLink) sections.push({ el: dimContainer, link: dimLink });
+  }
+
+  const obs = new IntersectionObserver(() => {
+    let activeSection = null;
+    sections.forEach(({ el, link }) => {
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.3) {
+        activeSection = link;
+      }
+    });
+    navLinks.forEach(a => a.classList.toggle('active', a === activeSection));
+  }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] });
+  sections.forEach(({ el }) => { if (el) obs.observe(el); });
+})();
+
+// IntersectionObserver for stat splashes
+(function() {
+  const splashObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const numEl = e.target.querySelector('.splash-num');
+        const labelEl = e.target.querySelector('.splash-label');
+        if (numEl && !numEl.classList.contains('visible')) {
+          const val = numEl.textContent;
+          numEl.classList.add('visible');
+          animateCountUp(numEl, val, 0, 600);
+        }
+        if (labelEl) {
+          setTimeout(() => labelEl.style.opacity = '1', 400);
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.stat-splash').forEach(el => splashObs.observe(el));
+})();
+
+// Calendar tooltip
+(function() {
+  const days = document.querySelectorAll('.cal-day');
+  days.forEach(d => {
+    const title = d.getAttribute('title');
+    if (title) {
+      d.addEventListener('mouseenter', function(e) {
+        const tip = document.createElement('div');
+        tip.textContent = title;
+        tip.style.cssText = 'position:fixed;z-index:300;padding:4px 10px;background:#2c2416;color:#f7f3eb;font-family:var(--serif);font-size:11px;border-radius:3px;pointer-events:none;white-space:nowrap';
+        tip.id = 'calTip';
+        document.body.appendChild(tip);
+        const rect = d.getBoundingClientRect();
+        tip.style.left = (rect.left + rect.width / 2 - tip.offsetWidth / 2) + 'px';
+        tip.style.top = (rect.top - tip.offsetHeight - 6) + 'px';
+      });
+      d.addEventListener('mouseleave', function() {
+        const tip = document.getElementById('calTip');
+        if (tip) tip.remove();
+      });
+    }
+  });
+})();
+
+// Nav click
+document.querySelectorAll('.nav a').forEach(a => {
+  a.addEventListener('click', () => {
+    document.querySelectorAll('.nav a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+    const el = document.getElementById(a.dataset.target);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Animate bars on scroll
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.fill').forEach(f => {
+        const w = f.style.width;
+        f.style.width = '0%';
+        setTimeout(() => f.style.width = w, 150);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.bar-compare').forEach(el => barObs.observe(el));
+
+// ===== Image sharing =====
+const H2C_URLS = [
+  'https://cdn.jsdelivr.net/gh/niklasvh/html2canvas@develop/dist/html2canvas.min.js',
+  'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
+  'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+];
+
+function loadHtml2canvas() {
+  return new Promise((resolve, reject) => {
+    if (window.html2canvas) return resolve(window.html2canvas);
+    const urls = H2C_URLS.slice();
+    function tryNext() {
+      if (!urls.length) return reject(new Error('html2canvas 加载失败'));
+      const s = document.createElement('script');
+      s.src = urls.shift();
+      s.onload = () => { setTimeout(() => resolve(window.html2canvas), 0); };
+      s.onerror = tryNext;
+      document.head.appendChild(s);
+    }
+    tryNext();
+  });
+}
+
+async function neutralizeOklch() {
+  const links = [...document.querySelectorAll('link[rel="stylesheet"][href]')];
+  await Promise.all(links.map(async (link) => {
+    try {
+      const res = await fetch(link.href);
+      if (!res.ok) return;
+      let css = await res.text();
+      if (!css.includes('oklch')) return;
+      css = css.replace(/oklch\([^)]*\)/gi, (match) => {
+        try {
+          const el = document.createElement('div');
+          el.style.setProperty('color', match);
+          document.body.appendChild(el);
+          const rgb = getComputedStyle(el).color;
+          document.body.removeChild(el);
+          return rgb || 'rgb(128,128,128)';
+        } catch(e) { return 'rgb(128,128,128)'; }
+      });
+      const style = document.createElement('style');
+      style.textContent = css;
+      link.parentNode.insertBefore(style, link);
+      link.remove();
+    } catch(e) {}
+  }));
+}
+
+async function captureReport() {
+  await neutralizeOklch();
+  const h2c = await loadHtml2canvas();
+  await document.fonts.ready;
+  const shareBar = document.getElementById('shareBar');
+  if (shareBar) shareBar.style.display = 'none';
+  const bodyHeight = document.body.scrollHeight;
+  const scale = bodyHeight > 6000 ? 1 : 2;
+  try {
+    return await h2c(document.body, {
+      useCORS: true, logging: false, scale,
+      backgroundColor: '#f7f3eb',
+      height: bodyHeight, windowHeight: bodyHeight,
+      foreignObjectRendering: true,
+    });
+  } finally {
+    if (shareBar) shareBar.style.display = '';
+  }
+}
+
+function showFeedback(msg) {
+  const fb = document.getElementById('shareFeedback');
+  fb.textContent = msg;
+  fb.classList.add('show');
+  setTimeout(() => fb.classList.remove('show'), 2000);
+}
+
+let _capturedCanvas = null;
+let _capturePromise = null;
+
+async function getOrCapture() {
+  if (_capturedCanvas) return _capturedCanvas;
+  if (!_capturePromise) _capturePromise = captureReport();
+  _capturedCanvas = await _capturePromise;
+  return _capturedCanvas;
+}
+
+async function saveAsImage() {
+  try {
+    const canvas = await getOrCapture();
+    const link = document.createElement('a');
+    link.download = 'reading-report.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showFeedback('已保存');
+  } catch (e) {
+    console.error('saveAsImage:', e);
+    showFeedback('保存失败，请截图分享');
+  }
+}
+
+async function copyAsImage() {
+  if (typeof ClipboardItem === 'undefined') {
+    showFeedback('当前浏览器不支持复制图片，请保存为图片');
+    return;
+  }
+  try {
+    const canvas = await getOrCapture();
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    await navigator.clipboard.write([
+      new ClipboardItem({ 'image/png': blob })
+    ]);
+    showFeedback('已复制');
+  } catch (e) {
+    console.error('copyAsImage:', e);
+    if (e.name === 'NotAllowedError') {
+      showFeedback('复制被浏览器拦截，请再次点击');
+    } else {
+      showFeedback('复制失败，请尝试保存为图片');
+    }
+  }
+}
+
+setTimeout(() => { getOrCapture().catch(() => {}); }, 2000);
+</script>
+</body>
+</html>

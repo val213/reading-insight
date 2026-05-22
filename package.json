@@ -1,0 +1,25 @@
+{
+  "name": "reading-insight",
+  "version": "2.0.0",
+  "description": "基于微信读书数据 × 名人阅读心法的文艺风格阅读洞察",
+  "type": "commonjs",
+  "main": "cli.js",
+  "bin": {
+    "reading-insight": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "src/",
+    "templates/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "dependencies": {
+    "playwright": "^1.60.0"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}
