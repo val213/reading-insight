@@ -801,7 +801,7 @@ document.getElementById('periodGrid').innerHTML =
   ).join('');
 document.getElementById('rhythmCallout').innerHTML =
   `<div class="q">${narrate('rhythm', ('你在 ' + R.periods.sort((a,b) => b.pct - a.pct)[0].period + ' 读得最多。' + R.peakHour + ' 前后，是你和书最亲密的时刻。'))}</div>
-  <div class="src">${N && N.rhythm ? 'AI · 叙事' : 'insight'} · 阅读时段</div>`;
+  <div class="src">阅读时段</div>`;
 
 // Calendar
 const CAL = D.calendar;
@@ -824,7 +824,7 @@ document.getElementById('calendarGrid').innerHTML =
 const streakText = O.currentStreak > 1 ? `连续阅读 ${O.currentStreak} 天` : '';
 document.getElementById('calendarCallout').innerHTML =
   `<div class="q">${narrate('calendar', (readDays + ' 天有书相伴。' + (streakText ? streakText + '。' : '') + '有时读得多，有时读得少，好在一直在读。'))}</div>
-  <div class="src">${N && N.calendar ? 'AI · 叙事' : 'insight'} · 阅读日历</div>`;
+  <div class="src">阅读日历</div>`;
 
 // Ranking
 document.getElementById('rankingDesc').textContent =
@@ -839,7 +839,7 @@ const barsHtml = S.topBooks.filter(b => b.minutes > 0).map((b, i) =>
 document.getElementById('rankingBars').innerHTML = barsHtml || '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无阅读数据</div>';
 document.getElementById('rankingCallout').innerHTML =
   `<div class="q">${narrate('ranking', '精力流向哪里，人就长成什么样子。排名靠前的这些书，勾勒出了这段时间的你。')}</div>
-  <div class="src">${N && N.ranking ? 'AI · 叙事' : 'insight'} · 阅读精力</div>`;
+  <div class="src">阅读精力</div>`;
 
 // Finished Books
 const FB = D.finishedBooks;
@@ -859,7 +859,7 @@ document.getElementById('finishedGrid').innerHTML = FB.length > 0
   : '<div style="opacity:.35;padding:2vh 0;grid-column:1/-1;font-family:var(--serif)">暂无读完的书</div>';
 document.getElementById('finishedCallout').innerHTML =
   `<div class="q">${narrate('finished', (FB.length > 0 ? '每本读完的书，都是一段完整的旅程。读完了，但书里的东西会留下来。' : '读得不多，但每本翻开的书都留下了痕迹——这也许是下一段旅程的起点。'))}</div>
-  <div class="src">${N && N.finished ? 'AI · 叙事' : 'insight'} · 读毕的书</div>`;
+  <div class="src">读毕的书</div>`;
 
 // Reading Trend
 const TR = D.readingTrend;
@@ -875,7 +875,7 @@ document.getElementById('trendChart').innerHTML =
   ).join('');
 document.getElementById('trendCallout').innerHTML =
   `<div class="q">${narrate('trend', '阅读量有高有低，像呼吸一样自然。不必在意单月的涨落，时间拉长看，总在往前走。')}</div>
-  <div class="src">${N && N.trend ? 'AI · 叙事' : 'insight'} · 阅读趋势</div>`;
+  <div class="src">阅读趋势</div>`;
 
 // Categories
 const CM = D.categoryMix;
@@ -893,7 +893,7 @@ document.getElementById('categoryBars').innerHTML = CM.categories.length > 0
   : '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无品类数据</div>';
 document.getElementById('categoryCallout').innerHTML =
   `<div class="q">${narrate('category', (CM.categories.length > 0 ? '品类是一张兴趣的地图。方向，藏在读过的书里。' : '品类虽不多，专注本身也是一种深度。'))}</div>
-  <div class="src">${N && N.category ? 'AI · 叙事' : 'insight'} · 品类版图</div>`;
+  <div class="src">品类版图</div>`;
 
 // Notes
 const KF = D.notes;
@@ -908,7 +908,7 @@ document.getElementById('notesGrid').innerHTML =
     `${KF.notedBooks[1]?.totalNotes || 0} 条笔记`);
 document.getElementById('notesCallout').innerHTML =
   `<div class="q">${narrate('notes', '每一行划线和批注，都是你和书之间的私密对话。划过的是句子，留下的是思想的折痕。')}</div>
-  <div class="src">${N && N.notes ? 'AI · 叙事' : 'insight'} · 阅读足迹</div>`;
+  <div class="src">阅读足迹</div>`;
 
 // Portrait grid
 (function renderPortrait() {
