@@ -547,7 +547,7 @@ server.listen(PORT, () => {
   console.log('');
   console.log('  ╔══════════════════════════════════╗');
   console.log('  ║     reading-insight  v2.0.0      ║');
-  console.log('  ║   阅读深度洞察 · 文艺风格报告     ║');
+  console.log('  ║            阅读深度洞察           ║');
   console.log('  ╚══════════════════════════════════╝');
   console.log('');
   console.log('  打开浏览器:');

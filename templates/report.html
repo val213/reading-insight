@@ -6,7 +6,7 @@
 <title>阅读报告 · reading-insight</title>
 <script>/* html2canvas will be loaded dynamically on demand with CDN fallback */</script>
 <style>
-/* ===== reading-insight · 文艺风格报告 ===== */
+/* ===== reading-insight ===== */
 *{box-sizing:border-box;margin:0;padding:0}
 
 :root{
@@ -496,45 +496,49 @@ section:nth-child(even){
   margin-top:2px;
 }
 
-/* ===== Calendar ===== */
+/* ===== Calendar — GitHub 风格自适应 ===== */
+#calendar{padding:7vh 4vw}
 .calendar{
   display:flex;
   gap:3px;
-  overflow-x:auto;
   padding:1vh 0;
 }
-.cal-week{display:flex;flex-direction:column;gap:3px}
+.cal-week{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
 .cal-day{
-  width:14px;
-  height:14px;
-  border-radius:2px;
+  aspect-ratio:1;
+  border-radius:3px;
   background:rgba(44,36,22,.03);
 }
-.cal-day.l1{background:rgba(184,134,11,.15)}
-.cal-day.l2{background:rgba(184,134,11,.3)}
-.cal-day.l3{background:rgba(184,134,11,.5)}
-.cal-day.l4{background:rgba(184,134,11,.75)}
+.cal-day.l1{background:rgba(184,134,11,.2)}
+.cal-day.l2{background:rgba(184,134,11,.4)}
+.cal-day.l3{background:rgba(184,134,11,.6)}
+.cal-day.l4{background:rgba(184,134,11,.85)}
 .cal-day.today{
   outline:2px solid var(--ink);
-  outline-offset:-1px;
-  border-radius:2px;
+  outline-offset:2px;
+  border-radius:3px;
 }
 .cal-legend{
   display:flex;
   align-items:center;
-  gap:4px;
+  gap:6px;
   margin-top:1.5vh;
   font-family:var(--serif);
   font-size:11px;
   color:var(--ink-light);
 }
 .cal-legend .swatch{
-  width:10px;height:10px;
+  width:12px;height:12px;
   border-radius:2px;
   background:rgba(44,36,22,.03);
 }
-.cal-legend .swatch.l2{background:rgba(184,134,11,.3)}
-.cal-legend .swatch.l4{background:rgba(184,134,11,.75)}
+.cal-legend .swatch.l2{background:rgba(184,134,11,.4)}
+.cal-legend .swatch.l4{background:rgba(184,134,11,.85)}
 
 /* ===== Finished Books ===== */
 .finished-grid{
@@ -739,11 +743,13 @@ footer{
   .bar-row .track{background:#eee!important}
   .chart-h .bar{background:#999!important}
   .callout{border-left-color:#999!important}
-  .cal-day{background:#eee!important}
+  .cal-day{background:#eee!important;width:18px!important;height:18px!important;aspect-ratio:unset!important}
+  .cal-week{flex:none!important}
   .cal-day.l1{background:#ddd!important}
   .cal-day.l2{background:#bbb!important}
   .cal-day.l3{background:#999!important}
   .cal-day.l4{background:#666!important}
+  #calendar{padding:1cm 1cm!important}
   .hero::before,.hero::after,.stat-splash::after,.dim-section::after{display:none!important}
 }
 </style>
