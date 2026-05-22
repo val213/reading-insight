@@ -325,8 +325,8 @@ footer{
 <div class="page" id="page">
   <div class="kicker">reading-insight</div>
   <h1>你的阅读<br>自有其形状</h1>
-  <div class="lead">数据不说话，但排列在一起就有了轮廓。好读书，也懂读书。</div>
-
+  <div class="lead">数据不说话，但排列在一起就有了轮廓。</div>
+  <div class="lead">好读书，也懂读书。</div>
   <div class="preview-hint">
     <div class="ph-icon"><span></span><span></span><span></span></div>
     输入微信读书 API Key，生成你的专属阅读洞见

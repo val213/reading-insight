@@ -191,149 +191,43 @@ section:nth-child(even){
   line-height:1.7;
 }
 
-/* ===== Stat Splash (interstitial) ===== */
-.stat-splash{
-  min-height:45vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  background:var(--paper-deep);
-  padding:6vh 8vw;
+/* ===== Portrait Grid · 六维画像 ===== */
+.portrait-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2vw;
+  margin-top:3vh;
+}
+.portrait-card{
+  padding:3vh 2vw;
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.5);
   position:relative;
+  transition:border-color .2s;
 }
-.stat-splash::after{
-  content:'';
-  position:absolute;
-  bottom:0;left:8vw;right:8vw;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(44,36,22,.12),transparent);
+.portrait-card:hover{border-color:rgba(184,134,11,.15)}
+.portrait-card .p-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  margin-bottom:1.5vh;
 }
-.stat-splash .splash-num{
+.portrait-card .p-data{
   font-family:var(--serif);
-  font-weight:700;
-  font-size:clamp(2.8rem,7vw,5.5rem);
-  line-height:1;
-  letter-spacing:-.01em;
-  color:var(--accent);
-  opacity:0;
-  transform:translateY(8px);
-  transition:all .8s ease;
-}
-.stat-splash .splash-num.visible{opacity:1;transform:translateY(0)}
-.stat-splash .splash-label{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(.95rem,1.3vw,1.2rem);
+  font-size:clamp(.8rem,.95vw,.9rem);
   color:var(--ink-soft);
-  margin-top:2vh;
-  max-width:30em;
   line-height:1.7;
 }
-.stat-splash .splash-sub{
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--ink-light);
-  margin-top:2vh;
-}
-
-/* ===== Dimension Sections ===== */
-.dim-section{
-  min-height:45vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  padding:6vh 8vw;
-  background:var(--paper-deep);
-  color:var(--ink);
-  position:relative;
-}
-.dim-section::after{
-  content:'';
-  position:absolute;
-  bottom:0;left:8vw;right:8vw;
-  height:1px;
-  background:linear-gradient(90deg,transparent,rgba(44,36,22,.1),transparent);
-}
-.dim-section .dim-kicker{
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--ink-light);
-  margin-bottom:2vh;
-}
-.dim-section .dim-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  margin-bottom:2vh;
-}
-.dim-section .dim-header h2{
-  font-family:var(--serif);
-  font-weight:700;
-  font-size:clamp(1.3rem,2.8vw,2rem);
-  line-height:1.2;
-  letter-spacing:.03em;
-  color:var(--ink);
-}
-.dim-section .dim-header .dim-score{
+.portrait-card .p-data .p-highlight{
   font-family:var(--serif);
   font-weight:600;
-  font-size:clamp(1.1rem,1.6vw,1.5rem);
   color:var(--accent);
-  opacity:.8;
-}
-.dim-section .dim-data{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(.9rem,1.2vw,1.1rem);
-  color:var(--ink-soft);
-  line-height:1.8;
-  margin-bottom:3vh;
-  max-width:36em;
-}
-.dim-section .dim-ref{
-  border-top:1px solid rgba(44,36,22,.08);
-  padding-top:2.5vh;
-}
-.dim-section .dim-ref .dim-ref-line{
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--ink-light);
-  margin-bottom:1vh;
-}
-.dim-section .dim-ref .dim-ref-author{
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:clamp(.95rem,1.15vw,1.1rem);
-  color:var(--ink-soft);
-}
-.dim-section .dim-ref .dim-ref-quote{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(.9rem,1.1vw,1.05rem);
-  color:var(--ink-soft);
-  margin-top:1vh;
-  line-height:1.7;
-}
-.dim-section .dim-ref .dim-ref-quote .src{
-  display:block;
-  margin-top:.5vh;
-  font-family:var(--mono);
-  font-size:9px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--ink-light);
 }
 
 @media (max-width:768px){
-  .dim-section .dim-data{max-width:100%}
+  .portrait-grid{grid-template-columns:1fr}
 }
 
 /* ===== Insight Cards ===== */
@@ -641,14 +535,6 @@ footer{
   letter-spacing:.15em;
 }
 
-/* ===== Radar ===== */
-.radar-wrap{
-  width:100%;
-  max-width:220px;
-  height:220px;
-  margin:3vh auto 0;
-}
-
 /* ===== Methodology Reveal ===== */
 .method-reveal{
   text-align:center;
@@ -711,10 +597,6 @@ footer{
   text-transform:uppercase;
   color:var(--ink-light);
 }
-@media(max-width:768px){
-  .radar-wrap{max-width:160px;height:160px}
-}
-
 /* ===== Responsive ===== */
 @media (max-width:768px){
   .insight-grid{grid-template-columns:1fr}
@@ -739,7 +621,7 @@ footer{
   .hero{background:#f5f0e8!important;min-height:auto!important;padding:2cm 1.5cm!important}
   section{padding:1cm 1.5cm!important;break-inside:avoid}
   section:nth-child(even){background:#faf8f4!important}
-  .insight-card,.period-card,.finished-item{break-inside:avoid;border-color:#ddd!important}
+  .insight-card,.period-card,.finished-item,.portrait-card{break-inside:avoid;border-color:#ddd!important}
   .bar-row .track{background:#eee!important}
   .chart-h .bar{background:#999!important}
   .callout{border-left-color:#999!important}
@@ -750,7 +632,7 @@ footer{
   .cal-day.l3{background:#999!important}
   .cal-day.l4{background:#666!important}
   #calendar{padding:1cm 1cm!important}
-  .hero::before,.hero::after,.stat-splash::after,.dim-section::after{display:none!important}
+  .hero::before,.hero::after{display:none!important}
 }
 </style>
 </head>
@@ -758,7 +640,7 @@ footer{
 
 <nav class="nav" id="nav">
   <a data-target="overview" class="active">概览</a>
-  <a data-target="dimensions">六维</a>
+  <a data-target="portrait">画像</a>
   <a data-target="rhythm">阅读时段</a>
   <a data-target="calendar">阅读日历</a>
   <a data-target="ranking">阅读排行</a>
@@ -777,54 +659,11 @@ footer{
 </div>
 
 <!-- 六维 · 阅读画像 -->
-<div id="dimensions">
-<div class="dim-section" id="dim-breadth" style="display:none">
-  <div class="dim-kicker">其一 · 六维</div>
-  <div class="dim-header"><h2>阅读广度</h2><span class="dim-score" id="dimScore-breadth"></span></div>
-  <div class="dim-data" id="dimData-breadth"></div>
-  <div class="dim-ref" id="dimRef-breadth"></div>
-</div>
-<div class="dim-section" id="dim-completion" style="display:none">
-  <div class="dim-kicker">其二 · 六维</div>
-  <div class="dim-header"><h2>完成力</h2><span class="dim-score" id="dimScore-completion"></span></div>
-  <div class="dim-data" id="dimData-completion"></div>
-  <div class="dim-ref" id="dimRef-completion"></div>
-</div>
-<div class="stat-splash" id="splashDim1" style="display:none">
-  <div class="splash-num" id="splashDim1Num">0</div>
-  <div class="splash-label" id="splashDim1Label"></div>
-  <div class="splash-sub">阅读节奏</div>
-</div>
-<div class="dim-section" id="dim-consistency" style="display:none">
-  <div class="dim-kicker">其三 · 六维</div>
-  <div class="dim-header"><h2>持续性</h2><span class="dim-score" id="dimScore-consistency"></span></div>
-  <div class="dim-data" id="dimData-consistency"></div>
-  <div class="dim-ref" id="dimRef-consistency"></div>
-</div>
-<div class="dim-section" id="dim-depth" style="display:none">
-  <div class="dim-kicker">其四 · 六维</div>
-  <div class="dim-header"><h2>深度</h2><span class="dim-score" id="dimScore-depth"></span></div>
-  <div class="dim-data" id="dimData-depth"></div>
-  <div class="dim-ref" id="dimRef-depth"></div>
-</div>
-<div class="stat-splash" id="splashDim2" style="display:none">
-  <div class="splash-num" id="splashDim2Num">0</div>
-  <div class="splash-label" id="splashDim2Label"></div>
-  <div class="splash-sub">阅读投入</div>
-</div>
-<div class="dim-section" id="dim-investment" style="display:none">
-  <div class="dim-kicker">其五 · 六维</div>
-  <div class="dim-header"><h2>投入</h2><span class="dim-score" id="dimScore-investment"></span></div>
-  <div class="dim-data" id="dimData-investment"></div>
-  <div class="dim-ref" id="dimRef-investment"></div>
-</div>
-<div class="dim-section" id="dim-rhythm" style="display:none">
-  <div class="dim-kicker">其六 · 六维</div>
-  <div class="dim-header"><h2>节奏</h2><span class="dim-score" id="dimScore-rhythm"></span></div>
-  <div class="dim-data" id="dimData-rhythm"></div>
-  <div class="dim-ref" id="dimRef-rhythm"></div>
-</div>
-</div>
+<section id="portrait">
+  <div class="sec-title">六维 · 阅读画像</div>
+  <div class="sec-desc">六个维度，勾勒你的阅读轮廓。</div>
+  <div class="portrait-grid" id="portraitGrid"></div>
+</section>
 
 <!-- Overview -->
 <section id="overview">
@@ -841,11 +680,6 @@ footer{
   <div class="period-grid" id="periodGrid"></div>
   <div class="callout" id="rhythmCallout"></div>
 </section>
-<div class="stat-splash" id="splashRhythm" style="display:none">
-  <div class="splash-num" id="splashRhythmNum">0</div>
-  <div class="splash-label" id="splashRhythmLabel"></div>
-  <div class="splash-sub">阅读时段</div>
-</div>
 
 <!-- Calendar -->
 <section id="calendar">
@@ -863,11 +697,6 @@ footer{
   <div class="bar-compare" id="rankingBars"></div>
   <div class="callout" id="rankingCallout"></div>
 </section>
-<div class="stat-splash" id="splashRanking" style="display:none">
-  <div class="splash-num" id="splashRankingNum">0</div>
-  <div class="splash-label" id="splashRankingLabel"></div>
-  <div class="splash-sub">阅读集中度</div>
-</div>
 
 <!-- Finished Books -->
 <section id="finished">
@@ -884,11 +713,6 @@ footer{
   <div class="chart-wrap"><div class="chart-h" id="trendChart"></div></div>
   <div class="callout" id="trendCallout"></div>
 </section>
-<div class="stat-splash" id="splashTrend" style="display:none">
-  <div class="splash-num" id="splashTrendNum">0</div>
-  <div class="splash-label" id="splashTrendLabel"></div>
-  <div class="splash-sub">阅读趋势</div>
-</div>
 
 <!-- Categories -->
 <section id="categories">
@@ -1086,143 +910,59 @@ document.getElementById('notesCallout').innerHTML =
   `<div class="q">${narrate('notes', '每一行划线和批注，都是你和书之间的私密对话。划过的是句子，留下的是思想的折痕。')}</div>
   <div class="src">${N && N.notes ? 'AI · 叙事' : 'insight'} · 阅读足迹</div>`;
 
-// Dimension rendering
-(function renderDimensions() {
-  if (!DG || !DG.hasStandardScores) return;
+// Portrait grid
+(function renderPortrait() {
+  if (!DG || !DG.dimensions) return;
 
-  const DIM_LABELS = {
-    breadth:'阅读广度', completion:'完成力', consistency:'持续性',
-    depth:'深度', investment:'投入', rhythm:'节奏'
+  var dimCards = {
+    breadth: function(ev) {
+      return '涉猎 <span class="p-highlight">' + ev.categoryCount + '</span> 个品类' +
+        (ev.categoryConcentration < 40 ? '，分布均匀' : ev.categoryConcentration > 70 ? '，高度聚焦' : '') +
+        ' · 集中度 <span class="p-highlight">' + ev.categoryConcentration + '%</span>';
+    },
+    completion: function(ev) {
+      return '读完 <span class="p-highlight">' + ev.finishedCount + '</span> / ' + ev.totalBooks + ' 本' +
+        ' · 完成率 <span class="p-highlight">' + ev.completionRate + '%</span>';
+    },
+    consistency: function(ev) {
+      return '连续 <span class="p-highlight">' + ev.currentStreak + '</span> 天' +
+        ' · 最长 <span class="p-highlight">' + ev.longestStreak + '</span> 天' +
+        ' · ' + ev.activeMonths + '/' + ev.totalMonths + ' 月活跃';
+    },
+    depth: function(ev) {
+      return '<span class="p-highlight">' + ev.totalNotes + '</span> 条笔记' +
+        ' · 覆盖 <span class="p-highlight">' + ev.booksWithNotes + '</span> 本书' +
+        (ev.avgNotesPerBook > 0 ? ' · 均 <span class="p-highlight">' + ev.avgNotesPerBook + '</span> 条/本' : '');
+    },
+    investment: function(ev) {
+      return '累计 <span class="p-highlight">' + ev.totalMinutes + '</span> 分钟' +
+        ' · 日均 <span class="p-highlight">' + ev.avgDailyMinutes + '</span> 分钟' +
+        ' · 本月 <span class="p-highlight">' + ev.currentMonthMinutes + '</span> 分钟';
+    },
+    rhythm: function(ev) {
+      return '高峰 <span class="p-highlight">' + ev.peakHour + '</span>' +
+        ' · ' + ev.peakPeriod + ' 占 <span class="p-highlight">' + ev.periodConcentration + '%</span>';
+    }
   };
-  const DIM_EV_TEXTS = {
-    breadth: e => `涉猎了 <strong>${e.categoryCount}</strong> 个品类，最集中的品类占 <strong>${e.categoryConcentration}%</strong>${e.categoryConcentration < 40 ? '，分布相当均匀' : e.categoryConcentration > 70 ? '，注意力比较集中' : ''}。`,
-    completion: e => `书架上 <strong>${e.totalBooks}</strong> 本书，读完了 <strong>${e.finishedCount}</strong> 本（<strong>${e.completionRate}%</strong>）。`,
-    consistency: e => `连续阅读 <strong>${e.currentStreak}</strong> 天，最长 <strong>${e.longestStreak}</strong> 天。过去 <strong>${e.totalMonths}</strong> 个月中，有 <strong>${e.activeMonths}</strong> 个月在读书。`,
-    depth: e => `平均每本笔记 <strong>${e.avgNotesPerBook}</strong> 条，<strong>${e.noteRate}%</strong> 的书留下了你的笔迹${e.avgNotesPerBook > 5 ? '，看得出读得很细致' : '，或许还可以多写几句'}。`,
-    investment: e => `累计 <strong>${e.totalMinutes}</strong> 分钟，<strong>${e.totalDays}</strong> 天中有书相伴，日均 <strong>${e.avgDailyMinutes}</strong> 分钟${e.avgDailyMinutes > 30 ? '，每天半小时已成习惯' : '，阅读是生活缝隙里的光'}。`,
-    rhythm: e => `阅读高峰在 <strong>${e.peakHour}</strong>，这个时段占了 <strong>${e.periodConcentration}%</strong> 的阅读时间${e.periodConcentration > 50 ? '，偏爱在固定的时间读书' : '，阅读时间分布得很自由'}。`
-  };
 
-  DIM_KEYS.forEach(key => {
-    const section = document.getElementById('dim-' + key);
-    if (!section) return;
-    const d = DG.dimensions && DG.dimensions[key];
-    if (!d || d.score === null) { section.style.display = 'none'; return; }
-    section.style.display = '';
+  var cards = DIM_KEYS.map(function(key) {
+    var dim = DG.dimensions[key];
+    if (!dim || !dim.evidence) return '';
+    return '<div class="portrait-card">' +
+      '<div class="p-label">' + dim.label + '</div>' +
+      '<div class="p-data">' + dimCards[key](dim.evidence) + '</div>' +
+    '</div>';
+  }).join('');
 
-    const scoreEl = document.getElementById('dimScore-' + key);
-    if (scoreEl) scoreEl.textContent = d.score + ' 分';
+  var grid = document.getElementById('portraitGrid');
+  if (grid) grid.innerHTML = cards;
 
-    const dataEl = document.getElementById('dimData-' + key);
-    if (dataEl && DIM_EV_TEXTS[key]) {
-      dataEl.innerHTML = DIM_EV_TEXTS[key](d.evidence);
-    }
-
-    // 不逐维度展示方法论引用，统一在末尾的专属揭示区呈现
-    const refEl = document.getElementById('dimRef-' + key);
-    if (refEl) refEl.style.display = 'none';
-  });
-
-  // Radar chart
-  (function drawRadar() {
-    if (!DG.standardScores.radarData) return;
-    const canvas = document.createElement('canvas');
-    canvas.id = 'radarChart';
-    canvas.style.cssText = 'width:100%;height:100%';
-    const lastDim = document.querySelector('.dim-section:last-of-type');
-    if (!lastDim) return;
-    const heading = document.createElement('div');
-    heading.style.cssText = 'text-align:center;margin:4vh auto 0;font-family:var(--serif);font-size:13px;letter-spacing:.15em;color:var(--ink-light)';
-    heading.textContent = '六维全景';
-    lastDim.after(heading);
-    const wrap = document.createElement('div');
-    wrap.className = 'radar-wrap';
-    wrap.appendChild(canvas);
-    heading.after(wrap);
-
-    const data = DG.standardScores.radarData;
-    const maxScore = 10;
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    if (rect.width === 0) return;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
-    const W = rect.width, H = rect.height;
-    const cx = W / 2, cy = H / 2;
-    const R = Math.min(cx, cy) * 0.55;
-    const n = data.length;
-    const angleStep = (Math.PI * 2) / n;
-
-    for (let lv = 1; lv <= 5; lv++) {
-      const r = (R / 5) * lv;
-      ctx.beginPath();
-      for (let i = 0; i <= n; i++) {
-        const angle = -Math.PI / 2 + i * angleStep;
-        const x = cx + r * Math.cos(angle);
-        const y = cy + r * Math.sin(angle);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = 'rgba(44,36,22,.1)';
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-    for (let i = 0; i < n; i++) {
-      const angle = -Math.PI / 2 + i * angleStep;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + R * Math.cos(angle), cy + R * Math.sin(angle));
-      ctx.strokeStyle = 'rgba(44,36,22,.08)';
-      ctx.stroke();
-    }
-    ctx.beginPath();
-    for (let i = 0; i <= n; i++) {
-      const idx = i % n;
-      const angle = -Math.PI / 2 + idx * angleStep;
-      const val = Math.min(data[idx].value || 0, maxScore);
-      const r = (val / maxScore) * R;
-      const x = cx + r * Math.cos(angle);
-      const y = cy + r * Math.sin(angle);
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.fillStyle = 'rgba(184,134,11,.18)';
-    ctx.fill();
-    ctx.strokeStyle = '#b8860b';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    for (let i = 0; i < n; i++) {
-      const angle = -Math.PI / 2 + i * angleStep;
-      const val = Math.min(data[i].value || 0, maxScore);
-      const r = (val / maxScore) * R;
-      const x = cx + r * Math.cos(angle);
-      const y = cy + r * Math.sin(angle);
-      ctx.beginPath();
-      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-      ctx.fillStyle = '#b8860b';
-      ctx.fill();
-    }
-    ctx.font = '10px var(--serif)';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(44,36,22,.45)';
-    for (let i = 0; i < n; i++) {
-      const angle = -Math.PI / 2 + i * angleStep;
-      const lr = R + 22;
-      const x = cx + lr * Math.cos(angle);
-      const y = cy + lr * Math.sin(angle);
-      ctx.fillText(data[i].axis, x, y);
-    }
-  })();
-
-  // 方法论揭示 —— 每个人只匹配一个最相通的大家
+  // Method reveal
   if (DG.hasProfileMatches && DG.topMatch) {
-    const tm = DG.topMatch;
-    const lastDim = document.querySelector('.dim-section:last-of-type');
-    if (lastDim) {
-      const reveal = document.createElement('div');
+    var tm = DG.topMatch;
+    var portrait = document.getElementById('portrait');
+    if (portrait) {
+      var reveal = document.createElement('div');
       reveal.className = 'method-reveal';
       reveal.innerHTML =
         '<div class="reveal-kicker">' + (tm.matchScore >= 80 ? '灵魂读者' : tm.matchScore >= 60 ? '精神同路人' : '似是故人来') + '</div>' +
@@ -1230,51 +970,10 @@ document.getElementById('notesCallout').innerHTML =
         '<div class="reveal-match">你的阅读气质，最接近 <strong>' + tm.methodology.name + '</strong>（' + tm.methodology.author + '）</div>' +
         (tm.quote ? '<div class="reveal-quote">&ldquo;' + tm.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + tm.methodology.author + '</span></div>' : '') +
         (tm.description ? '<div style="font-family:var(--serif);font-size:clamp(.8rem,1vw,.9rem);color:var(--ink-light);margin-top:2vh;max-width:32em;margin-left:auto;margin-right:auto;line-height:1.7">' + tm.description + '</div>' : '');
-      // Insert after the radar wrap
-      const radarWrap = lastDim.parentNode.querySelector('.radar-wrap');
-      const insertAfter = radarWrap || lastDim.nextSibling || lastDim;
-      insertAfter.parentNode.insertBefore(reveal, insertAfter.nextSibling);
+      portrait.appendChild(reveal);
     }
   }
 })();
-
-// Splash interstitials
-(function() {
-  const R = D.readingRhythm;
-  const S = D.concentration;
-
-  const topPeriod = R.periods ? R.periods.sort((a,b) => b.pct - a.pct)[0] : null;
-  if (topPeriod && topPeriod.minutes > 0) {
-    document.getElementById('splashDim1').style.display = '';
-    document.getElementById('splashDim1Num').textContent = topPeriod.pct + '%';
-    document.getElementById('splashDim1Label').textContent =
-      '你在 ' + topPeriod.period + ' 的阅读占比最高 · ' + topPeriod.minutes + ' 分钟';
-    document.getElementById('splashDim1').querySelector('.splash-sub').textContent = '阅读节奏';
-  }
-
-  if (S.top2Percent > 0 && S.yearTotalMinutes > 0) {
-    document.getElementById('splashDim2').style.display = '';
-    document.getElementById('splashDim2Num').textContent = S.top2Percent + '%';
-    document.getElementById('splashDim2Label').textContent =
-      '阅读集中度 · 投入最多的两本书';
-  }
-})();
-
-function animateCountUp(el, target, start, duration, onDone) {
-  const isPct = String(target).includes('%');
-  const numTarget = parseFloat(target) || 0;
-  if (numTarget === 0) { if (onDone) onDone(); return; }
-  const startTime = performance.now();
-  function tick(now) {
-    const t = Math.min((now - startTime) / duration, 1);
-    const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
-    const current = Math.round(start + (numTarget - start) * eased);
-    el.textContent = isPct ? current + '%' : current;
-    if (t < 1) requestAnimationFrame(tick);
-    else if (onDone) onDone();
-  }
-  requestAnimationFrame(tick);
-}
 
 // Nav scroll spy
 (function() {
@@ -1284,12 +983,6 @@ function animateCountUp(el, target, start, duration, onDone) {
     const el = document.getElementById(a.dataset.target);
     if (el) sections.push({ el, link: a });
   });
-  const dimContainer = document.getElementById('dimensions');
-  if (dimContainer) {
-    const dimLink = document.querySelector('.nav a[data-target="dimensions"]');
-    if (dimLink) sections.push({ el: dimContainer, link: dimLink });
-  }
-
   const obs = new IntersectionObserver(() => {
     let activeSection = null;
     sections.forEach(({ el, link }) => {
@@ -1302,27 +995,6 @@ function animateCountUp(el, target, start, duration, onDone) {
     navLinks.forEach(a => a.classList.toggle('active', a === activeSection));
   }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] });
   sections.forEach(({ el }) => { if (el) obs.observe(el); });
-})();
-
-// IntersectionObserver for stat splashes
-(function() {
-  const splashObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const numEl = e.target.querySelector('.splash-num');
-        const labelEl = e.target.querySelector('.splash-label');
-        if (numEl && !numEl.classList.contains('visible')) {
-          const val = numEl.textContent;
-          numEl.classList.add('visible');
-          animateCountUp(numEl, val, 0, 600);
-        }
-        if (labelEl) {
-          setTimeout(() => labelEl.style.opacity = '1', 400);
-        }
-      }
-    });
-  }, { threshold: 0.4 });
-  document.querySelectorAll('.stat-splash').forEach(el => splashObs.observe(el));
 })();
 
 // Calendar tooltip

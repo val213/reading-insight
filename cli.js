@@ -104,25 +104,17 @@ async function main() {
   console.log('    · 品类覆盖 ' + insights.categoryMix.categories.length + ' 个');
   console.log('');
 
-  // === Phase 2.5: 阅读诊断 ===
+  // === Phase 2.5: 阅读风格匹配 ===
   const { diagnose, loadMethodologies } = require('./src/diagnose');
   const methodologies = loadMethodologies();
   const diagnosis = diagnose(insights, methodologies);
-  if (diagnosis.hasStandardScores) {
-    console.log('  ▶ 阅读诊断');
+  if (diagnosis.hasProfileMatches && diagnosis.topMatch) {
+    console.log('  ▶ 阅读风格');
     console.log('  ─────────────────────────────');
-    const labels = {breadth:'广度',completion:'完成力',consistency:'持续性',depth:'深度',investment:'投入',rhythm:'节奏'};
-    console.log('    · 综合评分: ' + diagnosis.standardScores.totalScore);
-    Object.entries(diagnosis.dimensions).forEach(([k, d]) => {
-      console.log('    · ' + (labels[k]||k) + ': ' + d.score + ' 分');
+    diagnosis.profileMatches.forEach((m, i) => {
+      const prefix = i === 0 ? '  最接近：' : '  其次：';
+      console.log('    ' + prefix + m.methodology.name + '（' + m.methodology.author + '）' + m.matchScore + '% 匹配');
     });
-    if (diagnosis.hasProfileMatches && diagnosis.topMatch) {
-      console.log('');
-      diagnosis.profileMatches.forEach((m, i) => {
-        const prefix = i === 0 ? '  阅读风格：' : '   其次接近：';
-        console.log('    ' + prefix + m.methodology.name + '（' + m.methodology.author + '）' + m.matchScore + '% 匹配');
-      });
-    }
     console.log('');
   }
 
