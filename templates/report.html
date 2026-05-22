@@ -535,6 +535,175 @@ footer{
   letter-spacing:.15em;
 }
 
+/* ===== Method Gallery ===== */
+.method-gallery{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.5vw;
+  margin-top:3vh;
+}
+.method-card{
+  padding:2.5vh 1.5vw;
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.5);
+  position:relative;
+  transition:all .2s;
+}
+.method-card:hover{
+  border-color:rgba(184,134,11,.2);
+  transform:translateY(-2px);
+}
+.method-card.is-top{border-color:var(--accent);border-width:1.5px}
+.method-card .mc-sigil{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:2.2rem;
+  line-height:1;
+  margin-bottom:1vh;
+}
+.method-card .mc-name{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(.8rem,.95vw,.9rem);
+  color:var(--ink);
+}
+.method-card .mc-author{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:.78rem;
+  color:var(--ink-light);
+  margin-top:.3vh;
+}
+.method-card .mc-match{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:1vh;
+}
+.method-card .mc-match .mc-track{
+  flex:1;
+  height:4px;
+  background:rgba(44,36,22,.06);
+  border-radius:2px;
+  overflow:hidden;
+}
+.method-card .mc-match .mc-fill{
+  height:100%;
+  background:var(--accent);
+  border-radius:2px;
+}
+.method-card .mc-match .mc-pct{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--ink-light);
+  min-width:2.2em;
+  text-align:right;
+}
+.method-card .mc-desc{
+  font-family:var(--serif);
+  font-size:.75rem;
+  color:var(--ink-light);
+  line-height:1.6;
+  margin-top:1vh;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.method-card .mc-badge{
+  position:absolute;
+  top:1vh;right:1vw;
+  font-family:var(--serif);
+  font-size:9px;
+  color:var(--accent);
+  letter-spacing:.1em;
+  opacity:.7;
+}
+
+@media (max-width:1024px){ .method-gallery{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:640px){ .method-gallery{grid-template-columns:1fr} }
+
+/* ===== Dim Match Bars ===== */
+.dim-bars{
+  margin-top:3vh;
+  max-width:28em;
+  margin-left:auto;
+  margin-right:auto;
+}
+.dim-bar-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:.8vh 0;
+}
+.dim-bar-row .db-label{
+  font-family:var(--serif);
+  font-size:clamp(.72rem,.82vw,.8rem);
+  color:var(--ink-soft);
+  min-width:3.5em;
+}
+.dim-bar-row .db-track{
+  flex:1;
+  height:5px;
+  background:rgba(44,36,22,.06);
+  border-radius:2px;
+  overflow:hidden;
+}
+.dim-bar-row .db-fill{
+  height:100%;
+  background:var(--accent);
+  opacity:.75;
+  border-radius:2px;
+  transition:width .6s ease;
+}
+.dim-bar-row .db-pct{
+  font-family:var(--mono);
+  font-size:9px;
+  color:var(--ink-light);
+  min-width:2em;
+  text-align:right;
+}
+
+/* ===== Reading Evolution ===== */
+.evo-compare{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:2vw;
+  margin-top:3vh;
+}
+.evo-card{
+  padding:3vh 2vw;
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.5);
+}
+.evo-card .evo-label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.25em;
+  color:var(--ink-light);
+  margin-bottom:2vh;
+}
+.evo-card .evo-metric{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding:.8vh 0;
+  border-bottom:1px solid rgba(44,36,22,.04);
+}
+.evo-card .evo-metric .m-label{
+  font-family:var(--serif);
+  font-size:.85rem;
+  color:var(--ink-soft);
+}
+.evo-card .evo-metric .m-value{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:.95rem;
+  color:var(--ink);
+}
+
+@media (max-width:640px){ .evo-compare{grid-template-columns:1fr} }
+
 /* ===== Methodology Reveal ===== */
 .method-reveal{
   text-align:center;
@@ -621,7 +790,7 @@ footer{
   .hero{background:#f5f0e8!important;min-height:auto!important;padding:2cm 1.5cm!important}
   section{padding:1cm 1.5cm!important;break-inside:avoid}
   section:nth-child(even){background:#faf8f4!important}
-  .insight-card,.period-card,.finished-item,.portrait-card{break-inside:avoid;border-color:#ddd!important}
+  .insight-card,.period-card,.finished-item,.portrait-card,.method-card,.evo-card{break-inside:avoid;border-color:#ddd!important}
   .bar-row .track{background:#eee!important}
   .chart-h .bar{background:#999!important}
   .callout{border-left-color:#999!important}
@@ -641,12 +810,14 @@ footer{
 <nav class="nav" id="nav">
   <a data-target="overview" class="active">概览</a>
   <a data-target="portrait">画像</a>
+  <a data-target="methodologyGallery">门径</a>
   <a data-target="rhythm">阅读时段</a>
   <a data-target="calendar">阅读日历</a>
   <a data-target="ranking">阅读排行</a>
   <a data-target="finished">读完的书</a>
   <a data-target="trend">阅读趋势</a>
   <a data-target="categories">品类版图</a>
+  <a data-target="evolution">流变</a>
   <a data-target="notes">阅读足迹</a>
 </nav>
 
@@ -663,6 +834,16 @@ footer{
   <div class="sec-title">六维 · 阅读画像</div>
   <div class="sec-desc">六个维度，勾勒你的阅读轮廓。</div>
   <div class="portrait-grid" id="portraitGrid"></div>
+</section>
+
+<!-- 十四家 · 阅读门径 -->
+<section id="methodologyGallery">
+  <div class="sec-title">十四家 · 阅读门径</div>
+  <div class="sec-desc">
+    古今中外，十四位名家，十四种读书的方式。你的阅读气质最接近 <strong id="galleryTopName"></strong>，
+    但每一种心法都有它的光芒。
+  </div>
+  <div class="method-gallery" id="methodGallery"></div>
 </section>
 
 <!-- Overview -->
@@ -720,6 +901,16 @@ footer{
   <div class="sec-desc" id="categoryDesc"></div>
   <div class="bar-compare" id="categoryBars"></div>
   <div class="callout" id="categoryCallout"></div>
+</section>
+
+<!-- 阅读流变 -->
+<section id="evolution">
+  <div class="sec-title">阅读流变</div>
+  <div class="sec-desc" id="evolutionDesc"></div>
+  <div class="evo-compare" id="evoCompare"></div>
+  <div class="sec-title" style="font-size:clamp(.9rem,1.1vw,1.1rem);margin-top:4vh">品类迁徙</div>
+  <div class="bar-compare" id="categoryShiftBars"></div>
+  <div class="callout" id="evolutionCallout"></div>
 </section>
 
 <!-- Notes -->
@@ -962,6 +1153,26 @@ document.getElementById('notesCallout').innerHTML =
     var tm = DG.topMatch;
     var portrait = document.getElementById('portrait');
     if (portrait) {
+      // Dim match bars
+      var dimBarsHtml = '';
+      if (tm.dimScores) {
+        dimBarsHtml = '<div class="dim-bars">';
+        DIM_KEYS.forEach(function(k) {
+          var label = DG.dimensions[k] ? DG.dimensions[k].label : k;
+          var pct = tm.dimScores[k] || 0;
+          dimBarsHtml += '<div class="dim-bar-row"><span class="db-label">' + label + '</span><div class="db-track"><div class="db-fill" style="width:' + pct + '%"></div></div><span class="db-pct">' + pct + '%</span></div>';
+        });
+        dimBarsHtml += '</div>';
+      }
+
+      // Evidence texts
+      var evidenceHtml = '';
+      if (tm.evidenceTexts && tm.evidenceTexts.length > 0) {
+        evidenceHtml = tm.evidenceTexts.map(function(t) {
+          return '<div class="callout" style="margin-top:2vh;text-align:left"><div class="q">' + t + '</div></div>';
+        }).join('');
+      }
+
       var reveal = document.createElement('div');
       reveal.className = 'method-reveal';
       reveal.innerHTML =
@@ -969,10 +1180,80 @@ document.getElementById('notesCallout').innerHTML =
         (tm.methodology.sigil ? '<div class="reveal-sigil">' + tm.methodology.sigil + '</div>' : '') +
         '<div class="reveal-match">你的阅读气质，最接近 <strong>' + tm.methodology.name + '</strong>（' + tm.methodology.author + '）</div>' +
         (tm.quote ? '<div class="reveal-quote">&ldquo;' + tm.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + tm.methodology.author + '</span></div>' : '') +
+        dimBarsHtml + evidenceHtml +
         (tm.description ? '<div style="font-family:var(--serif);font-size:clamp(.8rem,1vw,.9rem);color:var(--ink-light);margin-top:2vh;max-width:32em;margin-left:auto;margin-right:auto;line-height:1.7">' + tm.description + '</div>' : '');
       portrait.appendChild(reveal);
     }
   }
+})();
+
+// Methodology Gallery
+(function renderGallery() {
+  if (!DG || !DG.profileMatches || DG.profileMatches.length === 0) return;
+  var topId = DG.topMatch ? DG.topMatch.methodology.id : null;
+  var gallery = document.getElementById('methodGallery');
+  if (!gallery) return;
+
+  var cards = DG.profileMatches.map(function(m) {
+    var isTop = m.methodology.id === topId;
+    return '<div class="method-card' + (isTop ? ' is-top' : '') + '">' +
+      (isTop ? '<div class="mc-badge">&#10038; 本命</div>' : '') +
+      '<div class="mc-sigil" style="color:' + (m.methodology.sigilColor || 'var(--ink-light)') + '">' + (m.methodology.sigil || '?') + '</div>' +
+      '<div class="mc-name">' + m.methodology.name + '</div>' +
+      '<div class="mc-author">' + m.methodology.author + '</div>' +
+      '<div class="mc-match"><div class="mc-track"><div class="mc-fill" style="width:' + m.matchScore + '%"></div></div><div class="mc-pct">' + m.matchScore + '%</div></div>' +
+      '<div class="mc-desc">' + (m.description || '') + '</div>' +
+    '</div>';
+  }).join('');
+
+  gallery.innerHTML = cards;
+  var topName = document.getElementById('galleryTopName');
+  if (topName && DG.topMatch) topName.textContent = DG.topMatch.methodology.name;
+})();
+
+// Reading Evolution
+(function renderEvolution() {
+  var E = D.readingEvolution;
+  var CS = D.categoryShifts;
+  if (!E) {
+    var sec = document.getElementById('evolution');
+    if (sec) sec.style.display = 'none';
+    return;
+  }
+
+  document.getElementById('evolutionDesc').textContent =
+    '从' + E.earlyPeriod.label + '到' + E.recentPeriod.label + '，你的阅读习惯悄然变化。';
+
+  var compareHtml = '';
+  [E.earlyPeriod, E.recentPeriod].forEach(function(p, i) {
+    compareHtml += '<div class="evo-card">' +
+      '<div class="evo-label">' + (i === 0 ? '昔日 · ' : '今日 · ') + p.label + '</div>' +
+      '<div class="evo-metric"><span class="m-label">阅读时间</span><span class="m-value">' + p.totalMinutes + ' min</span></div>' +
+      '<div class="evo-metric"><span class="m-label">阅读天数</span><span class="m-value">' + p.totalDays + ' 天</span></div>' +
+      '<div class="evo-metric"><span class="m-label">日均阅读</span><span class="m-value">' + p.avgDailyMinutes + ' min</span></div>' +
+      '<div class="evo-metric"><span class="m-label">品类数量</span><span class="m-value">' + p.categoryCount + ' 个</span></div>' +
+      '<div class="evo-metric"><span class="m-label">前三品类</span><span class="m-value" style="font-size:0.8rem;font-weight:400">' + (p.topCategories || []).join('、') + '</span></div>' +
+    '</div>';
+  });
+  document.getElementById('evoCompare').innerHTML = compareHtml;
+
+  if (CS && CS.length > 0) {
+    var maxAbs = Math.max.apply(null, CS.map(function(c) { return Math.abs(c.changePct); }).concat([1]));
+    document.getElementById('categoryShiftBars').innerHTML = CS.map(function(c, i) {
+      var color = c.trend === 'rising' ? 'c1' : c.trend === 'declining' ? 'c3' : 'c6';
+      return '<div class="bar-row">' +
+        '<div class="label">' + c.name + '</div>' +
+        '<div class="track"><div class="fill ' + color + '" style="width:' + (Math.abs(c.changePct) / maxAbs * 100) + '%"></div></div>' +
+        '<div class="val">' + (c.changePct > 0 ? '+' : '') + c.changePct + '%</div>' +
+      '</div>';
+    }).join('');
+  } else {
+    document.getElementById('categoryShiftBars').innerHTML = '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无足够数据对比品类变迁</div>';
+  }
+
+  document.getElementById('evolutionCallout').innerHTML =
+    '<div class="q">时间是阅读最好的注脚。每一段翻过的书页，都在塑造此刻的你。</div>' +
+    '<div class="src">阅读流变</div>';
 })();
 
 // Nav scroll spy

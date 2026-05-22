@@ -37,7 +37,8 @@
       ],
       "sigil": "意",
       "sigilColor": "#8b5e3c",
-      "sigilDesc": "会意"
+      "sigilDesc": "会意",
+      "categoryAffinity": { "keywords": ["文学", "诗歌", "艺术", "散文"], "weight": 0.15 }
     },
     {
       "id": "zhuge-liang",
@@ -74,7 +75,8 @@
       ],
       "sigil": "略",
       "sigilColor": "#5c7a9e",
-      "sigilDesc": "大略"
+      "sigilDesc": "大略",
+      "categoryAffinity": { "keywords": ["历史", "政治", "军事", "经济", "管理"], "weight": 0.15 }
     },
     {
       "id": "han-yu",
@@ -111,7 +113,8 @@
       ],
       "sigil": "要",
       "sigilColor": "#b5534a",
-      "sigilDesc": "钩玄"
+      "sigilDesc": "钩玄",
+      "categoryAffinity": { "keywords": ["文学", "哲学", "历史", "经典"], "weight": 0.15 }
     },
     {
       "id": "su-shi",
@@ -148,7 +151,8 @@
       ],
       "sigil": "深",
       "sigilColor": "#4a7b53",
-      "sigilDesc": "深入"
+      "sigilDesc": "深入",
+      "categoryAffinity": { "keywords": [], "weight": 0 }
     },
     {
       "id": "zhu-xi",
@@ -185,7 +189,8 @@
       ],
       "sigil": "诚",
       "sigilColor": "#c4956a",
-      "sigilDesc": "居敬"
+      "sigilDesc": "居敬",
+      "categoryAffinity": { "keywords": ["哲学", "历史", "经典", "国学"], "weight": 0.15 }
     },
     {
       "id": "chen-shan",
@@ -222,7 +227,8 @@
       ],
       "sigil": "入",
       "sigilColor": "#7a5c8b",
-      "sigilDesc": "出入"
+      "sigilDesc": "出入",
+      "categoryAffinity": { "keywords": ["哲学", "历史", "教育"], "weight": 0.15 }
     },
     {
       "id": "mao-zedong",
@@ -260,7 +266,8 @@
       ],
       "sigil": "搏",
       "sigilColor": "#3a6b8c",
-      "sigilDesc": "先博"
+      "sigilDesc": "先博",
+      "categoryAffinity": { "keywords": ["政治", "历史", "哲学", "经济", "社会学"], "weight": 0.15 }
     },
     {
       "id": "lu-xun",
@@ -298,7 +305,8 @@
       ],
       "sigil": "览",
       "sigilColor": "#8b6b4a",
-      "sigilDesc": "泛览"
+      "sigilDesc": "泛览",
+      "categoryAffinity": { "keywords": ["文学", "社会学", "文化", "历史"], "weight": 0.15 }
     },
     {
       "id": "qian-zhongshu",
@@ -335,7 +343,8 @@
       ],
       "sigil": "笔",
       "sigilColor": "#2a5a5a",
-      "sigilDesc": "笔记"
+      "sigilDesc": "笔记",
+      "categoryAffinity": { "keywords": ["文学", "历史", "哲学", "国学"], "weight": 0.15 }
     },
     {
       "id": "hua-luogeng",
@@ -372,7 +381,8 @@
       ],
       "sigil": "猜",
       "sigilColor": "#6b5a8c",
-      "sigilDesc": "猜读"
+      "sigilDesc": "猜读",
+      "categoryAffinity": { "keywords": ["科学", "数学", "技术", "计算机"], "weight": 0.15 }
     },
     {
       "id": "feng-youlan",
@@ -409,7 +419,8 @@
       ],
       "sigil": "分",
       "sigilColor": "#8c6b4a",
-      "sigilDesc": "三分"
+      "sigilDesc": "三分",
+      "categoryAffinity": { "keywords": ["哲学", "历史", "宗教", "国学"], "weight": 0.15 }
     },
     {
       "id": "bacon",
@@ -447,7 +458,8 @@
       ],
       "sigil": "用",
       "sigilColor": "#4a6b7a",
-      "sigilDesc": "致用"
+      "sigilDesc": "致用",
+      "categoryAffinity": { "keywords": ["哲学", "科学", "自然", "政治"], "weight": 0.15 }
     },
     {
       "id": "montaigne",
@@ -484,7 +496,8 @@
       ],
       "sigil": "游",
       "sigilColor": "#6b8c5a",
-      "sigilDesc": "对话"
+      "sigilDesc": "对话",
+      "categoryAffinity": { "keywords": ["文学", "哲学", "历史", "心理学"], "weight": 0.15 }
     },
     {
       "id": "emerson",
@@ -521,7 +534,8 @@
       ],
       "sigil": "创",
       "sigilColor": "#8c5a6b",
-      "sigilDesc": "创造"
+      "sigilDesc": "创造",
+      "categoryAffinity": { "keywords": ["文学", "哲学", "自然", "心理学"], "weight": 0.15 }
     }
   ]
 }

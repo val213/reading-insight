@@ -80,6 +80,7 @@ function computeEvidence(insights) {
 // ===== 阅读风格匹配 =====
 // 将用户的六维证据与每种方法论的特征倾向做相似度比对。
 // 不评判高低，只找气质最相近的。
+// 匹配分数 = 六维相似度(85%) + 品类亲和力(15%)
 
 function matchTendency(ev, tendency, dimKey) {
   const evObj = ev[dimKey];
@@ -139,7 +140,21 @@ function matchTendency(ev, tendency, dimKey) {
   }
 }
 
-function computeProfileMatches(evidence, methodologies) {
+function computeCategoryAffinity(userCategories, methodology) {
+  const aff = methodology.categoryAffinity;
+  if (!aff || !aff.keywords || aff.keywords.length === 0 || aff.weight === 0) return 0.5;
+  const kw = aff.keywords;
+  let hits = 0;
+  for (const cat of userCategories) {
+    for (const k of kw) {
+      if (cat.name && cat.name.includes(k)) { hits++; break; }
+    }
+  }
+  const score = Math.min(1, hits / Math.max(1, kw.length));
+  return 0.3 + score * 0.7;
+}
+
+function computeProfileMatches(evidence, methodologies, userCategories) {
   if (!methodologies || methodologies.length === 0) return [];
 
   const matches = [];
@@ -151,6 +166,7 @@ function computeProfileMatches(evidence, methodologies) {
     let totalScore = 0;
     let dimCount = 0;
     const matchedTraits = [];
+    const dimScores = {};
 
     for (const k of DIM_KEYS) {
       const char = chars[k];
@@ -158,6 +174,7 @@ function computeProfileMatches(evidence, methodologies) {
       const evForDim = {};
       evForDim[k] = evidence[k];
       const score = matchTendency(evForDim, char.tendency, k);
+      dimScores[k] = Math.round(score * 100);
       totalScore += score;
       dimCount++;
       if (score >= 0.6) matchedTraits.push(k);
@@ -165,18 +182,78 @@ function computeProfileMatches(evidence, methodologies) {
 
     if (dimCount === 0) continue;
 
-    const matchScore = Math.round((totalScore / dimCount) * 100);
+    const dimAvg = totalScore / dimCount;
+    const catAffinity = userCategories ? computeCategoryAffinity(userCategories, m) : 0.5;
+    const matchScore = Math.round((dimAvg * 0.85 + catAffinity * 0.15) * 100);
+
     matches.push({
       methodology: { id: m.id, name: m.name, author: m.author, tags: m.tags || [], sigil: m.sigil || null, sigilColor: m.sigilColor || null, sigilDesc: m.sigilDesc || null },
       matchScore,
       matchedTraits,
+      dimScores,
       quote: (m.quotes && m.quotes.length > 0) ? m.quotes[0] : null,
       description: m.description || '',
     });
   }
 
   matches.sort((a, b) => b.matchScore - a.matchScore);
-  return matches.slice(0, 3);
+  return matches;
+}
+
+// ===== 证据文字生成 =====
+
+function generateEvidenceTexts(evidence, methodology) {
+  const texts = [];
+  const ev = evidence;
+  const m = methodology;
+
+  // 广度
+  if (ev.breadth) {
+    if (ev.breadth.categoryCount >= 5) {
+      texts.push('涉猎 ' + ev.breadth.categoryCount + ' 个品类' + (ev.breadth.categoryConcentration < 40 ? '，阅读疆域相当开阔' : '') + '——' + m.author + '的阅读姿态，恰是一种对知识版图的探索。');
+    } else if (ev.breadth.categoryCount <= 2) {
+      texts.push('专注在 ' + ev.breadth.categoryCount + ' 个品类' + (ev.breadth.categoryConcentration > 70 ? '，高度聚焦' : '') + '——' + m.author + '也相信，深入一处比浅尝百处更有力量。');
+    }
+  }
+
+  // 完成力
+  if (ev.completion && ev.completion.totalBooks > 0) {
+    if (ev.completion.completionRate >= 60) {
+      texts.push('读完率 ' + ev.completion.completionRate + '%（' + ev.completion.finishedCount + '/' + ev.completion.totalBooks + ' 本）——不轻易半途而废，这是你和 ' + m.author + ' 共有的阅读纪律。');
+    } else if (ev.completion.completionRate <= 30) {
+      texts.push('读完率 ' + ev.completion.completionRate + '%——并非每本书都要走到终点，' + m.author + '也明白，有些书翻开几页就够了。');
+    }
+  }
+
+  // 持续性
+  if (ev.consistency) {
+    if (ev.consistency.currentStreak >= 14) {
+      texts.push('连续阅读 ' + ev.consistency.currentStreak + ' 天——这份持续，和 ' + m.author + ' 对阅读的坚持如出一辙。');
+    }
+  }
+
+  // 深度
+  if (ev.depth && ev.depth.booksWithNotes > 0) {
+    if (ev.depth.noteRate >= 50) {
+      texts.push(ev.depth.noteRate + '% 的书留下了笔记（共 ' + ev.depth.totalNotes + ' 条），平均每本 ' + ev.depth.avgNotesPerBook + ' 条——' + m.author + '式的阅读，笔从不离手。');
+    }
+  }
+
+  // 投入
+  if (ev.investment) {
+    if (ev.investment.avgDailyMinutes >= 25) {
+      texts.push('日均阅读 ' + ev.investment.avgDailyMinutes + ' 分钟，累计 ' + ev.investment.totalMinutes + ' 分钟——时间花在哪里，人就长成什么样子。');
+    }
+  }
+
+  // 节奏
+  if (ev.rhythm) {
+    if (ev.rhythm.periodConcentration >= 50) {
+      texts.push('阅读高峰集中在 ' + ev.rhythm.peakPeriod + '（占 ' + ev.rhythm.periodConcentration + '%），有自己偏爱的阅读时段——一种和 ' + m.author + ' 相似的节奏感。');
+    }
+  }
+
+  return texts.slice(0, 3);
 }
 
 // ===== 主函数 =====
@@ -193,10 +270,14 @@ function diagnose(insights, methodologies) {
   }
 
   let profileMatches, topMatch;
+  const userCategories = insights.categoryMix ? insights.categoryMix.categories || [] : [];
 
   if (methodologies && methodologies.length > 0) {
-    profileMatches = computeProfileMatches(evidence, methodologies);
+    profileMatches = computeProfileMatches(evidence, methodologies, userCategories);
     topMatch = profileMatches && profileMatches.length > 0 ? profileMatches[0] : null;
+    if (topMatch) {
+      topMatch.evidenceTexts = generateEvidenceTexts(evidence, topMatch.methodology);
+    }
   }
 
   return {
@@ -219,5 +300,5 @@ function loadMethodologies() {
 
 module.exports = {
   diagnose, loadMethodologies, computeEvidence,
-  computeProfileMatches, DIM_LABELS,
+  computeProfileMatches, generateEvidenceTexts, DIM_LABELS,
 };

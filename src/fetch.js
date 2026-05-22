@@ -106,7 +106,7 @@ async function fetchAll(apiKey, progressCb) {
   // 拉历史月份做对比
   const now = new Date();
   const prevMonths = [];
-  for (let i = 1; i <= 3; i++) {
+  for (let i = 1; i <= 6; i++) {
     const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
     if (d.getTime() > 0) prevMonths.push(d);
   }

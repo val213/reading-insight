@@ -227,6 +227,89 @@ function analyze(raw) {
   const currentMin = min(currentMonth.totalReadTime);
   const currentDays = currentMonth.readDays || 0;
 
+  // ---- 月度品类明细 ----
+  const monthlyCategories = monthKeys.map(k => {
+    const d = stats[k];
+    const year = parseInt(k.slice(8, 12));
+    const month = parseInt(k.slice(12, 14));
+    const cats = (d.preferCategory || [])
+      .filter(c => (c.readingTime || 0) > 0)
+      .map(c => ({ name: c.categoryTitle || '未知', minutes: min(c.readingTime) }));
+    return {
+      label: `${year}.${String(month).padStart(2, '0')}`,
+      totalMinutes: min(d.totalReadTime),
+      totalDays: d.readDays || 0,
+      categories: cats,
+    };
+  });
+
+  // ---- 阅读流变：昔 vs 今 ----
+  function buildPeriodSummary(months) {
+    if (!months.length) return null;
+    const allCats = {};
+    let totalMins = 0, totalDays = 0;
+    for (const m of months) {
+      totalMins += m.totalMinutes;
+      totalDays += m.totalDays;
+      for (const c of m.categories) {
+        allCats[c.name] = (allCats[c.name] || 0) + c.minutes;
+      }
+    }
+    const topCats = Object.entries(allCats)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(e => e[0]);
+    return {
+      label: months[0].label + ' - ' + months[months.length - 1].label,
+      months: months.length,
+      totalMinutes: totalMins,
+      totalDays,
+      avgDailyMinutes: totalDays > 0 ? Math.round(totalMins / totalDays) : 0,
+      categoryCount: Object.keys(allCats).length,
+      topCategories: topCats,
+    };
+  }
+
+  let readingEvolution = null;
+  let categoryShifts = null;
+  if (monthlyCategories.length >= 2) {
+    const mid = Math.floor(monthlyCategories.length / 2);
+    const earlyMonths = monthlyCategories.slice(0, mid);
+    const recentMonths = monthlyCategories.slice(mid);
+    const earlyPeriod = buildPeriodSummary(earlyMonths);
+    const recentPeriod = buildPeriodSummary(recentMonths);
+
+    if (earlyPeriod && recentPeriod) {
+      readingEvolution = { earlyPeriod, recentPeriod };
+
+      // 品类迁移
+      const allCatNames = new Set();
+      const earlyCatMap = {}, recentCatMap = {};
+      for (const c of earlyMonths.flatMap(m => m.categories || [])) {
+        earlyCatMap[c.name] = (earlyCatMap[c.name] || 0) + c.minutes;
+        allCatNames.add(c.name);
+      }
+      for (const c of recentMonths.flatMap(m => m.categories || [])) {
+        recentCatMap[c.name] = (recentCatMap[c.name] || 0) + c.minutes;
+        allCatNames.add(c.name);
+      }
+      categoryShifts = [];
+      for (const name of allCatNames) {
+        const early = earlyCatMap[name] || 0;
+        const recent = recentCatMap[name] || 0;
+        const earlyMonthsCount = earlyMonths.length || 1;
+        const recentMonthsCount = recentMonths.length || 1;
+        const earlyAvg = Math.round(early / earlyMonthsCount);
+        const recentAvg = Math.round(recent / recentMonthsCount);
+        if (earlyAvg === 0 && recentAvg === 0) continue;
+        const changePct = earlyAvg > 0 ? Math.round((recentAvg - earlyAvg) / earlyAvg * 100) : (recentAvg > 0 ? 100 : 0);
+        const trend = changePct > 20 ? 'rising' : changePct < -20 ? 'declining' : 'stable';
+        categoryShifts.push({ name, earlyMinutes: early, recentMinutes: recent, changePct, trend });
+      }
+      categoryShifts.sort((a, b) => b.changePct - a.changePct);
+    }
+  }
+
   return {
     generatedAt: new Date().toISOString().slice(0, 10),
     overview: {
@@ -270,6 +353,9 @@ function analyze(raw) {
       mostNotedBook: notedBooks[0]?.title || '无',
       mostNotedCount: notedBooks[0]?.totalNotes || 0,
     },
+    monthlyCategories,
+    readingEvolution,
+    categoryShifts,
   };
 }
 
