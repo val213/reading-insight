@@ -770,7 +770,7 @@ footer{
   <div class="scroll-hint" style="font-family:var(--serif)">翻阅</div>
 </div>
 
-<!-- 六维走马灯 -->
+<!-- 六维 · 阅读画像 -->
 <div id="dimensions">
 <div class="dim-section" id="dim-breadth" style="display:none">
   <div class="dim-kicker">其一 · 六维</div>
@@ -1112,15 +1112,9 @@ document.getElementById('notesCallout').innerHTML =
       dataEl.innerHTML = DIM_EV_TEXTS[key](d.evidence);
     }
 
-    // 每个维度只标注同一个 topMatch，不强行引用不同金句
+    // 不逐维度展示方法论引用，统一在末尾的专属揭示区呈现
     const refEl = document.getElementById('dimRef-' + key);
-    if (refEl && DG.hasProfileMatches && DG.topMatch) {
-      refEl.innerHTML =
-        '<div class="dim-ref-line">与你相通的读书法</div>' +
-        '<div class="dim-ref-author">' + DG.topMatch.methodology.name + ' · ' + DG.topMatch.methodology.author + '</div>';
-    } else if (refEl) {
-      refEl.style.display = 'none';
-    }
+    if (refEl) refEl.style.display = 'none';
   });
 
   // Radar chart
