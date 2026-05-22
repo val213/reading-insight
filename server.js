@@ -77,19 +77,18 @@ body::before{
   content:'﹏﹏﹏';
   font-family:"Noto Serif SC",serif;
   font-size:1.1rem;
-  color:#8a7e6b;
-  opacity:.25;
+  color:#5c4f3a;
+  opacity:.35;
   letter-spacing:.3em;
   margin-bottom:5vh;
 }
 
 .kicker{
   font-family:"IBM Plex Mono",monospace;
-  font-size:10px;
+  font-size:11px;
   letter-spacing:.4em;
   text-transform:uppercase;
-  color:#8a7e6b;
-  opacity:.45;
+  color:#5c4f3a;
   margin-bottom:3vh;
   text-align:center;
 }
@@ -101,15 +100,15 @@ h1{
   line-height:1.25;
   letter-spacing:.04em;
   text-align:center;
-  color:#2c2416;
+  color:#1e1810;
 }
 
 .lead{
   font-family:"Noto Serif SC",serif;
-  font-weight:300;
-  font-size:clamp(.8rem,1vw,.95rem);
-  color:#4a3f2f;
-  opacity:.6;
+  font-weight:400;
+  font-size:clamp(.85rem,1vw,1rem);
+  color:#3d3222;
+  opacity:.8;
   margin-top:2.5vh;
   line-height:1.7;
   text-align:center;
@@ -166,22 +165,22 @@ h1{
 .guide{
   margin-top:2.5vh;
   padding:2.5vh 2.5vw;
-  background:rgba(44,36,22,.025);
+  background:rgba(44,36,22,.03);
   border-radius:3px;
-  font-size:12px;
+  font-size:13px;
   line-height:1.8;
-  color:#8a7e6b;
+  color:#5c4f3a;
 }
-.guide strong{color:#4a3f2f}
-.guide a{color:#b8860b;text-decoration:none}
+.guide strong{color:#3d3222}
+.guide a{color:#9e7208;text-decoration:none}
 .guide a:hover{text-decoration:underline}
 .guide code{
   font-family:"IBM Plex Mono",monospace;
-  background:rgba(44,36,22,.05);
+  background:rgba(44,36,22,.06);
   padding:2px 6px;
   border-radius:2px;
   font-size:11px;
-  color:#4a3f2f;
+  color:#3d3222;
 }
 
 /* Loading */
@@ -202,20 +201,18 @@ h1{
 }
 #loadingText{
   font-family:"Noto Serif SC",serif;
-  font-size:clamp(.85rem,1.1vw,1rem);
-  color:#4a3f2f;
-  opacity:.55;
+  font-size:clamp(.9rem,1.1vw,1.05rem);
+  color:#3d3222;
   text-align:center;
   transition:opacity .3s;
   min-height:5vh;
 }
 .loading-step{
   font-family:"IBM Plex Mono",monospace;
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.2em;
   text-transform:uppercase;
-  color:#8a7e6b;
-  opacity:.3;
+  color:#5c4f3a;
   text-align:center;
   margin-top:1.5vh;
   transition:opacity .3s;
@@ -253,13 +250,13 @@ h1{
 .preview-hint{
   margin-top:5vh;
   text-align:center;
-  opacity:.22;
   font-family:"Noto Serif SC",serif;
-  font-size:clamp(.7rem,.8vw,.8rem);
+  font-size:clamp(.75rem,.85vw,.85rem);
   line-height:1.7;
   padding:2.5vh 2.5vw;
-  border:1px dashed rgba(44,36,22,.1);
+  border:1px dashed rgba(44,36,22,.12);
   border-radius:3px;
+  color:#5c4f3a;
 }
 .preview-hint .ph-icon{
   display:flex;
@@ -285,11 +282,10 @@ h1{
 }
 .share-panel .label{
   font-family:"IBM Plex Mono",monospace;
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.2em;
   text-transform:uppercase;
-  color:#8a7e6b;
-  opacity:.35;
+  color:#5c4f3a;
   margin-bottom:1vh;
 }
 .share-url{display:flex;gap:6px}
@@ -310,9 +306,8 @@ footer{
   text-align:center;
   padding:3vh 4vw;
   font-family:"Noto Serif SC",serif;
-  font-size:11px;
-  color:#8a7e6b;
-  opacity:.2;
+  font-size:12px;
+  color:#5c4f3a;
   letter-spacing:.15em;
   width:100%;
   position:relative;

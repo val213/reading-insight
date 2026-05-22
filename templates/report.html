@@ -12,14 +12,14 @@
 :root{
   --paper:#f7f3eb;
   --paper-deep:#ede4d3;
-  --ink:#2c2416;
-  --ink-soft:#4a3f2f;
-  --ink-light:#8a7e6b;
-  --accent:#b8860b;
-  --accent-soft:#c4956a;
-  --accent-warm:#d4a574;
-  --red-muted:#c0504d;
-  --red-soft:#d4a0a0;
+  --ink:#1e1810;
+  --ink-soft:#3d3222;
+  --ink-light:#5c4f3a;
+  --accent:#9e7208;
+  --accent-soft:#b08050;
+  --accent-warm:#c4956a;
+  --red-muted:#a8403d;
+  --red-soft:#c08080;
   --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;
   --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
   --mono:"IBM Plex Mono","SF Mono",Consolas,monospace;
@@ -60,15 +60,16 @@ body::before{
   overflow-x:auto;
 }
 .nav a{
-  color:var(--ink);
+  color:var(--ink-soft);
   text-decoration:none;
-  opacity:.35;
+  opacity:.55;
   transition:opacity .25s;
   white-space:nowrap;
   padding:3px 0;
   cursor:pointer;
+  font-size:11px;
 }
-.nav a:hover,.nav a.active{opacity:.85;color:var(--accent)}
+.nav a:hover,.nav a.active{opacity:1;color:var(--accent)}
 
 /* ===== Hero · 卷首 ===== */
 .hero{
@@ -100,11 +101,10 @@ body::before{
 }
 .hero .kicker{
   font-family:var(--mono);
-  font-size:10px;
+  font-size:11px;
   letter-spacing:.4em;
   text-transform:uppercase;
   color:var(--ink-light);
-  opacity:.5;
   margin-bottom:4vh;
 }
 .hero h1{
@@ -118,10 +118,10 @@ body::before{
 }
 .hero .sub{
   font-family:var(--serif);
-  font-weight:300;
+  font-weight:400;
   font-size:clamp(.9rem,1.2vw,1.1rem);
   color:var(--ink-soft);
-  opacity:.7;
+  opacity:.85;
   margin-top:2vh;
   max-width:36em;
   line-height:1.7;
@@ -137,10 +137,9 @@ body::before{
 }
 .hero .hero-meta{
   font-family:var(--mono);
-  font-size:10px;
+  font-size:11px;
   letter-spacing:.2em;
   color:var(--ink-light);
-  opacity:.4;
   margin-top:3vh;
 }
 .scroll-hint{
@@ -148,12 +147,12 @@ body::before{
   font-family:var(--serif);
   font-size:13px;
   color:var(--ink-light);
-  opacity:.3;
+  opacity:.45;
   animation:fadeScroll 2.5s ease-in-out infinite;
 }
 @keyframes fadeScroll{
-  0%,100%{opacity:.15;transform:translateX(-50%) translateY(0)}
-  50%{opacity:.4;transform:translateX(-50%) translateY(5px)}
+  0%,100%{opacity:.25;transform:translateX(-50%) translateY(0)}
+  50%{opacity:.55;transform:translateX(-50%) translateY(5px)}
 }
 
 /* ===== Section common ===== */
@@ -183,10 +182,10 @@ section:nth-child(even){
 }
 .sec-desc{
   font-family:var(--serif);
-  font-weight:300;
+  font-weight:400;
   font-size:clamp(.9rem,1.1vw,1.05rem);
   color:var(--ink-soft);
-  opacity:.65;
+  opacity:.8;
   margin-bottom:3vh;
   max-width:40em;
   line-height:1.7;
@@ -225,21 +224,19 @@ section:nth-child(even){
 .stat-splash .splash-num.visible{opacity:1;transform:translateY(0)}
 .stat-splash .splash-label{
   font-family:var(--serif);
-  font-weight:300;
-  font-size:clamp(.9rem,1.3vw,1.2rem);
+  font-weight:400;
+  font-size:clamp(.95rem,1.3vw,1.2rem);
   color:var(--ink-soft);
-  opacity:.65;
   margin-top:2vh;
   max-width:30em;
   line-height:1.7;
 }
 .stat-splash .splash-sub{
   font-family:var(--mono);
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.3em;
   text-transform:uppercase;
   color:var(--ink-light);
-  opacity:.35;
   margin-top:2vh;
 }
 
@@ -263,11 +260,10 @@ section:nth-child(even){
 }
 .dim-section .dim-kicker{
   font-family:var(--mono);
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.3em;
   text-transform:uppercase;
   color:var(--ink-light);
-  opacity:.4;
   margin-bottom:2vh;
 }
 .dim-section .dim-header{
@@ -293,10 +289,9 @@ section:nth-child(even){
 }
 .dim-section .dim-data{
   font-family:var(--serif);
-  font-weight:300;
+  font-weight:400;
   font-size:clamp(.9rem,1.2vw,1.1rem);
   color:var(--ink-soft);
-  opacity:.75;
   line-height:1.8;
   margin-bottom:3vh;
   max-width:36em;
@@ -307,26 +302,23 @@ section:nth-child(even){
 }
 .dim-section .dim-ref .dim-ref-line{
   font-family:var(--mono);
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--ink-light);
-  opacity:.5;
   margin-bottom:1vh;
 }
 .dim-section .dim-ref .dim-ref-author{
   font-family:var(--serif);
   font-weight:600;
-  font-size:clamp(.9rem,1.1vw,1.05rem);
+  font-size:clamp(.95rem,1.15vw,1.1rem);
   color:var(--ink-soft);
-  opacity:.8;
 }
 .dim-section .dim-ref .dim-ref-quote{
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(.85rem,1.1vw,1rem);
+  font-size:clamp(.9rem,1.1vw,1.05rem);
   color:var(--ink-soft);
-  opacity:.65;
   margin-top:1vh;
   line-height:1.7;
 }
@@ -334,11 +326,10 @@ section:nth-child(even){
   display:block;
   margin-top:.5vh;
   font-family:var(--mono);
-  font-size:8px;
+  font-size:9px;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--ink-light);
-  opacity:.4;
 }
 
 @media (max-width:768px){
@@ -381,10 +372,9 @@ section:nth-child(even){
   color:var(--ink);
 }
 .insight-card .nb .unit{
-  font-weight:300;
+  font-weight:400;
   font-size:.35em;
   color:var(--ink-light);
-  opacity:.6;
 }
 .insight-card .lbl{
   font-family:var(--serif);
@@ -395,10 +385,9 @@ section:nth-child(even){
 }
 .insight-card .note{
   font-family:var(--sans);
-  font-weight:300;
-  font-size:clamp(.65rem,.75vw,.75rem);
+  font-weight:400;
+  font-size:clamp(.7rem,.8vw,.78rem);
   color:var(--ink-light);
-  opacity:.6;
   margin-top:.6vh;
   line-height:1.6;
 }
@@ -417,12 +406,12 @@ section:nth-child(even){
 .bar-row .label{
   font-family:var(--serif);
   font-weight:500;
-  font-size:clamp(.75rem,.9vw,.85rem);
+  font-size:clamp(.78rem,.9vw,.88rem);
   color:var(--ink-soft);
 }
 .bar-row .track{
   height:2.5vh;
-  background:rgba(44,36,22,.04);
+  background:rgba(44,36,22,.06);
   border-radius:2px;
   overflow:hidden;
 }
@@ -430,14 +419,13 @@ section:nth-child(even){
 .bar-row .track .fill.c1{background:var(--accent)}
 .bar-row .track .fill.c2{background:#5c7a9e}
 .bar-row .track .fill.c3{background:var(--red-muted)}
-.bar-row .track .fill.c4{background:#6a8c5a}
+.bar-row .track .fill.c4{background:#5a7c4a}
 .bar-row .track .fill.c5{background:var(--accent-soft)}
-.bar-row .track .fill.c6{background:#7a5c8b}
+.bar-row .track .fill.c6{background:#6a4c7b}
 .bar-row .val{
   font-family:var(--mono);
-  font-size:clamp(.65rem,.75vw,.75rem);
+  font-size:clamp(.7rem,.78vw,.78rem);
   color:var(--ink-light);
-  opacity:.55;
   text-align:right;
 }
 
@@ -457,22 +445,20 @@ section:nth-child(even){
 .period-card .pct{
   font-family:var(--serif);
   font-weight:700;
-  font-size:clamp(1.1rem,1.8vw,1.6rem);
+  font-size:clamp(1.2rem,1.8vw,1.7rem);
   color:var(--accent);
 }
 .period-card .name{
   font-family:var(--serif);
   font-weight:400;
-  font-size:clamp(.7rem,.8vw,.8rem);
+  font-size:clamp(.75rem,.82vw,.82rem);
   color:var(--ink-soft);
-  opacity:.6;
   margin-top:.5vh;
 }
 .period-card .mins{
   font-family:var(--mono);
-  font-size:9px;
+  font-size:10px;
   color:var(--ink-light);
-  opacity:.35;
   margin-top:.3vh;
 }
 
@@ -499,15 +485,14 @@ section:nth-child(even){
   min-width:4px;
   max-width:28px;
   background:var(--accent);
-  opacity:.6;
+  opacity:.7;
   border-radius:2px 2px 0 0;
   transition:height .6s ease;
 }
 .chart-h .bar-label{
   font-family:var(--mono);
-  font-size:7px;
+  font-size:8px;
   color:var(--ink-light);
-  opacity:.3;
   margin-top:2px;
 }
 
@@ -540,9 +525,8 @@ section:nth-child(even){
   gap:4px;
   margin-top:1.5vh;
   font-family:var(--serif);
-  font-size:10px;
+  font-size:11px;
   color:var(--ink-light);
-  opacity:.35;
 }
 .cal-legend .swatch{
   width:10px;height:10px;
@@ -574,9 +558,8 @@ section:nth-child(even){
 }
 .finished-item .meta{
   font-family:var(--mono);
-  font-size:9px;
+  font-size:10px;
   color:var(--ink-light);
-  opacity:.4;
   margin-top:.5vh;
   display:flex;
   gap:1.5vw;
@@ -595,17 +578,15 @@ section:nth-child(even){
   font-size:clamp(.85rem,1.1vw,1.05rem);
   color:var(--ink-soft);
   line-height:1.7;
-  opacity:.82;
 }
 .callout .src{
   display:block;
   margin-top:1.2vh;
   font-family:var(--mono);
-  font-size:9px;
+  font-size:10px;
   letter-spacing:.2em;
   text-transform:uppercase;
   color:var(--ink-light);
-  opacity:.35;
 }
 
 /* ===== Share Bar ===== */
@@ -651,9 +632,8 @@ footer{
   text-align:center;
   padding:5vh 6vw;
   font-family:var(--serif);
-  font-size:12px;
+  font-size:13px;
   color:var(--ink-light);
-  opacity:.25;
   letter-spacing:.15em;
 }
 
@@ -663,6 +643,69 @@ footer{
   max-width:220px;
   height:220px;
   margin:3vh auto 0;
+}
+
+/* ===== Methodology Reveal ===== */
+.method-reveal{
+  text-align:center;
+  padding:8vh 8vw;
+  background:var(--paper-deep);
+  position:relative;
+}
+.method-reveal::before{
+  content:'﹏﹏﹏';
+  display:block;
+  font-family:var(--serif);
+  font-size:1rem;
+  color:var(--ink-light);
+  opacity:.3;
+  letter-spacing:.3em;
+  margin-bottom:4vh;
+}
+.method-reveal .reveal-kicker{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  margin-bottom:3vh;
+}
+.method-reveal .reveal-sigil{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(2.5rem,6vw,4.5rem);
+  line-height:1;
+  color:var(--accent);
+  margin-bottom:2vh;
+}
+.method-reveal .reveal-match{
+  font-family:var(--serif);
+  font-weight:300;
+  font-size:clamp(.9rem,1.2vw,1.1rem);
+  color:var(--ink-soft);
+  margin-bottom:2vh;
+}
+.method-reveal .reveal-match strong{
+  font-weight:700;
+  color:var(--ink);
+}
+.method-reveal .reveal-quote{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(.95rem,1.3vw,1.2rem);
+  color:var(--ink-soft);
+  line-height:1.7;
+  max-width:32em;
+  margin:0 auto;
+}
+.method-reveal .reveal-quote .src{
+  display:block;
+  margin-top:1.5vh;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-light);
 }
 @media(max-width:768px){
   .radar-wrap{max-width:160px;height:160px}
@@ -737,7 +780,7 @@ footer{
 </div>
 <div class="dim-section" id="dim-completion" style="display:none">
   <div class="dim-kicker">其二 · 六维</div>
-  <div class="dim-header"><h2>阅读历程</h2><span class="dim-score" id="dimScore-completion"></span></div>
+  <div class="dim-header"><h2>完成力</h2><span class="dim-score" id="dimScore-completion"></span></div>
   <div class="dim-data" id="dimData-completion"></div>
   <div class="dim-ref" id="dimRef-completion"></div>
 </div>
@@ -1042,7 +1085,7 @@ document.getElementById('notesCallout').innerHTML =
   if (!DG || !DG.hasStandardScores) return;
 
   const DIM_LABELS = {
-    breadth:'阅读广度', completion:'阅读历程', consistency:'持续性',
+    breadth:'阅读广度', completion:'完成力', consistency:'持续性',
     depth:'深度', investment:'投入', rhythm:'节奏'
   };
   const DIM_EV_TEXTS = {
@@ -1053,11 +1096,6 @@ document.getElementById('notesCallout').innerHTML =
     investment: e => `累计 <strong>${e.totalMinutes}</strong> 分钟，<strong>${e.totalDays}</strong> 天中有书相伴，日均 <strong>${e.avgDailyMinutes}</strong> 分钟${e.avgDailyMinutes > 30 ? '，每天半小时已成习惯' : '，阅读是生活缝隙里的光'}。`,
     rhythm: e => `阅读高峰在 <strong>${e.peakHour}</strong>，这个时段占了 <strong>${e.periodConcentration}%</strong> 的阅读时间${e.periodConcentration > 50 ? '，偏爱在固定的时间读书' : '，阅读时间分布得很自由'}。`
   };
-
-  const xref = {};
-  if (DG.hasCrossReferences && DG.crossReferences) {
-    DG.crossReferences.forEach(x => { xref[x.dimension] = x; });
-  }
 
   DIM_KEYS.forEach(key => {
     const section = document.getElementById('dim-' + key);
@@ -1074,22 +1112,14 @@ document.getElementById('notesCallout').innerHTML =
       dataEl.innerHTML = DIM_EV_TEXTS[key](d.evidence);
     }
 
+    // 每个维度只标注同一个 topMatch，不强行引用不同金句
     const refEl = document.getElementById('dimRef-' + key);
-    if (refEl && xref[key]) {
-      const x = xref[key];
+    if (refEl && DG.hasProfileMatches && DG.topMatch) {
       refEl.innerHTML =
-        '<div class="dim-ref-line">与你相通的读书法 · ' + x.methodologyName + '</div>' +
-        (x.note ? '<div style="font-family:var(--serif);font-size:clamp(.8rem,1vw,.9rem);color:var(--ink-soft);opacity:.65;margin-bottom:1vh;line-height:1.6">' + x.note + '</div>' : '') +
-        (x.quote ? '<div class="dim-ref-quote">&ldquo;' + x.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + x.methodologyName + '</span></div>' : '');
+        '<div class="dim-ref-line">与你相通的读书法</div>' +
+        '<div class="dim-ref-author">' + DG.topMatch.methodology.name + ' · ' + DG.topMatch.methodology.author + '</div>';
     } else if (refEl) {
-      if (DG.hasProfileMatches && DG.topMatch) {
-        refEl.innerHTML =
-          '<div class="dim-ref-line">与你相通的读书法</div>' +
-          '<div class="dim-ref-author">' + DG.topMatch.methodology.name + ' · ' + DG.topMatch.methodology.author + '</div>' +
-          (DG.topMatch.quote ? '<div class="dim-ref-quote">&ldquo;' + DG.topMatch.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + DG.topMatch.methodology.name + '</span></div>' : '');
-      } else {
-        refEl.style.display = 'none';
-      }
+      refEl.style.display = 'none';
     }
   });
 
@@ -1102,7 +1132,7 @@ document.getElementById('notesCallout').innerHTML =
     const lastDim = document.querySelector('.dim-section:last-of-type');
     if (!lastDim) return;
     const heading = document.createElement('div');
-    heading.style.cssText = 'text-align:center;margin:4vh auto 0;font-family:var(--serif);font-size:13px;letter-spacing:.15em;color:var(--ink-light);opacity:.45';
+    heading.style.cssText = 'text-align:center;margin:4vh auto 0;font-family:var(--serif);font-size:13px;letter-spacing:.15em;color:var(--ink-light)';
     heading.textContent = '六维全景';
     lastDim.after(heading);
     const wrap = document.createElement('div');
@@ -1186,6 +1216,26 @@ document.getElementById('notesCallout').innerHTML =
       ctx.fillText(data[i].axis, x, y);
     }
   })();
+
+  // 方法论揭示 —— 每个人只匹配一个最相通的大家
+  if (DG.hasProfileMatches && DG.topMatch) {
+    const tm = DG.topMatch;
+    const lastDim = document.querySelector('.dim-section:last-of-type');
+    if (lastDim) {
+      const reveal = document.createElement('div');
+      reveal.className = 'method-reveal';
+      reveal.innerHTML =
+        '<div class="reveal-kicker">' + (tm.matchScore >= 80 ? '灵魂读者' : tm.matchScore >= 60 ? '精神同路人' : '似是故人来') + '</div>' +
+        (tm.methodology.sigil ? '<div class="reveal-sigil">' + tm.methodology.sigil + '</div>' : '') +
+        '<div class="reveal-match">你的阅读气质，最接近 <strong>' + tm.methodology.name + '</strong>（' + tm.methodology.author + '）</div>' +
+        (tm.quote ? '<div class="reveal-quote">&ldquo;' + tm.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + tm.methodology.author + '</span></div>' : '') +
+        (tm.description ? '<div style="font-family:var(--serif);font-size:clamp(.8rem,1vw,.9rem);color:var(--ink-light);margin-top:2vh;max-width:32em;margin-left:auto;margin-right:auto;line-height:1.7">' + tm.description + '</div>' : '');
+      // Insert after the radar wrap
+      const radarWrap = lastDim.parentNode.querySelector('.radar-wrap');
+      const insertAfter = radarWrap || lastDim.nextSibling || lastDim;
+      insertAfter.parentNode.insertBefore(reveal, insertAfter.nextSibling);
+    }
+  }
 })();
 
 // Splash interstitials
