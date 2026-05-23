@@ -111,6 +111,23 @@ function buildDataContext(insights) {
   const avgNotesPerBook = no.booksWithNotes > 0 ? Math.round(no.totalNotes / no.booksWithNotes * 10) / 10 : 0;
   const noteRate = ov.totalBooks > 0 ? Math.round(no.booksWithNotes / ov.totalBooks * 100) : 0;
 
+  // 笔记正文（用于叙事个性化）
+  const excerpts = insights.noteExcerpts || [];
+  const excerptBlock = excerpts.length > 0
+    ? excerpts.slice(0, 2).map(e => {
+        const lines = [
+          `书名：《${e.title}》${e.author ? ' — ' + e.author : ''}`,
+        ];
+        if (e.notes && e.notes.length > 0) {
+          lines.push('划线：' + e.notes.map(n => '「' + n.replace(/\n/g, ' ').slice(0, 80) + '」').join('；'));
+        }
+        if (e.reviews && e.reviews.length > 0) {
+          lines.push('想法：' + e.reviews.map(r => r.replace(/\n/g, ' ').slice(0, 100)).join('；'));
+        }
+        return lines.join('\n');
+      }).join('\n---\n')
+    : '';
+
   return [
     `[account] 注册于 ${ov.registrationDate}，总藏书 ${ov.totalBooks} 本（加入书架的全部图书）。`,
     `[lifetime] 累计阅读 ${ov.totalMinutes} 分钟 / ${ov.totalDays} 天，平均每天 ${ov.totalDays > 0 ? Math.round(ov.totalMinutes / ov.totalDays) : 0} 分钟。`,
@@ -123,6 +140,7 @@ function buildDataContext(insights) {
     `[notes] 笔记总计 ${no.totalNotes} 条（含划线、想法、书签），分布在 ${no.booksWithNotes} 本书（占书架 ${noteRate}%），平均每本有笔记的书 ${avgNotesPerBook} 条。`,
     trendLine ? `[trend] 最近四个月趋势：${trendLine}，整体 ${trendDirection}。` : null,
     fi.length > 0 ? `[examples] 读完的书举例：${fi.slice(0, 5).map(b => `《${b.title}》${b.minutes > 0 ? `(${b.minutes}min)` : ''}${b.notes > 0 ? `[${b.notes}条笔记]` : ''}`).join('、')}` : null,
+    excerptBlock ? `\n[你的笔记片段] 以下是你在书页间留下的真实痕迹：\n${excerptBlock}` : null,
   ].filter(Boolean);
 }
 
@@ -164,33 +182,31 @@ async function generateNarrations(insights, diagnosis) {
   const dataBlock = buildDataContext(insights).join('\n');
   const methodCtx = buildMethodologyContext(diagnosis);
 
-  const prompt = `你是一位温和的读书伴侣。你不是冷眼旁观的"观察者"，而是与读者并肩翻看阅读记录的友人。
-你了解古今中外十余位名人大家的阅读心法——你知道陶渊明的会意、诸葛亮的观其大略、苏轼的八面受敌、钱钟书的笔记内化，也熟悉培根、蒙田、爱默生的读书智慧。
+  const prompt = `你是一位温热的读书伴侣。与读者并肩翻看他的阅读记录。
+你了解古今中外十余位名家阅读心法——陶渊明、诸葛亮、苏轼、钱钟书、培根、蒙田、爱默生……
 
-请你根据下面的阅读数据，写 8 段文字。不要编号、不要前缀、不要 markdown，纯文本输出，每段之间用空行分隔。
-每段 60–100 字，文艺而有质感，像散落在书页间的批注。
+要求：写 8 段文字，每段 60–100 字。不要 markdown 格式标记，不要编号。每段开头用小字标注主题（如"【卷首语】""【阅读节奏】"……），段落之间空行。
 
-风格要求：
-- 不评判、不说教、不比较、不指责。你手里没有尺子。
-- 叙事要有厚度——数据是表，心法是里。当数据特征与某位名家的阅读主张吻合时，自然地、不着痕迹地提及，像想起一位老朋友的话。
-- 语言要有文学感：可以是一句诗意的概括，也可以是一个温柔的洞见。避免"你应该"、"推荐你"、"你的问题是"这类表达。
-- 偶尔可以用一个问句收尾——不是为了考问读者，而是留一扇半开的门。
+写作风格：
+- 感受第一，数据第二。看到具体的笔记内容时，先感受，再点一下数据。
+- 叙事要有呼吸感，不要堆砌数字。数据是骨架，感悟是血肉。
+- 如果给了你的笔记片段，请认真读它——这是读者真实留下的痕迹，选一句来回应，让它成为段落的灵魂。
+- 不要用"你应该"、"推荐你"、"你的问题是"这类语气。你不是老师，是友人。
+- 可以用问句结尾，留一扇门。不要考问读者，而是轻轻叩问。
 
-数据说明（每个字段标注了含义和口径，请仔细区分"累计"和"当月"）：
+数据：
 ${dataBlock}
 
-${methodCtx ? '\n以下是基于这位读者的阅读方式，名家给出的寄语，可在合适的段落中自然呼应：\n' + methodCtx : ''}
+8 段主题（必须全部覆盖，每段开头用【】标注）：
 
-8 段分别对应以下主题（你可以自由发挥，不必严格按顺序，但确保每个主题都被覆盖）：
-
-1. 卷首语 — 一幅整体阅读肖像。用一句有哲理感的话勾勒读者的阅读气质。不提具体数字。
-2. 阅读节奏 — 从阅读高峰时段和时段分布，看读者的阅读生物钟。像是描述一个人与书独处的时光。
-3. 阅读日历 — 从连续阅读天数和坚持的长度，看习惯的力量。小小的坚持如何累积成河。
-4. 阅读精力 — 从时长排行和集中度，看精力的流向。人把时间投在哪里，哪里就长出自己的轮廓。
-5. 读完的书 — 从已完成的书目，看一段段阅读旅程。不求读完是种态度，坚持读完也是。
-6. 阅读趋势 — 从月度数据的起伏，看阅读节奏的季节感。读书也像呼吸，有深有浅。
-7. 品类版图 — 从品类构成，看阅读兴趣的疆域。专精如掘井，广博如观海，各有其美。
-8. 阅读足迹 — 从笔记和划线数据，看阅读的沉淀。划过的是句子，留下的是思想的折痕。`;
+1. 【卷首语】用一句有哲理感的话勾勒他的阅读气质。不要数字。像介绍一位朋友。
+2. 【阅读节奏】他在什么时辰读书。那段时间，他与书独处得如何。
+3. 【阅读日历】连续天数和坚持的长度。小小的坚持如何累积成河。
+4. 【阅读精力】时间流向哪些书。他把精力投在哪里，哪里就长出自己的轮廓。
+5. 【读完的书】每一本读完的书，都是一段完成的旅程。
+6. 【阅读趋势】月度起伏，看阅读节奏的季节感。有深有浅，像呼吸。
+7. 【品类版图】涉猎的边界。专精如掘井，广博如观海，各有其美。
+8. 【阅读足迹】如果给了笔记片段，认真读它——这是整篇最有温度的地方。用一句话回应他划下的句子。`;
 
   try {
     const text = await callLLM(config.apiKey, config.model, prompt, config.baseUrl, config.provider);
@@ -200,16 +216,42 @@ ${methodCtx ? '\n以下是基于这位读者的阅读方式，名家给出的寄
       ? s.replace(/[*#`>_~]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim()
       : null;
 
-    return {
-      hero: stripMD(sections[0]),
-      rhythm: stripMD(sections[1]),
-      calendar: stripMD(sections[2]),
-      ranking: stripMD(sections[3]),
-      finished: stripMD(sections[4]),
-      trend: stripMD(sections[5]),
-      category: stripMD(sections[6]),
-      notes: stripMD(sections[7]),
+    // 通过【】主题标签匹配，防止模型标题输出不稳定导致错位
+    const KEY_MAP = {
+      hero:     ['卷首', '肖像', '气质', '书架', '读者'],
+      rhythm:   ['节奏', '时辰', '生物钟', '七点', '晚间'],
+      calendar: ['日历', '坚持', '连续', '脚印', '脚印'],
+      ranking:  ['精力', '流向', '排行', '达·芬奇', '密码'],
+      finished: ['读完', '旅程', '驿站', '斗罗'],
+      trend:    ['趋势', '呼吸', '起伏', '空白'],
+      category: ['品类', '版图', '疆域', '惊悚', '文学'],
+      notes:    ['足迹', '笔记', '划线', '沉淀', '散列表'],
     };
+
+    const result = {};
+    sections.forEach(s => {
+      const clean = stripMD(s);
+      if (!clean) return;
+      const labelMatch = clean.match(/【([^】]+)】/);
+      const label = labelMatch ? labelMatch[1] : '';
+      for (const [key, keywords] of Object.entries(KEY_MAP)) {
+        if (!result[key] && keywords.some(k => label.includes(k))) {
+          result[key] = clean;
+        }
+      }
+    });
+
+    // 兜底：用顺序补没匹配到的
+    const order = ['hero','rhythm','calendar','ranking','finished','trend','category','notes'];
+    let idx = 0;
+    order.forEach(key => {
+      if (!result[key] && idx < sections.length) {
+        result[key] = stripMD(sections[idx]);
+      }
+      idx++;
+    });
+
+    return result;
   } catch (e) {
     console.error('  [narrate] AI 生成失败:', e.message);
     return null;

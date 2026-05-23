@@ -92,7 +92,35 @@ async function fetchAll(apiKey, progressCb) {
   const totalNotes = allNotebooks.reduce((s, b) => s + (b.reviewCount || 0) + (b.noteCount || 0) + (b.bookmarkCount || 0), 0);
   tick(`笔记: ${allNotebooks.length} 本书有笔记, 共 ${totalNotes} 条`);
 
-  // 3. 阅读统计
+  // 3. 采集部分笔记正文内容（用于叙事）
+  const booksWithNotes = allNotebooks
+    .filter(b => (b.reviewCount || 0) + (b.noteCount || 0) + (b.bookmarkCount || 0) > 0)
+    .sort((a, b) => ((b.reviewCount || 0) + (b.noteCount || 0)) - ((a.reviewCount || 0) + (a.noteCount || 0)))
+    .slice(0, 3);
+
+  const noteExcerpts = [];
+  for (const book of booksWithNotes) {
+    const bid = book.bookId;
+    const bk = book.book || {};
+    const item = { bookId: bid, title: bk.title || '未知', author: bk.author || '', notes: [] };
+    const bl = await c('bl_' + bid, () => callAPI('/book/bookmarklist', { bookId: bid }));
+    const marks = (bl.updated || []).map(u => u.markText).filter(Boolean).slice(0, 3);
+    if (marks.length > 0) item.notes = marks;
+
+    const rl = await c('rl_' + bid, () => callAPI('/review/list/mine', { bookid: bid, count: 5 }));
+    const reviews = (rl.reviews || [])
+      .map(r => r.review?.content)
+      .filter(Boolean)
+      .slice(0, 3);
+    item.reviews = reviews;
+
+    if (item.notes.length > 0 || item.reviews.length > 0) {
+      noteExcerpts.push(item);
+    }
+  }
+  await c('noteExcerpts', () => Promise.resolve(noteExcerpts));
+
+  // 4. 阅读统计
   tick('采集阅读统计...');
   const stats = {};
   const modes = [
@@ -124,7 +152,7 @@ async function fetchAll(apiKey, progressCb) {
   tick('采集推荐...');
   const rec = await c('recommend', () => callAPI('/book/recommend', { count: 12 }));
 
-  return { shelf, notebooks: allNotebooks, stats, recommend: rec };
+  return { shelf, notebooks: allNotebooks, stats, recommend: rec, noteExcerpts };
 }
 
 module.exports = { fetchAll };

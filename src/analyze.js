@@ -16,7 +16,7 @@ function fmtDate(ts) {
 function min(s) { return Math.round((s || 0) / 60); }
 
 function analyze(raw) {
-  const { shelf, notebooks, stats } = raw;
+  const { shelf, notebooks, stats, noteExcerpts } = raw;
   const books = shelf.books || [];
 
   const now = Date.now();
@@ -726,6 +726,7 @@ function analyze(raw) {
     },
     monthlyCategories,
     readingPhases,
+    noteExcerpts: noteExcerpts || [],
   };
 }
 
