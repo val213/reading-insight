@@ -487,6 +487,227 @@ section:nth-child(even){
   color:var(--ink-light);
 }
 
+/* ===== Recommendations · 名家寄语 ===== */
+.rec-cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2vw;
+  margin-top:3vh;
+}
+.rec-card{
+  padding:3vh 2vw;
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.5);
+  position:relative;
+  transition:border-color .2s;
+}
+.rec-card:hover{border-color:rgba(184,134,11,.2)}
+.rec-card.affirm{border-left:3px solid rgba(90,124,74,.35)}
+.rec-card.reflect{border-left:3px solid rgba(184,134,11,.35)}
+.rec-card .rec-sigil{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:2rem;
+  line-height:1;
+  margin-bottom:1vh;
+}
+.rec-card .rec-label{
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-light);
+  margin-bottom:.8vh;
+}
+.rec-card .rec-meta{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:.9rem;
+  color:var(--ink);
+  margin-bottom:.5vh;
+}
+.rec-card .rec-meta .author{
+  font-weight:400;
+  color:var(--ink-light);
+  font-size:.8rem;
+}
+.rec-card .rec-quote{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:.82rem;
+  color:var(--ink-soft);
+  line-height:1.65;
+  margin:1.2vh 0;
+  padding-left:.8em;
+  border-left:2px solid rgba(44,36,22,.1);
+}
+.rec-card .rec-msg{
+  font-family:var(--serif);
+  font-size:.82rem;
+  color:var(--ink-soft);
+  line-height:1.7;
+}
+@media (max-width:768px){.rec-cards{grid-template-columns:1fr}}
+
+/* ===== Journey Timeline · 阅读旅程 ===== */
+.journey-timeline{
+  margin-top:3vh;
+  position:relative;
+  padding-left:2vw;
+  border-left:2px solid rgba(44,36,22,.08);
+}
+.journey-phase{
+  position:relative;
+  padding:2.5vh 0 2.5vh 2.5vw;
+  margin-bottom:2vh;
+}
+.journey-phase::before{
+  content:'';
+  position:absolute;
+  left:calc(-2vw - 6px);
+  top:3.2vh;
+  width:10px;height:10px;
+  border-radius:50%;
+  background:var(--accent);
+  opacity:.5;
+}
+.journey-phase .jp-label{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:1.05rem;
+  color:var(--accent);
+  letter-spacing:.04em;
+}
+.journey-phase .jp-range{
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--ink-light);
+  margin-top:.3vh;
+}
+.journey-phase .jp-character{
+  font-family:var(--serif);
+  font-size:.9rem;
+  color:var(--ink-soft);
+  line-height:1.7;
+  margin-top:.8vh;
+}
+.journey-phase .jp-stats{
+  display:flex;
+  gap:2.5vw;
+  flex-wrap:wrap;
+  margin-top:.8vh;
+  font-family:var(--serif);
+  font-size:.82rem;
+  color:var(--ink-light);
+}
+.journey-phase .jp-stats span{white-space:nowrap}
+
+/* ===== Cross-phase Transitions · 跨阶段洞察 ===== */
+.journey-transitions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1.5vw;
+  margin-top:3vh;
+  margin-bottom:3vh;
+}
+.journey-transitions:empty{display:none}
+.trans-card{
+  padding:2vh 1.5vw;
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.4);
+  position:relative;
+  transition:border-color .2s;
+}
+.trans-card:hover{border-color:rgba(184,134,11,.18)}
+.trans-card .tc-emoji{
+  font-size:1.5rem;
+  margin-bottom:.5vh;
+  line-height:1;
+}
+.trans-card .tc-headline{
+  font-family:var(--serif);
+  font-weight:700;
+  font-size:.95rem;
+  color:var(--ink);
+  letter-spacing:.04em;
+  margin-bottom:.6vh;
+}
+.trans-card .tc-body{
+  font-family:var(--serif);
+  font-size:.82rem;
+  color:var(--ink-soft);
+  line-height:1.65;
+}
+@media (max-width:640px){.journey-transitions{grid-template-columns:1fr}}
+@media (max-width:768px){.rec-cards{grid-template-columns:1fr}}
+.method-index{
+  margin-top:3vh;
+}
+.method-index details{
+  border:1px solid rgba(44,36,22,.08);
+  background:rgba(247,243,235,.3);
+}
+.method-index details[open]{border-color:rgba(184,134,11,.12)}
+.method-index summary{
+  padding:2vh 2vw;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:1rem;
+  color:var(--ink);
+  cursor:pointer;
+  letter-spacing:.04em;
+  user-select:none;
+  transition:color .2s;
+}
+.method-index summary:hover{color:var(--accent)}
+.method-index summary::marker{color:var(--accent);opacity:.5}
+.method-index .index-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  padding:0 2vw 2vh;
+  background:rgba(44,36,22,.04);
+}
+.method-index .index-item{
+  display:flex;
+  align-items:flex-start;
+  gap:1vw;
+  padding:1.8vh 1.2vw;
+  background:rgba(247,243,235,.8);
+}
+.method-index .index-item .ii-sigil{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:1.5rem;
+  width:1.6em;
+  text-align:center;
+  flex-shrink:0;
+  line-height:1.2;
+}
+.method-index .index-item .ii-name{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:.85rem;
+  color:var(--ink);
+}
+.method-index .index-item .ii-author{
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:.75rem;
+  color:var(--ink-light);
+  margin-bottom:.2vh;
+}
+.method-index .index-item .ii-desc{
+  font-family:var(--serif);
+  font-size:.75rem;
+  color:var(--ink-light);
+  line-height:1.5;
+  margin-top:.3vh;
+}
+@media (max-width:640px){
+  .method-index .index-grid{grid-template-columns:1fr}
+}
+
 /* ===== Share Bar ===== */
 .share-bar{
   display:flex;
@@ -535,237 +756,6 @@ footer{
   letter-spacing:.15em;
 }
 
-/* ===== Method Gallery ===== */
-.method-gallery{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:1.5vw;
-  margin-top:3vh;
-}
-.method-card{
-  padding:2.5vh 1.5vw;
-  border:1px solid rgba(44,36,22,.08);
-  background:rgba(247,243,235,.5);
-  position:relative;
-  transition:all .2s;
-}
-.method-card:hover{
-  border-color:rgba(184,134,11,.2);
-  transform:translateY(-2px);
-}
-.method-card.is-top{border-color:var(--accent);border-width:1.5px}
-.method-card .mc-sigil{
-  font-family:var(--serif);
-  font-weight:900;
-  font-size:2.2rem;
-  line-height:1;
-  margin-bottom:1vh;
-}
-.method-card .mc-name{
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:clamp(.8rem,.95vw,.9rem);
-  color:var(--ink);
-}
-.method-card .mc-author{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:.78rem;
-  color:var(--ink-light);
-  margin-top:.3vh;
-}
-.method-card .mc-match{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  margin-top:1vh;
-}
-.method-card .mc-match .mc-track{
-  flex:1;
-  height:4px;
-  background:rgba(44,36,22,.06);
-  border-radius:2px;
-  overflow:hidden;
-}
-.method-card .mc-match .mc-fill{
-  height:100%;
-  background:var(--accent);
-  border-radius:2px;
-}
-.method-card .mc-match .mc-pct{
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--ink-light);
-  min-width:2.2em;
-  text-align:right;
-}
-.method-card .mc-desc{
-  font-family:var(--serif);
-  font-size:.75rem;
-  color:var(--ink-light);
-  line-height:1.6;
-  margin-top:1vh;
-  display:-webkit-box;
-  -webkit-line-clamp:2;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
-}
-.method-card .mc-badge{
-  position:absolute;
-  top:1vh;right:1vw;
-  font-family:var(--serif);
-  font-size:9px;
-  color:var(--accent);
-  letter-spacing:.1em;
-  opacity:.7;
-}
-
-@media (max-width:1024px){ .method-gallery{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:640px){ .method-gallery{grid-template-columns:1fr} }
-
-/* ===== Dim Match Bars ===== */
-.dim-bars{
-  margin-top:3vh;
-  max-width:28em;
-  margin-left:auto;
-  margin-right:auto;
-}
-.dim-bar-row{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  padding:.8vh 0;
-}
-.dim-bar-row .db-label{
-  font-family:var(--serif);
-  font-size:clamp(.72rem,.82vw,.8rem);
-  color:var(--ink-soft);
-  min-width:3.5em;
-}
-.dim-bar-row .db-track{
-  flex:1;
-  height:5px;
-  background:rgba(44,36,22,.06);
-  border-radius:2px;
-  overflow:hidden;
-}
-.dim-bar-row .db-fill{
-  height:100%;
-  background:var(--accent);
-  opacity:.75;
-  border-radius:2px;
-  transition:width .6s ease;
-}
-.dim-bar-row .db-pct{
-  font-family:var(--mono);
-  font-size:9px;
-  color:var(--ink-light);
-  min-width:2em;
-  text-align:right;
-}
-
-/* ===== Reading Evolution ===== */
-.evo-compare{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:2vw;
-  margin-top:3vh;
-}
-.evo-card{
-  padding:3vh 2vw;
-  border:1px solid rgba(44,36,22,.08);
-  background:rgba(247,243,235,.5);
-}
-.evo-card .evo-label{
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.25em;
-  color:var(--ink-light);
-  margin-bottom:2vh;
-}
-.evo-card .evo-metric{
-  display:flex;
-  justify-content:space-between;
-  align-items:baseline;
-  padding:.8vh 0;
-  border-bottom:1px solid rgba(44,36,22,.04);
-}
-.evo-card .evo-metric .m-label{
-  font-family:var(--serif);
-  font-size:.85rem;
-  color:var(--ink-soft);
-}
-.evo-card .evo-metric .m-value{
-  font-family:var(--serif);
-  font-weight:600;
-  font-size:.95rem;
-  color:var(--ink);
-}
-
-@media (max-width:640px){ .evo-compare{grid-template-columns:1fr} }
-
-/* ===== Methodology Reveal ===== */
-.method-reveal{
-  text-align:center;
-  padding:8vh 8vw;
-  background:var(--paper-deep);
-  position:relative;
-}
-.method-reveal::before{
-  content:'﹏﹏﹏';
-  display:block;
-  font-family:var(--serif);
-  font-size:1rem;
-  color:var(--ink-light);
-  opacity:.3;
-  letter-spacing:.3em;
-  margin-bottom:4vh;
-}
-.method-reveal .reveal-kicker{
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.3em;
-  text-transform:uppercase;
-  color:var(--ink-light);
-  margin-bottom:3vh;
-}
-.method-reveal .reveal-sigil{
-  font-family:var(--serif);
-  font-weight:900;
-  font-size:clamp(2.5rem,6vw,4.5rem);
-  line-height:1;
-  color:var(--accent);
-  margin-bottom:2vh;
-}
-.method-reveal .reveal-match{
-  font-family:var(--serif);
-  font-weight:300;
-  font-size:clamp(.9rem,1.2vw,1.1rem);
-  color:var(--ink-soft);
-  margin-bottom:2vh;
-}
-.method-reveal .reveal-match strong{
-  font-weight:700;
-  color:var(--ink);
-}
-.method-reveal .reveal-quote{
-  font-family:var(--serif);
-  font-weight:400;
-  font-size:clamp(.95rem,1.3vw,1.2rem);
-  color:var(--ink-soft);
-  line-height:1.7;
-  max-width:32em;
-  margin:0 auto;
-}
-.method-reveal .reveal-quote .src{
-  display:block;
-  margin-top:1.5vh;
-  font-family:var(--mono);
-  font-size:9px;
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--ink-light);
-}
 /* ===== Responsive ===== */
 @media (max-width:768px){
   .insight-grid{grid-template-columns:1fr}
@@ -790,7 +780,7 @@ footer{
   .hero{background:#f5f0e8!important;min-height:auto!important;padding:2cm 1.5cm!important}
   section{padding:1cm 1.5cm!important;break-inside:avoid}
   section:nth-child(even){background:#faf8f4!important}
-  .insight-card,.period-card,.finished-item,.portrait-card,.method-card,.evo-card{break-inside:avoid;border-color:#ddd!important}
+  .insight-card,.period-card,.finished-item,.portrait-card,.rec-card,.journey-phase{break-inside:avoid;border-color:#ddd!important}
   .bar-row .track{background:#eee!important}
   .chart-h .bar{background:#999!important}
   .callout{border-left-color:#999!important}
@@ -802,6 +792,10 @@ footer{
   .cal-day.l4{background:#666!important}
   #calendar{padding:1cm 1cm!important}
   .hero::before,.hero::after{display:none!important}
+  .method-index details{border-color:#ddd!important}
+  .method-index details[open]{border-color:#999!important}
+  .method-index .index-grid{background:#eee!important}
+  .method-index .index-item{background:#fff!important}
 }
 </style>
 </head>
@@ -810,15 +804,16 @@ footer{
 <nav class="nav" id="nav">
   <a data-target="overview" class="active">概览</a>
   <a data-target="portrait">画像</a>
-  <a data-target="methodologyGallery">门径</a>
-  <a data-target="rhythm">阅读时段</a>
-  <a data-target="calendar">阅读日历</a>
-  <a data-target="ranking">阅读排行</a>
-  <a data-target="finished">读完的书</a>
-  <a data-target="trend">阅读趋势</a>
-  <a data-target="categories">品类版图</a>
-  <a data-target="evolution">流变</a>
-  <a data-target="notes">阅读足迹</a>
+  <a data-target="recommendations">寄语</a>
+  <a data-target="rhythm">时段</a>
+  <a data-target="calendar">日历</a>
+  <a data-target="ranking">排行</a>
+  <a data-target="finished">读完</a>
+  <a data-target="trend">趋势</a>
+  <a data-target="categories">品类</a>
+  <a data-target="journey">旅程</a>
+  <a data-target="notes">足迹</a>
+  <a data-target="methodology">名录</a>
 </nav>
 
 <div class="hero">
@@ -836,14 +831,11 @@ footer{
   <div class="portrait-grid" id="portraitGrid"></div>
 </section>
 
-<!-- 十四家 · 阅读门径 -->
-<section id="methodologyGallery">
-  <div class="sec-title">十四家 · 阅读门径</div>
-  <div class="sec-desc">
-    古今中外，十四位名家，十四种读书的方式。你的阅读气质最接近 <strong id="galleryTopName"></strong>，
-    但每一种心法都有它的光芒。
-  </div>
-  <div class="method-gallery" id="methodGallery"></div>
+<!-- 名家寄语 -->
+<section id="recommendations">
+  <div class="sec-title">名家寄语</div>
+  <div class="sec-desc" id="recDesc">针对你的阅读方式，这些名家有话要说。</div>
+  <div class="rec-cards" id="recCards"></div>
 </section>
 
 <!-- Overview -->
@@ -903,14 +895,11 @@ footer{
   <div class="callout" id="categoryCallout"></div>
 </section>
 
-<!-- 阅读流变 -->
-<section id="evolution">
-  <div class="sec-title">阅读流变</div>
-  <div class="sec-desc" id="evolutionDesc"></div>
-  <div class="evo-compare" id="evoCompare"></div>
-  <div class="sec-title" style="font-size:clamp(.9rem,1.1vw,1.1rem);margin-top:4vh">品类迁徙</div>
-  <div class="bar-compare" id="categoryShiftBars"></div>
-  <div class="callout" id="evolutionCallout"></div>
+<!-- 阅读旅程 -->
+<section id="journey">
+  <div class="sec-title">阅读旅程</div>
+  <div class="sec-desc" id="journeyDesc"></div>
+  <div class="journey-timeline" id="journeyTimeline"></div>
 </section>
 
 <!-- Notes -->
@@ -919,6 +908,13 @@ footer{
   <div class="sec-desc" id="notesDesc"></div>
   <div class="insight-grid" id="notesGrid"></div>
   <div class="callout" id="notesCallout"></div>
+</section>
+
+<!-- 十四家 · 名录 -->
+<section id="methodology">
+  <div class="sec-title">十四家 · 阅读方法论</div>
+  <div class="sec-desc">古今中外，十四种读书的方式。每一种心法，都曾照亮某个时代。</div>
+  <div class="method-index" id="methodIndex"></div>
 </section>
 
 <div class="share-bar" id="shareBar">
@@ -939,6 +935,7 @@ window.onerror = function(msg, url, line, col, err) {
 const D = __REPORT_DATA__;
 const N = __NARRATIONS__;
 const DG = __DIAGNOSIS__;
+const M = __METHODOLOGIES__;
 const DIM_KEYS = ['breadth','completion','consistency','depth','investment','rhythm'];
 
 function narrate(key, fallback) {
@@ -957,151 +954,159 @@ function narrate(key, fallback) {
 })();
 
 function card(icon, nb, lbl, note, cls) {
-  return `<div class="insight-card${cls ? ' ' + cls : ''}">
-    <div class="icon">${icon}</div>
-    <div class="nb">${nb}</div>
-    <div class="lbl">${lbl}</div>
-    <div class="note">${note}</div>
-  </div>`;
+  return '<div class="insight-card' + (cls ? ' ' + cls : '') + '">\
+    <div class="icon">' + icon + '</div>\
+    <div class="nb">' + nb + '</div>\
+    <div class="lbl">' + lbl + '</div>\
+    <div class="note">' + note + '</div>\
+  </div>';
 }
 
 // Overview
 const O = D.overview;
 const S = D.concentration;
 document.getElementById('overviewGrid').innerHTML =
-  card('壹', `${O.currentMonthMinutes}<span class="unit"> 分钟</span>`, '本月阅读',
-    `${O.currentMonthDays} 天 · 平均每天 ${O.currentMonthDays > 0 ? Math.round(O.currentMonthMinutes / O.currentMonthDays) : 0} 分钟`) +
-  card('贰', `${O.finishedBooks}`, '读完的书',
-    `共读完 ${O.finishedBooks} 本，占书架的 ${O.totalBooks > 0 ? Math.round(O.finishedBooks / O.totalBooks * 100) : 0}%`) +
-  card('叁', `${O.currentStreak}<span class="unit"> 天</span>`, '当前连续阅读',
-    `最长连续阅读 ${O.longestStreak} 天`);
+  card('壹', O.currentMonthMinutes + '<span class="unit"> 分钟</span>', '本月阅读',
+    (O.currentMonthDays || 0) + ' 天' + (O.currentMonthDays > 0 ? ' · 平均每天 ' + Math.round(O.currentMonthMinutes / O.currentMonthDays) + ' 分钟' : '')) +
+  card('贰', O.finishedBooks, '读完的书',
+    '共读完 ' + O.finishedBooks + ' 本' + (O.totalBooks > 0 ? '，占书架的 ' + Math.round(O.finishedBooks / O.totalBooks * 100) + '%' : '')) +
+  card('叁', O.currentStreak + '<span class="unit"> 天</span>', '当前连续阅读',
+    '最长连续阅读 ' + O.longestStreak + ' 天');
 
 const colors = ['c1','c2','c3','c4','c5','c6'];
 
 // Reading Rhythm
 const R = D.readingRhythm;
 document.getElementById('rhythmDesc').textContent =
-  `一天中，阅读的高峰在 ${R.peakHour} 左右。累计 ${R.totalMinutes} 分钟的阅读时段分布如下。`;
-document.getElementById('hourlyChart').innerHTML =
-  R.hourlyMinutes.map((m, i) =>
-    `<div class="bar-wrap"><div class="bar" style="height:${R.totalMinutes > 0 ? m / Math.max(...R.hourlyMinutes) * 100 : 0}%"></div><div class="bar-label">${String(i).padStart(2,'0')}</div></div>`
-  ).join('');
+  (R.totalMinutes > 0 ? '一天中，阅读的高峰在 ' + R.peakHour + ' 左右。累计 ' + R.totalMinutes + ' 分钟的阅读时段分布如下。' : '暂无阅读时段数据。');
+if (R.hourlyMinutes && R.totalMinutes > 0) {
+  document.getElementById('hourlyChart').innerHTML =
+    R.hourlyMinutes.map(function(m, i) {
+      return '<div class="bar-wrap"><div class="bar" style="height:' + (R.totalMinutes > 0 ? m / Math.max.apply(null, R.hourlyMinutes) * 100 : 0) + '%"></div><div class="bar-label">' + String(i).padStart(2,'0') + '</div></div>';
+    }).join('');
+}
 document.getElementById('periodGrid').innerHTML =
-  R.periods.map(p =>
-    `<div class="period-card"><div class="pct">${p.pct}%</div><div class="name">${p.period.split(' ')[0]}</div><div class="mins">${p.minutes} min</div></div>`
-  ).join('');
+  (R.periods || []).map(function(p) {
+    return '<div class="period-card"><div class="pct">' + p.pct + '%</div><div class="name">' + p.period.split(' ')[0] + '</div><div class="mins">' + p.minutes + ' min</div></div>';
+  }).join('');
 document.getElementById('rhythmCallout').innerHTML =
-  `<div class="q">${narrate('rhythm', ('你在 ' + R.periods.sort((a,b) => b.pct - a.pct)[0].period + ' 读得最多。' + R.peakHour + ' 前后，是你和书最亲密的时刻。'))}</div>
-  <div class="src">阅读时段</div>`;
+  '<div class="q">' + narrate('rhythm', (R.periods && R.periods.length > 0 ? '你在 ' + R.periods.sort(function(a,b){return b.pct - a.pct;})[0].period + ' 读得最多。' + (R.peakHour || '') + ' 前后，是你和书最亲密的时刻。' : '每个时段都有它独特的光。')) + '</div>\
+  <div class="src">阅读时段</div>';
 
 // Calendar
 const CAL = D.calendar;
-const calDays = CAL.weeks.flat();
-const readDays = calDays.filter(d => d.minutes > 0).length;
-document.getElementById('calendarDesc').textContent =
-  `最近 ${calDays.length} 天中有 ${readDays} 天在读书。每个格子代表一天的阅读量。`;
-document.getElementById('calendarGrid').innerHTML =
-  CAL.weeks.map(w =>
-    `<div class="cal-week">${w.map(d => {
-      let cls = 'cal-day';
-      if (d.minutes > 0) {
-        const ratio = d.minutes / CAL.maxMinute;
-        cls += ratio > 0.66 ? ' l4' : ratio > 0.33 ? ' l3' : ' l2';
-      }
-      if (d.isToday) cls += ' today';
-      return `<div class="${cls}" title="${d.date}: ${d.minutes}min"></div>`;
-    }).join('')}</div>`
-  ).join('');
-const streakText = O.currentStreak > 1 ? `连续阅读 ${O.currentStreak} 天` : '';
-document.getElementById('calendarCallout').innerHTML =
-  `<div class="q">${narrate('calendar', (readDays + ' 天有书相伴。' + (streakText ? streakText + '。' : '') + '有时读得多，有时读得少，好在一直在读。'))}</div>
-  <div class="src">阅读日历</div>`;
+if (CAL && CAL.weeks) {
+  const calDays = CAL.weeks.flat();
+  const readDays = calDays.filter(function(d) { return d.minutes > 0; }).length;
+  document.getElementById('calendarDesc').textContent =
+    '最近 ' + calDays.length + ' 天中有 ' + readDays + ' 天在读书。每个格子代表一天的阅读量。';
+  document.getElementById('calendarGrid').innerHTML =
+    CAL.weeks.map(function(w) {
+      return '<div class="cal-week">' + w.map(function(d) {
+        var cls = 'cal-day';
+        if (d.minutes > 0) {
+          var ratio = d.minutes / CAL.maxMinute;
+          cls += ratio > 0.66 ? ' l4' : ratio > 0.33 ? ' l3' : ' l2';
+        }
+        if (d.isToday) cls += ' today';
+        return '<div class="' + cls + '" title="' + d.date + ': ' + d.minutes + 'min"></div>';
+      }).join('') + '</div>';
+    }).join('');
+  const streakText = O.currentStreak > 1 ? '连续阅读 ' + O.currentStreak + ' 天' : '';
+  document.getElementById('calendarCallout').innerHTML =
+    '<div class="q">' + narrate('calendar', (readDays + ' 天有书相伴。' + (streakText ? streakText + '。' : '') + '有时读得多，有时读得少，好在一直在读。')) + '</div>\
+    <div class="src">阅读日历</div>';
+}
 
 // Ranking
 document.getElementById('rankingDesc').textContent =
-  `你在阅读上投入了 ${S.yearTotalMinutes} 分钟。以下是投入时间最多的书。`;
-const barsHtml = S.topBooks.filter(b => b.minutes > 0).map((b, i) =>
-  `<div class="bar-row">
-    <div class="label">${b.title}</div>
-    <div class="track"><div class="fill ${colors[i]}" style="width:${b.percentOfYear}%"></div></div>
-    <div class="val">${b.minutes} min</div>
-  </div>`
-).join('');
+  '你在阅读上投入了 ' + S.yearTotalMinutes + ' 分钟。以下是投入时间最多的书。';
+var barsHtml = (S.topBooks || []).filter(function(b) { return b.minutes > 0; }).map(function(b, i) {
+  return '<div class="bar-row">\
+    <div class="label">' + b.title + '</div>\
+    <div class="track"><div class="fill ' + colors[i] + '" style="width:' + b.percentOfYear + '%"></div></div>\
+    <div class="val">' + b.minutes + ' min</div>\
+  </div>';
+}).join('');
 document.getElementById('rankingBars').innerHTML = barsHtml || '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无阅读数据</div>';
 document.getElementById('rankingCallout').innerHTML =
-  `<div class="q">${narrate('ranking', '精力流向哪里，人就长成什么样子。排名靠前的这些书，勾勒出了这段时间的你。')}</div>
-  <div class="src">阅读精力</div>`;
+  '<div class="q">' + narrate('ranking', '精力流向哪里，人就长成什么样子。排名靠前的这些书，勾勒出了这段时间的你。') + '</div>\
+  <div class="src">阅读精力</div>';
 
 // Finished Books
 const FB = D.finishedBooks;
 document.getElementById('finishedDesc').textContent =
-  `你共读完了 ${O.finishedBooks} 本书。`;
+  '你共读完了 ' + O.finishedBooks + ' 本书。';
 document.getElementById('finishedGrid').innerHTML = FB.length > 0
-  ? FB.map(b =>
-      `<div class="finished-item">
-        <div class="title">${b.title}</div>
-        <div class="meta">
-          ${b.author ? `<span>${b.author}</span>` : ''}
-          ${b.minutes > 0 ? `<span>${b.minutes} min</span>` : ''}
-          ${b.notes > 0 ? `<span>${b.notes} 条笔记</span>` : ''}
-        </div>
-      </div>`
-    ).join('')
+  ? FB.map(function(b) {
+      return '<div class="finished-item">\
+        <div class="title">' + b.title + '</div>\
+        <div class="meta">\
+          ' + (b.author ? '<span>' + b.author + '</span>' : '') + '\
+          ' + (b.minutes > 0 ? '<span>' + b.minutes + ' min</span>' : '') + '\
+          ' + (b.notes > 0 ? '<span>' + b.notes + ' 条笔记</span>' : '') + '\
+        </div>\
+      </div>';
+    }).join('')
   : '<div style="opacity:.35;padding:2vh 0;grid-column:1/-1;font-family:var(--serif)">暂无读完的书</div>';
 document.getElementById('finishedCallout').innerHTML =
-  `<div class="q">${narrate('finished', (FB.length > 0 ? '每本读完的书，都是一段完整的旅程。读完了，但书里的东西会留下来。' : '读得不多，但每本翻开的书都留下了痕迹——这也许是下一段旅程的起点。'))}</div>
-  <div class="src">读毕的书</div>`;
+  '<div class="q">' + narrate('finished', (FB.length > 0 ? '每本读完的书，都是一段完整的旅程。读完了，但书里的东西会留下来。' : '读得不多，但每本翻开的书都留下了痕迹——这也许是下一段旅程的起点。')) + '</div>\
+  <div class="src">读毕的书</div>';
 
 // Reading Trend
 const TR = D.readingTrend;
-document.getElementById('trendDesc').textContent =
-  `过去 ${TR.months.length} 个月的阅读量变化。`;
-const trendMax = Math.max(...TR.months.map(m => m.minutes), 1);
-document.getElementById('trendChart').innerHTML =
-  TR.months.map(m =>
-    `<div class="bar-wrap" title="${m.label}: ${m.minutes}min">
-      <div class="bar" style="height:${m.minutes / trendMax * 100}%;${m.isComplete ? '' : 'opacity:0.35'}"></div>
-      <div class="bar-label">${m.label.slice(2)}</div>
-    </div>`
-  ).join('');
-document.getElementById('trendCallout').innerHTML =
-  `<div class="q">${narrate('trend', '阅读量有高有低，像呼吸一样自然。不必在意单月的涨落，时间拉长看，总在往前走。')}</div>
-  <div class="src">阅读趋势</div>`;
+if (TR && TR.months) {
+  document.getElementById('trendDesc').textContent =
+    '过去 ' + TR.months.length + ' 个月的阅读量变化。';
+  var trendMax = Math.max.apply(null, TR.months.map(function(m) { return m.minutes; }).concat([1]));
+  document.getElementById('trendChart').innerHTML =
+    TR.months.map(function(m) {
+      return '<div class="bar-wrap" title="' + m.label + ': ' + m.minutes + 'min">\
+        <div class="bar" style="height:' + (m.minutes / trendMax * 100) + '%;' + (m.isComplete ? '' : 'opacity:0.35') + '"></div>\
+        <div class="bar-label">' + m.label.slice(2) + '</div>\
+      </div>';
+    }).join('');
+  document.getElementById('trendCallout').innerHTML =
+    '<div class="q">' + narrate('trend', '阅读量有高有低，像呼吸一样自然。不必在意单月的涨落，时间拉长看，总在往前走。') + '</div>\
+    <div class="src">阅读趋势</div>';
+}
 
 // Categories
 const CM = D.categoryMix;
 document.getElementById('categoryDesc').textContent =
-  `你涉猎了 ${CM.categories.length} 个阅读品类。`;
-const catMax = Math.max(...CM.categories.map(c => c.minutes), 1);
-document.getElementById('categoryBars').innerHTML = CM.categories.length > 0
-  ? CM.categories.map((c, i) =>
-      `<div class="bar-row">
-        <div class="label">${c.name}</div>
-        <div class="track"><div class="fill ${colors[i % 6]}" style="width:${c.minutes / catMax * 100}%"></div></div>
-        <div class="val">${c.minutes} min</div>
-      </div>`
-    ).join('')
-  : '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无品类数据</div>';
+  (CM && CM.categories ? '你涉猎了 ' + CM.categories.length + ' 个阅读品类。' : '暂无品类数据。');
+if (CM && CM.categories && CM.categories.length > 0) {
+  var catMax = Math.max.apply(null, CM.categories.map(function(c) { return c.minutes; }).concat([1]));
+  document.getElementById('categoryBars').innerHTML = CM.categories.map(function(c, i) {
+    return '<div class="bar-row">\
+      <div class="label">' + c.name + '</div>\
+      <div class="track"><div class="fill ' + colors[i % 6] + '" style="width:' + (c.minutes / catMax * 100) + '%"></div></div>\
+      <div class="val">' + c.minutes + ' min</div>\
+    </div>';
+  }).join('');
+} else {
+  document.getElementById('categoryBars').innerHTML = '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无品类数据</div>';
+}
 document.getElementById('categoryCallout').innerHTML =
-  `<div class="q">${narrate('category', (CM.categories.length > 0 ? '品类是一张兴趣的地图。方向，藏在读过的书里。' : '品类虽不多，专注本身也是一种深度。'))}</div>
-  <div class="src">品类版图</div>`;
+  '<div class="q">' + narrate('category', ((CM && CM.categories && CM.categories.length > 0) ? '品类是一张兴趣的地图。方向，藏在读过的书里。' : '品类虽不多，专注本身也是一种深度。')) + '</div>\
+  <div class="src">品类版图</div>';
 
 // Notes
 const KF = D.notes;
 document.getElementById('notesDesc').textContent =
-  `${KF.totalNotes} 条笔记，分布在 ${KF.booksWithNotes} 本书中。`;
+  (KF.totalNotes || 0) + ' 条笔记，分布在 ' + KF.booksWithNotes + ' 本书中。';
 document.getElementById('notesGrid').innerHTML =
-  card('甲', `${KF.totalNotes}`, '总笔记数',
-    `共 ${KF.booksWithNotes} 本书有笔记${KF.booksWithNotes > 0 ? '，平均每本 ' + Math.round(KF.totalNotes / KF.booksWithNotes * 10) / 10 + ' 条' : ''}`) +
-  card('乙', `${KF.mostNotedBook}`, '笔记最多的书',
-    `${KF.mostNotedCount} 条笔记`) +
-  card('丙', `${KF.notedBooks.length > 1 ? KF.notedBooks[1]?.title || '—' : '—'}`, '第二多',
-    `${KF.notedBooks[1]?.totalNotes || 0} 条笔记`);
+  card('甲', KF.totalNotes, '总笔记数',
+    '共 ' + KF.booksWithNotes + ' 本书有笔记' + (KF.booksWithNotes > 0 ? '，平均每本 ' + Math.round(KF.totalNotes / KF.booksWithNotes * 10) / 10 + ' 条' : '')) +
+  card('乙', KF.mostNotedBook || '—', '笔记最多的书',
+    (KF.mostNotedCount || 0) + ' 条笔记') +
+  card('丙', (KF.notedBooks && KF.notedBooks.length > 1 ? KF.notedBooks[1].title : '—'), '第二多',
+    ((KF.notedBooks && KF.notedBooks.length > 1) ? KF.notedBooks[1].totalNotes : 0) + ' 条笔记');
 document.getElementById('notesCallout').innerHTML =
-  `<div class="q">${narrate('notes', '每一行划线和批注，都是你和书之间的私密对话。划过的是句子，留下的是思想的折痕。')}</div>
-  <div class="src">阅读足迹</div>`;
+  '<div class="q">' + narrate('notes', '每一行划线和批注，都是你和书之间的私密对话。划过的是句子，留下的是思想的折痕。') + '</div>\
+  <div class="src">阅读足迹</div>';
 
-// Portrait grid
+// ===== Portrait grid =====
 (function renderPortrait() {
   if (!DG || !DG.dimensions) return;
 
@@ -1139,163 +1144,164 @@ document.getElementById('notesCallout').innerHTML =
   var cards = DIM_KEYS.map(function(key) {
     var dim = DG.dimensions[key];
     if (!dim || !dim.evidence) return '';
-    return '<div class="portrait-card">' +
-      '<div class="p-label">' + dim.label + '</div>' +
-      '<div class="p-data">' + dimCards[key](dim.evidence) + '</div>' +
-    '</div>';
+    return '<div class="portrait-card">\
+      <div class="p-label">' + dim.label + '</div>\
+      <div class="p-data">' + dimCards[key](dim.evidence) + '</div>\
+    </div>';
   }).join('');
 
   var grid = document.getElementById('portraitGrid');
   if (grid) grid.innerHTML = cards;
-
-  // Method reveal
-  if (DG.hasProfileMatches && DG.topMatch) {
-    var tm = DG.topMatch;
-    var portrait = document.getElementById('portrait');
-    if (portrait) {
-      // Dim match bars
-      var dimBarsHtml = '';
-      if (tm.dimScores) {
-        dimBarsHtml = '<div class="dim-bars">';
-        DIM_KEYS.forEach(function(k) {
-          var label = DG.dimensions[k] ? DG.dimensions[k].label : k;
-          var pct = tm.dimScores[k] || 0;
-          dimBarsHtml += '<div class="dim-bar-row"><span class="db-label">' + label + '</span><div class="db-track"><div class="db-fill" style="width:' + pct + '%"></div></div><span class="db-pct">' + pct + '%</span></div>';
-        });
-        dimBarsHtml += '</div>';
-      }
-
-      // Evidence texts
-      var evidenceHtml = '';
-      if (tm.evidenceTexts && tm.evidenceTexts.length > 0) {
-        evidenceHtml = tm.evidenceTexts.map(function(t) {
-          return '<div class="callout" style="margin-top:2vh;text-align:left"><div class="q">' + t + '</div></div>';
-        }).join('');
-      }
-
-      var reveal = document.createElement('div');
-      reveal.className = 'method-reveal';
-      reveal.innerHTML =
-        '<div class="reveal-kicker">' + (tm.matchScore >= 80 ? '灵魂读者' : tm.matchScore >= 60 ? '精神同路人' : '似是故人来') + '</div>' +
-        (tm.methodology.sigil ? '<div class="reveal-sigil">' + tm.methodology.sigil + '</div>' : '') +
-        '<div class="reveal-match">你的阅读气质，最接近 <strong>' + tm.methodology.name + '</strong>（' + tm.methodology.author + '）</div>' +
-        (tm.quote ? '<div class="reveal-quote">&ldquo;' + tm.quote.replace(/——.*$/, '').trim() + '&rdquo;<span class="src">—— ' + tm.methodology.author + '</span></div>' : '') +
-        dimBarsHtml + evidenceHtml +
-        (tm.description ? '<div style="font-family:var(--serif);font-size:clamp(.8rem,1vw,.9rem);color:var(--ink-light);margin-top:2vh;max-width:32em;margin-left:auto;margin-right:auto;line-height:1.7">' + tm.description + '</div>' : '');
-      portrait.appendChild(reveal);
-    }
-  }
 })();
 
-// Methodology Gallery
-(function renderGallery() {
-  if (!DG || !DG.profileMatches || DG.profileMatches.length === 0) return;
-  var topId = DG.topMatch ? DG.topMatch.methodology.id : null;
-  var gallery = document.getElementById('methodGallery');
-  if (!gallery) return;
+// ===== 名家寄语 =====
+(function renderRecommendations() {
+  var recs = DG && DG.recommendations ? DG.recommendations : [];
+  var container = document.getElementById('recCards');
+  var desc = document.getElementById('recDesc');
+  if (!container) return;
 
-  var cards = DG.profileMatches.map(function(m) {
-    var isTop = m.methodology.id === topId;
-    return '<div class="method-card' + (isTop ? ' is-top' : '') + '">' +
-      (isTop ? '<div class="mc-badge">&#10038; 本命</div>' : '') +
-      '<div class="mc-sigil" style="color:' + (m.methodology.sigilColor || 'var(--ink-light)') + '">' + (m.methodology.sigil || '?') + '</div>' +
-      '<div class="mc-name">' + m.methodology.name + '</div>' +
-      '<div class="mc-author">' + m.methodology.author + '</div>' +
-      '<div class="mc-match"><div class="mc-track"><div class="mc-fill" style="width:' + m.matchScore + '%"></div></div><div class="mc-pct">' + m.matchScore + '%</div></div>' +
-      '<div class="mc-desc">' + (m.description || '') + '</div>' +
-    '</div>';
-  }).join('');
-
-  gallery.innerHTML = cards;
-  var topName = document.getElementById('galleryTopName');
-  if (topName && DG.topMatch) topName.textContent = DG.topMatch.methodology.name;
-})();
-
-// Reading Evolution
-(function renderEvolution() {
-  var E = D.readingEvolution;
-  var CS = D.categoryShifts;
-  if (!E) {
-    var sec = document.getElementById('evolution');
-    if (sec) sec.style.display = 'none';
+  if (recs.length === 0) {
+    desc.textContent = '多读几本书，数据更丰富后，名家们会有更多话想对你说。';
+    container.innerHTML = '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif);grid-column:1/-1">暂无足够数据生成寄语</div>';
     return;
   }
 
-  document.getElementById('evolutionDesc').textContent =
-    '从' + E.earlyPeriod.label + '到' + E.recentPeriod.label + '，你的阅读习惯悄然变化。';
+  desc.textContent = recs.length > 0
+    ? '针对你的阅读方式，' + (recs.length === 1 ? '这位' : '这 ' + recs.length + '位') + '名家有话要说。'
+    : '多读几本书，名家们会有更多话想对你说。';
 
-  var compareHtml = '';
-  [E.earlyPeriod, E.recentPeriod].forEach(function(p, i) {
-    compareHtml += '<div class="evo-card">' +
-      '<div class="evo-label">' + (i === 0 ? '昔日 · ' : '今日 · ') + p.label + '</div>' +
-      '<div class="evo-metric"><span class="m-label">阅读时间</span><span class="m-value">' + p.totalMinutes + ' min</span></div>' +
-      '<div class="evo-metric"><span class="m-label">阅读天数</span><span class="m-value">' + p.totalDays + ' 天</span></div>' +
-      '<div class="evo-metric"><span class="m-label">日均阅读</span><span class="m-value">' + p.avgDailyMinutes + ' min</span></div>' +
-      '<div class="evo-metric"><span class="m-label">品类数量</span><span class="m-value">' + p.categoryCount + ' 个</span></div>' +
-      '<div class="evo-metric"><span class="m-label">前三品类</span><span class="m-value" style="font-size:0.8rem;font-weight:400">' + (p.topCategories || []).join('、') + '</span></div>' +
-    '</div>';
-  });
-  document.getElementById('evoCompare').innerHTML = compareHtml;
+  container.innerHTML = recs.map(function(r) {
+    var toneClass = r.tone === 'affirm' ? 'affirm' : 'reflect';
+    var toneLabel = r.tone === 'affirm' ? '所见略同' : '温言提醒';
+    var m = r.methodology || {};
+    return '<div class="rec-card ' + toneClass + '">\
+      <div class="rec-label">' + toneLabel + '</div>\
+      ' + (m.sigil ? '<div class="rec-sigil" style="color:' + (m.sigilColor || 'var(--accent)') + '">' + m.sigil + '</div>' : '') + '\
+      <div class="rec-meta">' + (m.name || '') + ' <span class="author">' + (m.author || '') + '</span></div>\
+      ' + (r.quote ? '<div class="rec-quote">&ldquo;' + r.quote + '&rdquo;</div>' : '') + '\
+      <div class="rec-msg">' + r.message + '</div>\
+    </div>';
+  }).join('');
+})();
 
-  if (CS && CS.length > 0) {
-    var maxAbs = Math.max.apply(null, CS.map(function(c) { return Math.abs(c.changePct); }).concat([1]));
-    document.getElementById('categoryShiftBars').innerHTML = CS.map(function(c, i) {
-      var color = c.trend === 'rising' ? 'c1' : c.trend === 'declining' ? 'c3' : 'c6';
-      return '<div class="bar-row">' +
-        '<div class="label">' + c.name + '</div>' +
-        '<div class="track"><div class="fill ' + color + '" style="width:' + (Math.abs(c.changePct) / maxAbs * 100) + '%"></div></div>' +
-        '<div class="val">' + (c.changePct > 0 ? '+' : '') + c.changePct + '%</div>' +
-      '</div>';
-    }).join('');
-  } else {
-    document.getElementById('categoryShiftBars').innerHTML = '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无足够数据对比品类变迁</div>';
+// ===== 阅读旅程 =====
+(function renderJourney() {
+  var rp = D.readingPhases || {};
+  var phases = rp.phases || [];
+  var transitions = rp.transitions || [];
+  var timeline = document.getElementById('journeyTimeline');
+  var desc = document.getElementById('journeyDesc');
+  if (!timeline) return;
+
+  if (phases.length === 0) {
+    desc.textContent = '阅读数据还不够丰富，再过一段时间，就能看到你的阅读旅程了。';
+    timeline.innerHTML = '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无足够数据划分阅读阶段</div>';
+    return;
   }
 
-  document.getElementById('evolutionCallout').innerHTML =
-    '<div class="q">时间是阅读最好的注脚。每一段翻过的书页，都在塑造此刻的你。</div>' +
-    '<div class="src">阅读流变</div>';
+  desc.textContent = '从' + phases[0].range.split(' - ')[0] + '至今，你的阅读旅程经历了 ' + phases.length + ' 个阶段。';
+
+  // 跨阶段洞察卡片
+  if (transitions.length > 0) {
+    var transHtml = '<div class="journey-transitions">';
+    transHtml += transitions.map(function(t) {
+      return '<div class="trans-card">\
+        <div class="tc-emoji">' + t.emoji + '</div>\
+        <div class="tc-headline">' + t.headline + '</div>\
+        <div class="tc-body">' + t.body + '</div>\
+      </div>';
+    }).join('');
+    transHtml += '</div>';
+    timeline.innerHTML = transHtml;
+  }
+
+  // 时间轴
+  var timelineHtml = '<div class="journey-timeline" style="margin-top:' + (transitions.length > 0 ? '0' : '3vh') + '">';
+  timelineHtml += phases.map(function(p, i) {
+    return '<div class="journey-phase">\
+      <div class="jp-label">' + (i + 1) + '. ' + p.label + '</div>\
+      <div class="jp-range">' + p.range + '</div>\
+      <div class="jp-character">' + p.narrative + '</div>\
+      <div class="jp-stats">\
+        <span>' + p.totalMinutes + ' 分钟</span>\
+        <span>' + p.totalDays + ' 天</span>\
+        <span>' + p.categoryCount + ' 个品类</span>\
+      </div>\
+    </div>';
+  }).join('');
+  timelineHtml += '</div>';
+  timeline.innerHTML = timelineHtml;
+})();
+
+// ===== 十四家名录 =====
+(function renderMethodologyIndex() {
+  var container = document.getElementById('methodIndex');
+  if (!container) return;
+
+  var list = M;
+  if (!list || !Array.isArray(list) || list.length === 0) {
+    container.innerHTML = '<div style="opacity:.35;padding:2vh 0;font-family:var(--serif)">暂无方法论数据</div>';
+    return;
+  }
+
+  var grid = list.map(function(m) {
+    return '<div class="index-item">\
+      <div class="ii-sigil" style="color:' + (m.sigilColor || 'var(--ink-light)') + '">' + (m.sigil || '?') + '</div>\
+      <div class="ii-info">\
+        <div class="ii-name">' + m.name + '</div>\
+        <div class="ii-author">' + m.author + '</div>\
+        <div class="ii-desc">' + (m.description || '') + '</div>\
+      </div>\
+    </div>';
+  }).join('');
+
+  container.innerHTML = '<details>\
+    <summary>展开名录（共 ' + list.length + ' 家）</summary>\
+    <div class="index-grid">' + grid + '</div>\
+  </details>';
 })();
 
 // Nav scroll spy
 (function() {
   const navLinks = document.querySelectorAll('.nav a');
   const sections = [];
-  navLinks.forEach(a => {
+  navLinks.forEach(function(a) {
     const el = document.getElementById(a.dataset.target);
-    if (el) sections.push({ el, link: a });
+    if (el) sections.push({ el: el, link: a });
   });
-  const obs = new IntersectionObserver(() => {
-    let activeSection = null;
-    sections.forEach(({ el, link }) => {
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
+  const obs = new IntersectionObserver(function() {
+    var activeLink = null;
+    sections.forEach(function(item) {
+      if (!item.el) return;
+      var rect = item.el.getBoundingClientRect();
       if (rect.top <= window.innerHeight * 0.3) {
-        activeSection = link;
+        activeLink = item.link;
       }
     });
-    navLinks.forEach(a => a.classList.toggle('active', a === activeSection));
+    navLinks.forEach(function(a) { a.classList.toggle('active', a === activeLink); });
   }, { threshold: [0, 0.2, 0.4, 0.6, 0.8] });
-  sections.forEach(({ el }) => { if (el) obs.observe(el); });
+  sections.forEach(function(item) { if (item.el) obs.observe(item.el); });
 })();
 
 // Calendar tooltip
 (function() {
   const days = document.querySelectorAll('.cal-day');
-  days.forEach(d => {
+  days.forEach(function(d) {
     const title = d.getAttribute('title');
     if (title) {
       d.addEventListener('mouseenter', function(e) {
-        const tip = document.createElement('div');
+        var tip = document.createElement('div');
         tip.textContent = title;
         tip.style.cssText = 'position:fixed;z-index:300;padding:4px 10px;background:#2c2416;color:#f7f3eb;font-family:var(--serif);font-size:11px;border-radius:3px;pointer-events:none;white-space:nowrap';
         tip.id = 'calTip';
         document.body.appendChild(tip);
-        const rect = d.getBoundingClientRect();
+        var rect = d.getBoundingClientRect();
         tip.style.left = (rect.left + rect.width / 2 - tip.offsetWidth / 2) + 'px';
         tip.style.top = (rect.top - tip.offsetHeight - 6) + 'px';
       });
       d.addEventListener('mouseleave', function() {
-        const tip = document.getElementById('calTip');
+        var tip = document.getElementById('calTip');
         if (tip) tip.remove();
       });
     }
@@ -1303,31 +1309,31 @@ document.getElementById('notesCallout').innerHTML =
 })();
 
 // Nav click
-document.querySelectorAll('.nav a').forEach(a => {
-  a.addEventListener('click', () => {
-    document.querySelectorAll('.nav a').forEach(x => x.classList.remove('active'));
+document.querySelectorAll('.nav a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.querySelectorAll('.nav a').forEach(function(x) { x.classList.remove('active'); });
     a.classList.add('active');
-    const el = document.getElementById(a.dataset.target);
+    var el = document.getElementById(a.dataset.target);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   });
 });
 
 // Animate bars on scroll
-const barObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
+var barObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
     if (e.isIntersecting) {
-      e.target.querySelectorAll('.fill').forEach(f => {
-        const w = f.style.width;
+      e.target.querySelectorAll('.fill').forEach(function(f) {
+        var w = f.style.width;
         f.style.width = '0%';
-        setTimeout(() => f.style.width = w, 150);
+        setTimeout(function() { f.style.width = w; }, 150);
       });
     }
   });
 }, { threshold: 0.3 });
-document.querySelectorAll('.bar-compare').forEach(el => barObs.observe(el));
+document.querySelectorAll('.bar-compare').forEach(function(el) { barObs.observe(el); });
 
 // ===== Image sharing =====
-const H2C_URLS = [
+var H2C_URLS = [
   'https://cdn.jsdelivr.net/gh/niklasvh/html2canvas@develop/dist/html2canvas.min.js',
   'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js',
   'https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js',
@@ -1335,14 +1341,14 @@ const H2C_URLS = [
 ];
 
 function loadHtml2canvas() {
-  return new Promise((resolve, reject) => {
+  return new Promise(function(resolve, reject) {
     if (window.html2canvas) return resolve(window.html2canvas);
-    const urls = H2C_URLS.slice();
+    var urls = H2C_URLS.slice();
     function tryNext() {
       if (!urls.length) return reject(new Error('html2canvas 加载失败'));
-      const s = document.createElement('script');
+      var s = document.createElement('script');
       s.src = urls.shift();
-      s.onload = () => { setTimeout(() => resolve(window.html2canvas), 0); };
+      s.onload = function() { setTimeout(function() { resolve(window.html2canvas); }, 0); };
       s.onerror = tryNext;
       document.head.appendChild(s);
     }
@@ -1351,24 +1357,24 @@ function loadHtml2canvas() {
 }
 
 async function neutralizeOklch() {
-  const links = [...document.querySelectorAll('link[rel="stylesheet"][href]')];
-  await Promise.all(links.map(async (link) => {
+  var links = [].slice.call(document.querySelectorAll('link[rel="stylesheet"][href]'));
+  await Promise.all(links.map(async function(link) {
     try {
-      const res = await fetch(link.href);
+      var res = await fetch(link.href);
       if (!res.ok) return;
-      let css = await res.text();
+      var css = await res.text();
       if (!css.includes('oklch')) return;
-      css = css.replace(/oklch\([^)]*\)/gi, (match) => {
+      css = css.replace(/oklch\([^)]*\)/gi, function(match) {
         try {
-          const el = document.createElement('div');
+          var el = document.createElement('div');
           el.style.setProperty('color', match);
           document.body.appendChild(el);
-          const rgb = getComputedStyle(el).color;
+          var rgb = getComputedStyle(el).color;
           document.body.removeChild(el);
           return rgb || 'rgb(128,128,128)';
         } catch(e) { return 'rgb(128,128,128)'; }
       });
-      const style = document.createElement('style');
+      var style = document.createElement('style');
       style.textContent = css;
       link.parentNode.insertBefore(style, link);
       link.remove();
@@ -1378,15 +1384,15 @@ async function neutralizeOklch() {
 
 async function captureReport() {
   await neutralizeOklch();
-  const h2c = await loadHtml2canvas();
+  var h2c = await loadHtml2canvas();
   await document.fonts.ready;
-  const shareBar = document.getElementById('shareBar');
+  var shareBar = document.getElementById('shareBar');
   if (shareBar) shareBar.style.display = 'none';
-  const bodyHeight = document.body.scrollHeight;
-  const scale = bodyHeight > 6000 ? 1 : 2;
+  var bodyHeight = document.body.scrollHeight;
+  var scale = bodyHeight > 6000 ? 1 : 2;
   try {
     return await h2c(document.body, {
-      useCORS: true, logging: false, scale,
+      useCORS: true, logging: false, scale: scale,
       backgroundColor: '#f7f3eb',
       height: bodyHeight, windowHeight: bodyHeight,
       foreignObjectRendering: true,
@@ -1397,14 +1403,14 @@ async function captureReport() {
 }
 
 function showFeedback(msg) {
-  const fb = document.getElementById('shareFeedback');
+  var fb = document.getElementById('shareFeedback');
   fb.textContent = msg;
   fb.classList.add('show');
-  setTimeout(() => fb.classList.remove('show'), 2000);
+  setTimeout(function() { fb.classList.remove('show'); }, 2000);
 }
 
-let _capturedCanvas = null;
-let _capturePromise = null;
+var _capturedCanvas = null;
+var _capturePromise = null;
 
 async function getOrCapture() {
   if (_capturedCanvas) return _capturedCanvas;
@@ -1415,8 +1421,8 @@ async function getOrCapture() {
 
 async function saveAsImage() {
   try {
-    const canvas = await getOrCapture();
-    const link = document.createElement('a');
+    var canvas = await getOrCapture();
+    var link = document.createElement('a');
     link.download = 'reading-report.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
@@ -1433,8 +1439,8 @@ async function copyAsImage() {
     return;
   }
   try {
-    const canvas = await getOrCapture();
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    var canvas = await getOrCapture();
+    var blob = await new Promise(function(resolve) { canvas.toBlob(resolve, 'image/png'); });
     await navigator.clipboard.write([
       new ClipboardItem({ 'image/png': blob })
     ]);
@@ -1449,7 +1455,7 @@ async function copyAsImage() {
   }
 }
 
-setTimeout(() => { getOrCapture().catch(() => {}); }, 2000);
+setTimeout(function() { getOrCapture().catch(function() {}); }, 2000);
 </script>
 </body>
 </html>

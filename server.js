@@ -369,7 +369,7 @@ footer{
 
   <div id="error" style="display:none"></div>
 </div>
-<footer>数据仅在你本地处理 · 不会上传</footer>
+<footer>数据直接与微信读书和 LLM 服务通信 · 不经过第三方服务器</footer>
 
 <script>
 const LOADING_STEPS = [
@@ -480,7 +480,8 @@ async function generateReport(key) {
   return tpl
     .replace('__REPORT_DATA__', escJson(insights))
     .replace('__NARRATIONS__', escJson(narrations))
-    .replace('__DIAGNOSIS__', escJson(diagnosis));
+    .replace('__DIAGNOSIS__', escJson(diagnosis))
+    .replace('__METHODOLOGIES__', escJson(methodologies || []));
 }
 
 const server = http.createServer(async (req, res) => {
@@ -553,6 +554,6 @@ server.listen(PORT, () => {
   console.log('  打开浏览器:');
   console.log('  →  http://localhost:' + PORT);
   console.log('');
-  console.log('  数据仅在你本机处理，不会上传到任何服务器');
+  console.log('  数据分析和报告生成在你本地完成，API 调用直接与微信读书和 LLM 服务通信');
   console.log('');
 });

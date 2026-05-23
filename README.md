@@ -61,7 +61,7 @@ node cli.js --help
 cli.js (入口)
   ├─ src/fetch.js      → 调 WeRead API，缓存原始数据
   ├─ src/analyze.js    → 纯算法分析，产出结构化洞察
-  ├─ src/diagnose.js   → 六维标准评分 + 阅读风格匹配
+  ├─ src/diagnose.js   → 信号检测 + 名家寄语推荐
   ├─ src/narrate.js    → AI 叙事先文字生成（可选，需 LLM 配置）
   └─ src/render.js     → 填充 HTML 模板，输出报告
 
@@ -94,4 +94,4 @@ server.js (Web 服务)
 
 ## 原理
 
-reading-insight 直接调用微信读书 Agent Gateway API 采集原始阅读数据，纯算法完成分析和诊断，AI 仅用于将结构化数据转化为文艺风格的叙事文字。同样的数据 → 同样的分析结果。数据全程在本地处理，不会上传到任何服务器。
+reading-insight 直接调用微信读书 Agent Gateway API 采集原始阅读数据，纯算法完成分析和诊断，AI 用于将结构化数据转化为文艺风格的叙事文字。分析过程在本地执行，API 请求直接与微信读书和 LLM 服务通信，不经过第三方服务器中转。

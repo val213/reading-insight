@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: reading-insight
+    env: static
+    buildCommand: npm install
+    startCommand: node server.js
+    plan: free

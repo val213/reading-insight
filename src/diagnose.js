@@ -1,8 +1,8 @@
 /**
- * reading-insight — 阅读风格匹配引擎
+ * reading-insight — 阅读诊断与名家荐读
  *
- * 基于 insights 数据，提取六维证据，匹配 14 种古今中外阅读方法论。
- * 不做评分——阅读没有标准答案，只有不同的气质。
+ * 基于 insights 数据提取六维证据，按信号匹配名家给出个性化阅读寄语。
+ * 不是“你和谁最像”，而是“谁对你的阅读方式有话要说”。
  */
 
 const fs = require('fs');
@@ -77,183 +77,152 @@ function computeEvidence(insights) {
   };
 }
 
-// ===== 阅读风格匹配 =====
-// 将用户的六维证据与每种方法论的特征倾向做相似度比对。
-// 不评判高低，只找气质最相近的。
-// 匹配分数 = 六维相似度(85%) + 品类亲和力(15%)
+// ===== 信号检测与名家荐读 =====
 
-function matchTendency(ev, tendency, dimKey) {
-  const evObj = ev[dimKey];
-  if (!evObj) return 0.5;
-
-  switch (dimKey) {
-    case 'breadth': {
-      const n = evObj.categoryCount;
-      if (tendency === 'broad') {
-        const catScore = Math.min(1, n / 8);
-        const concScore = evObj.categoryConcentration < 40 ? 1
-          : Math.max(0, 1 - (evObj.categoryConcentration - 40) / 60);
-        return catScore * 0.6 + concScore * 0.4;
-      }
-      if (tendency === 'focused') {
-        const catScore = n <= 3 ? 1 : Math.max(0, 1 - (n - 3) / 7);
-        const concScore = evObj.categoryConcentration > 60 ? evObj.categoryConcentration / 100 : 0.4;
-        return catScore * 0.4 + concScore * 0.6;
-      }
-      return 0.5;
-    }
-    case 'completion': {
-      const rate = evObj.completionRate;
-      if (tendency === 'high') return Math.min(1, rate / 60);
-      if (tendency === 'flexible') return rate <= 30 ? 1 : Math.max(0, 1 - (rate - 30) / 70);
-      return 0.5;
-    }
-    case 'consistency': {
-      const streak = evObj.currentStreak;
-      if (tendency === 'very_high') return Math.min(1, streak / 100);
-      if (tendency === 'high') return Math.min(1, streak / 30);
-      if (tendency === 'medium') return streak >= 3 && streak <= 20 ? 0.8 : 0.3;
-      return 0.5;
-    }
-    case 'depth': {
-      const avg = evObj.avgNotesPerBook;
-      if (tendency === 'high') return Math.min(1, avg / 10) * 0.5 + Math.min(1, evObj.noteRate / 60) * 0.5;
-      if (tendency === 'low') return avg <= 2 ? 1 : Math.max(0, 1 - (avg - 2) / 8);
-      if (tendency === 'medium') return avg >= 2 && avg <= 6 ? 0.8 : 0.3;
-      return 0.5;
-    }
-    case 'investment': {
-      const daily = evObj.avgDailyMinutes;
-      if (tendency === 'high') return Math.min(1, daily / 45);
-      if (tendency === 'consistent') return daily >= 10 && daily <= 30 ? 1 : Math.max(0, 1 - Math.abs(daily - 20) / 40);
-      if (tendency === 'flexible') return daily <= 15 ? 1 : Math.max(0, 1 - (daily - 15) / 35);
-      return 0.5;
-    }
-    case 'rhythm': {
-      const pc = evObj.periodConcentration;
-      if (tendency === 'concentrated') return pc >= 60 ? pc / 100 : pc / 120;
-      if (tendency === 'distributed') return pc <= 40 ? 1 : Math.max(0, 1 - (pc - 40) / 60);
-      return 0.5;
-    }
-    default:
-      return 0.5;
-  }
+function findMethodology(methodologies, id) {
+  return methodologies.find(m => m.id === id) || null;
 }
 
-function computeCategoryAffinity(userCategories, methodology) {
-  const aff = methodology.categoryAffinity;
-  if (!aff || !aff.keywords || aff.keywords.length === 0 || aff.weight === 0) return 0.5;
-  const kw = aff.keywords;
-  let hits = 0;
-  for (const cat of userCategories) {
-    for (const k of kw) {
-      if (cat.name && cat.name.includes(k)) { hits++; break; }
-    }
-  }
-  const score = Math.min(1, hits / Math.max(1, kw.length));
-  return 0.3 + score * 0.7;
-}
+function detectSignals(evidence, userCategories) {
+  const signals = [];
+  const ev = evidence;
 
-function computeProfileMatches(evidence, methodologies, userCategories) {
-  if (!methodologies || methodologies.length === 0) return [];
+  // 正面信号
 
-  const matches = [];
-
-  for (const m of methodologies) {
-    const chars = m.characteristics;
-    if (!chars || Object.keys(chars).length === 0) continue;
-
-    let totalScore = 0;
-    let dimCount = 0;
-    const matchedTraits = [];
-    const dimScores = {};
-
-    for (const k of DIM_KEYS) {
-      const char = chars[k];
-      if (!char || !char.tendency) continue;
-      const evForDim = {};
-      evForDim[k] = evidence[k];
-      const score = matchTendency(evForDim, char.tendency, k);
-      dimScores[k] = Math.round(score * 100);
-      totalScore += score;
-      dimCount++;
-      if (score >= 0.6) matchedTraits.push(k);
-    }
-
-    if (dimCount === 0) continue;
-
-    const dimAvg = totalScore / dimCount;
-    const catAffinity = userCategories ? computeCategoryAffinity(userCategories, m) : 0.5;
-    const matchScore = Math.round((dimAvg * 0.85 + catAffinity * 0.15) * 100);
-
-    matches.push({
-      methodology: { id: m.id, name: m.name, author: m.author, tags: m.tags || [], sigil: m.sigil || null, sigilColor: m.sigilColor || null, sigilDesc: m.sigilDesc || null },
-      matchScore,
-      matchedTraits,
-      dimScores,
-      quote: (m.quotes && m.quotes.length > 0) ? m.quotes[0] : null,
-      description: m.description || '',
+  if (ev.depth.noteRate >= 40) {
+    signals.push({
+      label: '笔记',
+      dimension: 'depth',
+      tone: 'affirm',
+      methodologyId: 'qian-zhongshu',
+      data: { noteRate: ev.depth.noteRate, totalNotes: ev.depth.totalNotes, avgNotesPerBook: ev.depth.avgNotesPerBook },
+      priority: 10,
     });
   }
 
-  matches.sort((a, b) => b.matchScore - a.matchScore);
-  return matches;
+  if (ev.breadth.categoryCount > 5 && ev.breadth.categoryConcentration < 40) {
+    signals.push({
+      label: '广博',
+      dimension: 'breadth',
+      tone: 'affirm',
+      methodologyId: 'lu-xun',
+      data: { categoryCount: ev.breadth.categoryCount, categoryConcentration: ev.breadth.categoryConcentration },
+      priority: 9,
+    });
+  }
+
+  if (ev.completion.completionRate > 60) {
+    signals.push({
+      label: '终卷',
+      dimension: 'completion',
+      tone: 'affirm',
+      methodologyId: 'han-yu',
+      data: { completionRate: ev.completion.completionRate, finishedCount: ev.completion.finishedCount, totalBooks: ev.completion.totalBooks },
+      priority: 8,
+    });
+  }
+
+  if (ev.consistency.currentStreak > 20) {
+    signals.push({
+      label: '坚持',
+      dimension: 'consistency',
+      tone: 'affirm',
+      methodologyId: 'zhu-xi',
+      data: { currentStreak: ev.consistency.currentStreak, longestStreak: ev.consistency.longestStreak },
+      priority: 7,
+    });
+  }
+
+  if (ev.investment.avgDailyMinutes > 30) {
+    signals.push({
+      label: '沉浸',
+      dimension: 'investment',
+      tone: 'affirm',
+      methodologyId: 'su-shi',
+      data: { avgDailyMinutes: ev.investment.avgDailyMinutes, totalMinutes: ev.investment.totalMinutes },
+      priority: 6,
+    });
+  }
+
+  // 可反思信号（低阈值 / 高极化）
+
+  if (ev.breadth.categoryConcentration > 70 && ev.breadth.categoryCount <= 3) {
+    signals.push({
+      label: '深耕',
+      dimension: 'breadth',
+      tone: 'reflect',
+      methodologyId: 'zhuge-liang',
+      data: { categoryCount: ev.breadth.categoryCount, categoryConcentration: ev.breadth.categoryConcentration },
+      priority: 5,
+    });
+  }
+
+  if (ev.completion.completionRate < 30 && ev.completion.totalBooks >= 5) {
+    signals.push({
+      label: '漫游',
+      dimension: 'completion',
+      tone: 'reflect',
+      methodologyId: 'bacon',
+      data: { completionRate: ev.completion.completionRate, totalBooks: ev.completion.totalBooks },
+      priority: 4,
+    });
+  }
+
+  if (ev.depth.noteRate < 15 && ev.depth.totalNotes > 0) {
+    signals.push({
+      label: '留白',
+      dimension: 'depth',
+      tone: 'reflect',
+      methodologyId: 'tao-yuanming',
+      data: { noteRate: ev.depth.noteRate, totalNotes: ev.depth.totalNotes },
+      priority: 3,
+    });
+  }
+
+  // 去重：每位名家只出现一次
+  const seen = new Set();
+  const deduped = [];
+  for (const s of signals.sort((a, b) => b.priority - a.priority)) {
+    if (!seen.has(s.methodologyId)) {
+      seen.add(s.methodologyId);
+      deduped.push(s);
+    }
+  }
+  return deduped;
 }
 
-// ===== 证据文字生成 =====
+function generateMessage(signal, methodology, ev) {
+  const d = signal.data;
+  const tone = signal.tone;
 
-function generateEvidenceTexts(evidence, methodology) {
-  const texts = [];
-  const ev = evidence;
-  const m = methodology;
+  switch (signal.methodologyId) {
+    case 'qian-zhongshu':
+      return '你 ' + d.noteRate + '% 的书留下了笔记（共 ' + d.totalNotes + ' 条），平均每本 ' + d.avgNotesPerBook + ' 条。钱钟书的笔记读书法认为做一遍笔记的时间约为读这本书的一倍——你已在这条路上了。';
 
-  // 广度
-  if (ev.breadth) {
-    if (ev.breadth.categoryCount >= 5) {
-      texts.push('涉猎 ' + ev.breadth.categoryCount + ' 个品类' + (ev.breadth.categoryConcentration < 40 ? '，阅读疆域相当开阔' : '') + '——' + m.author + '的阅读姿态，恰是一种对知识版图的探索。');
-    } else if (ev.breadth.categoryCount <= 2) {
-      texts.push('专注在 ' + ev.breadth.categoryCount + ' 个品类' + (ev.breadth.categoryConcentration > 70 ? '，高度聚焦' : '') + '——' + m.author + '也相信，深入一处比浅尝百处更有力量。');
-    }
+    case 'lu-xun':
+      return '你涉猎了 ' + d.categoryCount + ' 个品类，且分布相当均匀。鲁迅说“爱看书的青年，大可以看看本分以外的书”——你已经在这么做了，阅读的疆域没有围墙。';
+
+    case 'han-yu':
+      return '读完率 ' + d.completionRate + '%（' + d.finishedCount + '/' + d.totalBooks + ' 本）。韩愈主张“纪事者必提其要，纂言者必钩其玄”——直奔主题、去粗取精，你的阅读有始有终。';
+
+    case 'zhu-xi':
+      return '连续阅读 ' + d.currentStreak + ' 天（最长 ' + d.longestStreak + ' 天）。朱熹的“循序渐进、熟读精思”六条读书法，核心正是这份日复一日的功夫。';
+
+    case 'su-shi':
+      return '日均阅读 ' + d.avgDailyMinutes + ' 分钟，累计 ' + d.totalMinutes + ' 分钟。苏轼读书“每次作一意求之”——不求一次穷尽，但求每次深入一境。你的沉浸，恰是这种姿态。';
+
+    case 'zhuge-liang':
+      return '你专注在 ' + d.categoryCount + ' 个品类，深度极高。但诸葛亮“观其大略”提醒我们，偶尔跳出深耕的领域环顾四周，或许能发现意外的连接。';
+
+    case 'bacon':
+      return '读完率 ' + d.completionRate + '%，很多书翻了一部分就放下了。培根说“书有可浅尝者，有可吞食者，少数则需咀嚼消化”——与其均匀浅尝，不如挑一本真正咀嚼到底。';
+
+    case 'tao-yuanming':
+      return '笔记不多，但陶渊明说“好读书，不求甚解；每有会意，便欣然忘食”。不记笔记也是一种读法——不过偶尔写下一笔，日后回看会有惊喜。';
+
+    default:
+      return '';
   }
-
-  // 完成力
-  if (ev.completion && ev.completion.totalBooks > 0) {
-    if (ev.completion.completionRate >= 60) {
-      texts.push('读完率 ' + ev.completion.completionRate + '%（' + ev.completion.finishedCount + '/' + ev.completion.totalBooks + ' 本）——不轻易半途而废，这是你和 ' + m.author + ' 共有的阅读纪律。');
-    } else if (ev.completion.completionRate <= 30) {
-      texts.push('读完率 ' + ev.completion.completionRate + '%——并非每本书都要走到终点，' + m.author + '也明白，有些书翻开几页就够了。');
-    }
-  }
-
-  // 持续性
-  if (ev.consistency) {
-    if (ev.consistency.currentStreak >= 14) {
-      texts.push('连续阅读 ' + ev.consistency.currentStreak + ' 天——这份持续，和 ' + m.author + ' 对阅读的坚持如出一辙。');
-    }
-  }
-
-  // 深度
-  if (ev.depth && ev.depth.booksWithNotes > 0) {
-    if (ev.depth.noteRate >= 50) {
-      texts.push(ev.depth.noteRate + '% 的书留下了笔记（共 ' + ev.depth.totalNotes + ' 条），平均每本 ' + ev.depth.avgNotesPerBook + ' 条——' + m.author + '式的阅读，笔从不离手。');
-    }
-  }
-
-  // 投入
-  if (ev.investment) {
-    if (ev.investment.avgDailyMinutes >= 25) {
-      texts.push('日均阅读 ' + ev.investment.avgDailyMinutes + ' 分钟，累计 ' + ev.investment.totalMinutes + ' 分钟——时间花在哪里，人就长成什么样子。');
-    }
-  }
-
-  // 节奏
-  if (ev.rhythm) {
-    if (ev.rhythm.periodConcentration >= 50) {
-      texts.push('阅读高峰集中在 ' + ev.rhythm.peakPeriod + '（占 ' + ev.rhythm.periodConcentration + '%），有自己偏爱的阅读时段——一种和 ' + m.author + ' 相似的节奏感。');
-    }
-  }
-
-  return texts.slice(0, 3);
 }
 
 // ===== 主函数 =====
@@ -269,23 +238,47 @@ function diagnose(insights, methodologies) {
     };
   }
 
-  let profileMatches, topMatch;
   const userCategories = insights.categoryMix ? insights.categoryMix.categories || [] : [];
 
+  let signals = [];
+  let recommendations = [];
+
   if (methodologies && methodologies.length > 0) {
-    profileMatches = computeProfileMatches(evidence, methodologies, userCategories);
-    topMatch = profileMatches && profileMatches.length > 0 ? profileMatches[0] : null;
-    if (topMatch) {
-      topMatch.evidenceTexts = generateEvidenceTexts(evidence, topMatch.methodology);
+    signals = detectSignals(evidence, userCategories);
+    recommendations = signals.slice(0, 3).map(s => {
+      const m = findMethodology(methodologies, s.methodologyId);
+      return {
+        label: s.label,
+        tone: s.tone,
+        methodology: m ? { id: m.id, name: m.name, author: m.author, sigil: m.sigil || null, sigilColor: m.sigilColor || null } : null,
+        quote: (m && m.quotes && m.quotes.length > 0) ? m.quotes[0].replace(/——.*$/, '').trim() : null,
+        message: m ? generateMessage(s, m, evidence) : '',
+      };
+    }).filter(r => r.methodology && r.message);
+
+    // 无强信号时，按品类亲和选一条兜底寄语
+    if (recommendations.length === 0 && userCategories.length > 0) {
+      const topCat = userCategories[0].name;
+      const fallback = methodologies.find(m => {
+        const aff = m.categoryAffinity;
+        return aff && aff.keywords && aff.keywords.some(k => topCat.includes(k));
+      }) || methodologies.find(m => m.id === 'su-shi');
+      if (fallback) {
+        recommendations.push({
+          label: '随性',
+          tone: 'affirm',
+          methodology: { id: fallback.id, name: fallback.name, author: fallback.author, sigil: fallback.sigil || null, sigilColor: fallback.sigilColor || null },
+          quote: (fallback.quotes && fallback.quotes.length > 0) ? fallback.quotes[0].replace(/——.*$/, '').trim() : null,
+          message: '你的阅读节奏自成一格。' + fallback.author + '的“' + fallback.name + '”或许能给你一些新的视角——阅读没有标准答案，每个人的轨迹都是独特的。',
+        });
+      }
     }
   }
 
   return {
     generatedAt: insights.generatedAt,
     dimensions,
-    hasProfileMatches: !!topMatch,
-    profileMatches: profileMatches || [],
-    topMatch: topMatch || null,
+    recommendations,
   };
 }
 
@@ -299,6 +292,5 @@ function loadMethodologies() {
 }
 
 module.exports = {
-  diagnose, loadMethodologies, computeEvidence,
-  computeProfileMatches, generateEvidenceTexts, DIM_LABELS,
+  diagnose, loadMethodologies, computeEvidence, DIM_LABELS,
 };

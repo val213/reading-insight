@@ -130,21 +130,25 @@ function buildDataContext(insights) {
  * 构建方法论上下文，为 AI 提供匹配的阅读心法素材。
  */
 function buildMethodologyContext(diagnosis) {
-  if (!diagnosis || !diagnosis.hasProfileMatches || !diagnosis.topMatch) return null;
+  if (!diagnosis || !diagnosis.recommendations || diagnosis.recommendations.length === 0) return null;
+
+  const top = diagnosis.recommendations[0];
+  const m = top.methodology;
+  if (!m) return null;
 
   const lines = [
-    `这位读者的阅读风格数据最接近「${diagnosis.topMatch.methodology.name}」（${diagnosis.topMatch.methodology.author}），匹配度 ${diagnosis.topMatch.matchScore}%。`,
+    `针对这位读者的阅读方式，${m.author}的「${m.name}」值得一读。`,
   ];
-  if (diagnosis.topMatch.description) {
-    lines.push(`该方法论的核心理念：${diagnosis.topMatch.description}`);
+  if (top.quote) {
+    lines.push(`相关引文：${top.quote}`);
   }
-  if (diagnosis.topMatch.quote) {
-    lines.push(`相关引文：${diagnosis.topMatch.quote}`);
+  if (top.message) {
+    lines.push(`寄语：${top.message}`);
   }
-  if (diagnosis.profileMatches && diagnosis.profileMatches.length > 1) {
-    const others = diagnosis.profileMatches.slice(1)
-      .map(m => `${m.methodology.name}（${m.methodology.author}，${m.matchScore}% 匹配）`).join('、');
-    lines.push(`其次接近的阅读风格：${others}`);
+  if (diagnosis.recommendations.length > 1) {
+    const others = diagnosis.recommendations.slice(1)
+      .map(r => `${r.methodology.name}（${r.methodology.author}）`).join('、');
+    lines.push(`其他名家寄语：${others}`);
   }
 
   return lines.join('\n');
@@ -161,7 +165,7 @@ async function generateNarrations(insights, diagnosis) {
   const methodCtx = buildMethodologyContext(diagnosis);
 
   const prompt = `你是一位温和的读书伴侣。你不是冷眼旁观的"观察者"，而是与读者并肩翻看阅读记录的友人。
-你了解古今中外三十余位名人大家的阅读心法——你知道陶渊明的会意、诸葛亮的观其大略、苏轼的八面受敌、钱钟书的笔记内化，也熟悉培根、蒙田、爱默生的读书智慧。
+你了解古今中外十余位名人大家的阅读心法——你知道陶渊明的会意、诸葛亮的观其大略、苏轼的八面受敌、钱钟书的笔记内化，也熟悉培根、蒙田、爱默生的读书智慧。
 
 请你根据下面的阅读数据，写 8 段文字。不要编号、不要前缀、不要 markdown，纯文本输出，每段之间用空行分隔。
 每段 60–100 字，文艺而有质感，像散落在书页间的批注。
@@ -175,7 +179,7 @@ async function generateNarrations(insights, diagnosis) {
 数据说明（每个字段标注了含义和口径，请仔细区分"累计"和"当月"）：
 ${dataBlock}
 
-${methodCtx ? '\n以下是与这位读者的阅读风格最接近的名家方法论，请在合适的段落中自然引用，点到为止：\n' + methodCtx : ''}
+${methodCtx ? '\n以下是基于这位读者的阅读方式，名家给出的寄语，可在合适的段落中自然呼应：\n' + methodCtx : ''}
 
 8 段分别对应以下主题（你可以自由发挥，不必严格按顺序，但确保每个主题都被覆盖）：
 

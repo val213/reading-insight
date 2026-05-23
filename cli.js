@@ -104,16 +104,17 @@ async function main() {
   console.log('    · 品类覆盖 ' + insights.categoryMix.categories.length + ' 个');
   console.log('');
 
-  // === Phase 2.5: 阅读风格匹配 ===
+  // === Phase 2.5: 名家寄语 ===
   const { diagnose, loadMethodologies } = require('./src/diagnose');
   const methodologies = loadMethodologies();
   const diagnosis = diagnose(insights, methodologies);
-  if (diagnosis.hasProfileMatches && diagnosis.topMatch) {
-    console.log('  ▶ 阅读风格');
+  if (diagnosis.recommendations && diagnosis.recommendations.length > 0) {
+    console.log('  ▶ 名家寄语');
     console.log('  ─────────────────────────────');
-    diagnosis.profileMatches.forEach((m, i) => {
-      const prefix = i === 0 ? '  最接近：' : '  其次：';
-      console.log('    ' + prefix + m.methodology.name + '（' + m.methodology.author + '）' + m.matchScore + '% 匹配');
+    diagnosis.recommendations.forEach((r, i) => {
+      const tone = r.tone === 'affirm' ? '✨' : '💭';
+      console.log('    ' + tone + ' [' + r.label + '] ' + r.methodology.name + '（' + r.methodology.author + '）');
+      console.log('      ' + r.message.slice(0, 80) + '...');
     });
     console.log('');
   }
@@ -147,7 +148,7 @@ async function main() {
   console.log('  ▶ 生成报告');
   console.log('  ─────────────────────────────');
   const { render } = require('./src/render');
-  const outFile = render(insights, narrations, outputPath, diagnosis);
+  const outFile = render(insights, narrations, outputPath, diagnosis, methodologies);
   console.log('    ✅ 报告已生成: ' + path.resolve(outFile));
   console.log('');
   console.log('  ─────────────────────────────');

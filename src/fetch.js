@@ -103,16 +103,20 @@ async function fetchAll(apiKey, progressCb) {
   for (const m of modes) {
     stats[m.key] = await c('stats_' + m.key, () => callAPI('/readdata/detail', { mode: m.mode, baseTime: m.baseTime }));
   }
-  // 拉历史月份做对比
+  // 拉全量历史月份（从注册月到上月）
   const now = new Date();
+  const registTime = (stats.overall && stats.overall.registTime) ? stats.overall.registTime * 1000 : null;
+  const startDate = registTime ? new Date(registTime) : new Date(now.getFullYear(), now.getMonth() - 6, 1);
   const prevMonths = [];
-  for (let i = 1; i <= 6; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-    if (d.getTime() > 0) prevMonths.push(d);
+  const cursor = new Date(startDate.getFullYear(), startDate.getMonth(), 1);
+  const endMonth = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+  while (cursor.getTime() <= endMonth.getTime()) {
+    const key = `monthly_${cursor.getFullYear()}${String(cursor.getMonth() + 1).padStart(2, '0')}`;
+    if (!stats[key]) prevMonths.push({ key, ts: Math.floor(cursor.getTime() / 1000) });
+    cursor.setMonth(cursor.getMonth() + 1);
   }
-  for (const d of prevMonths) {
-    const key = `monthly_${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}`;
-    stats[key] = await c(key, () => callAPI('/readdata/detail', { mode: 'monthly', baseTime: Math.floor(d.getTime() / 1000) }));
+  for (const m of prevMonths) {
+    stats[m.key] = await c(m.key, () => callAPI('/readdata/detail', { mode: 'monthly', baseTime: m.ts }));
   }
   await c('stats', () => Promise.resolve(stats));
 

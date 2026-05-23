@@ -11,13 +11,14 @@ function escJson(data) {
   return JSON.stringify(data).replace(/<\//g, '<\\/');
 }
 
-function render(insights, narrations, outputPath, diagnosis) {
+function render(insights, narrations, outputPath, diagnosis, methodologies) {
   const templatePath = path.join(__dirname, '..', 'templates', 'report.html');
   let html = fs.readFileSync(templatePath, 'utf-8');
 
   html = html.replace('__REPORT_DATA__', escJson(insights));
   html = html.replace('__NARRATIONS__', escJson(narrations));
   html = html.replace('__DIAGNOSIS__', escJson(diagnosis));
+  html = html.replace('__METHODOLOGIES__', escJson(methodologies || []));
 
   const outFile = outputPath || path.join(process.cwd(), 'reading-report.html');
   fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
